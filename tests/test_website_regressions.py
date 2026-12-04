@@ -692,31 +692,95 @@ def test_ci_checks_generated_data_drift_and_dependency_health():
 
     assert 'python-version: ["3.11", "3.12"]' in ci
     assert "python -m pip check" in ci
-    assert "cmp -s /tmp/pantheon-web-data-before.json docs/assets/web_data.json" in ci
     assert "python -m mkdocs build --strict" in ci
     assert "cancel-in-progress: true" in ci
     assert "python -m pip check" in deploy
-    assert "cmp -s /tmp/pantheon-web-data-before.json docs/assets/web_data.json" in deploy
-    # Every generated file is compared, not just the leaderboard: a PR could
-    # otherwise merge a stale gpu_history.json or unsupported_workloads.json.
+    # The benchmark assets are build output, not committed. Each workflow generates them before it tests or builds, so the
+    # tests read what the site would publish. The toolkit-coverage table in docs/methodology.md is generated in place and
+    # stays in the repository, so it is the one file compared for drift.
+    methodology_check = "cmp -s /tmp/pantheon-methodology-before.md docs/methodology.md"
     for workflow in (ci, deploy):
-        for before, current in (
-            ("pantheon-web-data-before.json", "docs/assets/web_data.json"),
-            ("pantheon-gpu-history-before.json", "docs/assets/gpu_history.json"),
-            ("pantheon-unsupported-before.json",
-             "docs/assets/unsupported_workloads.json"),
-            ("pantheon-methodology-before.md", "docs/methodology.md"),
-        ):
-            assert f"cp {current} /tmp/{before}" in workflow
-            assert f"cmp -s /tmp/{before} {current}" in workflow
-    for generated in ("docs/assets/gpu_history.json",
-                      "docs/assets/unsupported_workloads.json",
-                      "docs/methodology.md"):
-        assert generated in mirror.split("git diff --exit-code --", 1)[1].split("\n", 1)[0]
+        assert "cp docs/methodology.md /tmp/pantheon-methodology-before.md" in workflow
+        assert methodology_check in workflow
+        assert "cmp -s" not in workflow.replace(methodology_check, ""), "only methodology.md is compared"
+        generate = workflow.index("python website_utils/generate_web_data.py")
+        tests = workflow.index("python -m pytest")
+        build = workflow.index("python -m mkdocs build --strict")
+        assert generate < tests < build
+    verify = mirror.split("- name: Verify website", 1)[1].split("- name: Deploy website", 1)[0]
+    steps = [verify.index(step) for step in (
+        "python website_utils/generate_web_data.py", "python -m pytest",
+        "git diff --exit-code -- docs/methodology.md", "python -m mkdocs build --strict")]
+    assert steps == sorted(steps)
+    assert "docs/assets" not in verify
     assert 'git config --global --add safe.directory "$GITHUB_WORKSPACE"' in deploy
     assert "python -m pip check" in mirror
-    assert "git diff --exit-code -- docs/assets/web_data.json" in mirror
     assert 'git config --global --add safe.directory "$GITHUB_WORKSPACE"' in mirror
+
+
+GENERATED_ASSETS = ("docs/assets/web_data.json", "docs/assets/gpu_history.json", "docs/assets/unsupported_workloads.json")
+
+
+def test_the_generated_benchmark_assets_are_ignored_and_not_tracked():
+    ignore = read(".gitignore").splitlines()
+    for asset in GENERATED_ASSETS:
+        assert "/" + asset in ignore, asset
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("needs a git checkout")
+    tracked = subprocess.run(["git", "ls-files", "--", *GENERATED_ASSETS], cwd=ROOT,
+                             capture_output=True, text=True, timeout=60)
+    assert tracked.returncode == 0, tracked.stderr
+    assert tracked.stdout.split() == [], "a generated file is tracked again: " + tracked.stdout
+
+
+def test_the_documentation_says_the_generated_assets_are_not_committed():
+    for name in ("CLAUDE.md", "README.md", ".cursorrules"):
+        text = read(name)
+        assert "git-ignored" in text, name
+        assert "commit docs/assets/web_data.json" not in text, name
+        assert "commit it alongside the reports" not in text, name
+
+
+def test_pytest_makes_sure_the_generated_assets_exist_before_any_test_reads_them():
+    assert "ensure_generated_data()" in read("conftest.py")
+    for asset in GENERATED_ASSETS:
+        assert (ROOT / asset).is_file(), asset         # which conftest.py has just made sure of
+
+
+def test_ensure_generated_data_regenerates_only_what_is_missing_or_stale(tmp_path):
+    from website_utils.ensure_generated_data import ensure_generated_data, stale_outputs
+
+    (tmp_path / "database").mkdir()
+    (tmp_path / "website_utils").mkdir()
+    report = tmp_path / "database" / "pantheon_report_1.json"
+    source = tmp_path / "website_utils" / "generate_web_data.py"
+    report.write_text("{}")
+    source.write_text("")
+    outputs = (tmp_path / "web_data.json", tmp_path / "gpu_history.json")
+    runs = []
+
+    def generate():
+        runs.append(1)
+        for path in outputs:
+            path.write_text("[]")
+            os.utime(path, (2_000, 2_000))
+
+    for path in (report, source):
+        os.utime(path, (1_000, 1_000))
+
+    assert stale_outputs(tmp_path, outputs) == list(outputs)               # nothing generated yet
+    assert ensure_generated_data(tmp_path, outputs, generate) is True and len(runs) == 1
+    assert ensure_generated_data(tmp_path, outputs, generate) is False and len(runs) == 1   # current: left alone
+
+    os.utime(report, (3_000, 3_000))                                      # a newer report makes both stale
+    assert stale_outputs(tmp_path, outputs) == list(outputs)
+    assert ensure_generated_data(tmp_path, outputs, generate) is True and len(runs) == 2
+
+    os.utime(source, (4_000, 4_000))                                      # so does a newer generator
+    assert ensure_generated_data(tmp_path, outputs, generate) is True and len(runs) == 3
+
+    outputs[0].unlink()                                                    # and a missing file
+    assert stale_outputs(tmp_path, outputs) == [outputs[0]]
 
 
 def test_mirror_release_workflow_accepts_manual_and_dispatch_events_and_validates_assets():

@@ -307,11 +307,13 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip check
 
+      # The benchmark assets are build output (not committed), so they are generated before the tests read them and before
+      # the site is built. docs/methodology.md still carries a generated table, so it must come out unchanged.
       - name: Verify website
         run: |
-          python -m pytest
           python website_utils/generate_web_data.py
-          git diff --exit-code -- docs/assets/web_data.json docs/assets/gpu_history.json docs/assets/unsupported_workloads.json docs/methodology.md
+          python -m pytest
+          git diff --exit-code -- docs/methodology.md
           python -m mkdocs build --strict
 
       - name: Deploy website
