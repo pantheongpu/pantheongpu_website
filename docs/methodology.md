@@ -43,10 +43,29 @@ columns are blank for every card of some kinds on purpose:
 | Core (mV), SoC (mV) | Pantheon reads NVIDIA through NVML, which has no voltage query. Pantheon through 1.2.4 did not record voltage on AMD cards. |
 | PCIe Gen, PCIe Width, Limit Reason | Pantheon through 1.2.4 did not record them on AMD cards. |
 | Throughput Variance | Filled only when a workload prints several throughput samples in one run; most print one. |
+| Workload command | Some reports from Pantheon 1.0.10 and earlier did not record it. Every later release does. |
 | GPU ID | Reads "no GPU ID" for reports before 1.0.8 and for cards whose driver has no unique id: an AMD driver reports `0x0` for the RX 6700 XT. |
 | Avg and Max Mem Clock, Edge and Hotspot Temp, Thermal Margin, the throttle and violation seconds, the Start columns, Other GPU Procs, Host Load, the host CPU columns | Written by Pantheon releases after 1.2.4, so every earlier result reads N/A. The explorer lists these columns in its column chooser only once a published result has them. Hotspot Temp is AMD's; the throttle seconds, the violation seconds and Other GPU Procs are NVIDIA's (they need NVML) and read N/A on AMD. |
 | Peak Memory BW, % of Peak Memory BW | Derived from the card's bus width and maximum memory clock, which only those releases record, and only where the vendor's clock convention is known: every NVIDIA card, and AMD cards with GDDR6. The share is shown for the two device-memory workloads, `memory_read` and `memory_write`. |
 | Rated Clock, Rated Mem Clock, Memory Bus Width, PCIe Max Gen and Width, CUDA Cores, Compute Units, VBIOS, Slowdown Temp | The card's own limits as its driver reports them. CUDA Cores is NVIDIA's and Compute Units is AMD's, so one of the two is always N/A; a driver or a VM that does not answer one leaves it N/A (CUDA Cores reads N/A under WSL). |
+
+## The Workload command column
+
+**Workload command** shows the command Pantheon ran for that workload, for example `omni_virus 0 150 99 --verify`:
+the workload's program, the GPU index it was given, the run length in seconds, the memory share and any flags. On a
+run over several GPUs each copy of the workload is given one GPU, so the index often reads 0 whatever slot the card
+sits in. It is the
+workload's own command line, not the `pantheon` command the user typed (`pantheon --test omni_virus --gpu all
+--duration 150`), which reports do not record. The directory the program ran from is removed, because it belongs to
+the machine that ran it and says nothing about the result. The column is hidden by default; add it from the column
+chooser. It is part of the CSV and XLSX export when it is on.
+
+## Column order
+
+The table and the column chooser list columns by what they describe: workload, result, run, GPU memory, clocks,
+power, temperature, throttling, GPU load, PCIe, host, and the card itself. All of the GPU's memory columns (size, type,
+vendor, bus width, clocks, bandwidth, temperature, and the state a run started in) are in one group, and the host's
+CPU columns are in another. The group titles show in the chooser. Exports follow the same order.
 
 ## The newer columns
 

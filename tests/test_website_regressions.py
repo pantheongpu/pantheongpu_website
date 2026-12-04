@@ -1,4 +1,5 @@
 import json
+import os
 import importlib.util
 import re
 import shutil
@@ -2634,7 +2635,10 @@ def _explorer(tmp_path, rows, cells=(), xlsx=None):
     return json.loads(result.stdout)
 
 
-NEEDS_NODE = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node to run the explorer script")
+# The explorer tests run the page's own script under Node. Where Node is missing they skip, except in CI, where a missing
+# Node must fail: CI's container had none, so for a while these tests skipped there without anyone seeing it.
+NEEDS_NODE = pytest.mark.skipif(shutil.which("node") is None and not os.environ.get("CI"),
+                                reason="needs Node to run the explorer script")
 
 
 @NEEDS_NODE
@@ -2699,3 +2703,107 @@ def test_late_columns_export_as_numbers_with_the_unit_in_the_header(tmp_path):
     # Numbers stay numbers (a zero too), the VBIOS stays text, and an absent value is a blank, not "N/A".
     assert exported == {"Avg Mem Clock (MHz)": 4928.2, "Power Violation (s)": 63.97, "Other GPU Procs": 0,
                         "VBIOS": "90.04.96.00.02", "Thermal Margin (°C)": ""}
+
+
+# --- The explorer's column order, and the workload command column -------------------------------------------------
+
+def _every_column_offered(tmp_path):
+    """The chooser for a row that carries every newer field, so no column is held back for want of data."""
+    from website_utils.generate_web_data import DEVICE_SPEC_FIELDS, RUN_CONTEXT_FIELDS
+
+    row = {"gpu": "NVIDIA Test", "test": "memory_read", "version": "1.2.5", "score": 1.0, "unit": "GB/s"}
+    row.update({key: 1 for key, _ in RUN_CONTEXT_FIELDS})
+    row.update({key: 1 for key, _ in DEVICE_SPEC_FIELDS})
+    row.update(peak_bandwidth_gbs=320.1, bandwidth_pct=81.6, command="memory_read 0 300 99 --verify")
+    return _explorer(tmp_path, [row])
+
+
+@NEEDS_NODE
+def test_the_column_chooser_groups_columns_by_what_they_describe(tmp_path):
+    layout = _every_column_offered(tmp_path)["chooserLayout"]
+    groups = [item["group"] for item in layout if "group" in item]
+    assert groups == ["Workload", "Result", "Run", "GPU memory", "Clocks", "Power", "Temperature", "Throttling",
+                      "GPU load", "PCIe", "Host", "Card"]
+
+    def columns_of(title):
+        names, inside = [], False
+        for item in layout:
+            if "group" in item:
+                inside = item["group"] == title
+            elif inside:
+                names.append(item["col"])
+        return names
+
+    # Every memory column is in one place. They used to sit in nine, one of them directly after the host CPU columns.
+    memory = columns_of("GPU memory")
+    assert set(memory) == {
+        "Total Memory", "VRAM", "Mem Type", "Mem Vendor", "Memory Bus Width", "Rated Mem Clock", "Peak Memory BW",
+        "Peak Memory", "Avg Mem Clock", "Max Mem Clock", "% of Peak Memory BW", "Mem Temp", "Start Mem Used",
+        "Start Mem Clock"}, memory
+    elsewhere = [item["col"] for item in layout if "col" in item and item["col"] not in memory]
+    assert not [c for c in elsewhere if re.search(r"\bMem\b|Memory|VRAM", c)], elsewhere
+    assert columns_of("Host") == ["Host Load (1m)", "Host CPU Util", "Busiest Host Core", "Host CPU Clock"]
+    assert columns_of("Run") == ["Duration", "Date", "Workload command", "Driver", "Toolkit"]
+
+
+@NEEDS_NODE
+def test_every_explorer_column_is_defined_once_and_the_default_view_keeps_its_columns(tmp_path):
+    out = _every_column_offered(tmp_path)
+    assert len(out["colKeys"]) == len(set(out["colKeys"])), "a column is defined twice"
+    assert len(out["chooser"]) == len(out["colKeys"])           # every column sits in some group
+    # Grouping moves columns; it must not change which ones the table opens with. GPU Model stays first because the
+    # stylesheet lets that column wrap, by position.
+    assert set(out["defaultVisible"]) == {
+        "GPU Model", "Vendor", "Test Name", "Ver", "Throughput", "Duration", "Date", "Peak Memory", "Mem Vendor",
+        "Avg Clock", "Peak Power", "Energy", "TDP (W)", "Peak Temp", "Avg GPU Util"}
+    assert out["defaultVisible"][0] == "GPU Model"
+    assert "Workload command" not in out["defaultVisible"]     # long, so offered but not on
+
+
+@NEEDS_NODE
+def test_the_workload_command_shows_as_text_and_exports_as_text(tmp_path):
+    row = {"gpu": "NVIDIA Test", "command": "omni_virus 0 150 99 --verify"}
+    out = _explorer(tmp_path, [row, {"gpu": "NVIDIA Old"}], cells=[[0, "command"], [1, "command"]],
+                    xlsx={"keys": ["command"], "row": 0})
+    assert out["cells"] == ["omni_virus 0 150 99 --verify", "N/A"]      # a report that recorded none reads N/A
+    assert out["xlsxHeader"] == ["Workload command"] and out["xlsxRow"] == ["omni_virus 0 150 99 --verify"]
+
+
+def test_the_workload_command_keeps_the_arguments_and_drops_the_directory():
+    from website_utils.generate_web_data import workload_command
+
+    def line(text):
+        return workload_command({"Command Lines": text})
+
+    assert line("./build/omni_virus 0 150 99 --verify") == "omni_virus 0 150 99 --verify"
+    # Older reports carry the machine's own paths; none of that is published.
+    assert line("/home/ubuntu/pantheon/build/transformer_virus 0 300 50 --verify") == "transformer_virus 0 300 50 --verify"
+    assert line("/home/ubuntu/.cache/pantheongpu/builds/1.0.18/cuda-80/memory_thermal_asym 0 300 50 --verify") \
+        == "memory_thermal_asym 0 300 50 --verify"
+    assert line("./build/cache_latency 1 60 99 --init_pattern crosstalk --verify") \
+        == "cache_latency 1 60 99 --init_pattern crosstalk --verify"
+    assert line("") is None and line(None) is None and workload_command({}) is None
+
+
+def test_published_commands_carry_no_directory_and_every_row_after_1_0_10_has_one():
+    rows = json.loads(read("docs/assets/web_data.json"))
+    commands = [row["command"] for row in rows if row.get("command")]
+    shape = re.compile(r"^[a-z0-9_]+ \d+ \d+ \d+( --[a-z_]+( [a-z_0-9]+)?)*$")
+    assert [c for c in commands if not shape.match(c)][:5] == []     # a program name and its arguments, nothing else
+    leaked = [c for c in commands if "/" in c or "\\" in c or "home" in c.lower()]
+    assert leaked == [], leaked[:5]
+
+    # Pantheon 1.0.10 and earlier left the command out of some reports; every later release records it.
+    def release(row):
+        return tuple(int(part) for part in re.findall(r"\d+", str(row.get("version"))))
+
+    later = [row for row in rows if release(row) > (1, 0, 10)]
+    assert later and all(row.get("command") for row in later), \
+        [(r["gpu"], r["test"], r["version"]) for r in later if not r.get("command")][:5]
+
+
+def test_the_methodology_says_what_the_workload_command_is_and_is_not():
+    page = read("docs/methodology.md")
+    assert "Workload command" in page
+    assert "not the `pantheon` command" in page
+

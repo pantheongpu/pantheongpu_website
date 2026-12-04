@@ -226,6 +226,22 @@ body:has(#benchmarkTable) .md-grid {
   min-width: 150px;
 }
 
+/* The title above each group of columns in the column chooser */
+.benchmark-menu-group {
+  margin: 14px 0 6px;
+  color: #9aa0a6;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The workload command is a command line: monospace, one line, like every other cell */
+#benchmarkTable td.benchmark-cell-command {
+  font-family: var(--md-code-font-family, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.8rem;
+}
+
 .benchmark-chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -195,6 +195,25 @@ def reading_present(value):
     return True
 
 
+def workload_command(test):
+    """The command Pantheon ran for this workload, with the directory it ran from removed, or None.
+
+    A report records the workload binary's argv: the program, the GPU index, the run length in seconds, the memory
+    share and any flags, e.g. ``./build/omni_virus 0 150 99 --verify``. The program's directory belongs to the machine
+    that ran it (``/home/ubuntu/pantheon/build/``, ``~/.cache/pantheongpu/builds/1.0.18/cuda-80/``) and says nothing
+    about the result, so only its file name is published. The arguments are kept exactly. This is the workload's own
+    command, not the ``pantheon`` command the user typed: no report records that one.
+    """
+    raw = test.get("Command Lines")
+    if not isinstance(raw, str):
+        return None
+    parts = raw.split()
+    if not parts:
+        return None
+    parts[0] = parts[0].replace("\\", "/").rsplit("/", 1)[-1]
+    return " ".join(parts)
+
+
 def peak_bandwidth_gbs(g_info, memory_type):
     """The card's peak device-memory bandwidth in GB/s from its bus width and maximum memory clock, or None.
 
@@ -922,6 +941,10 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                     }
                     if memory_type_source:
                         record["memory_type_source"] = memory_type_source
+
+                    command = workload_command(test)
+                    if command:
+                        record["command"] = command
 
                     # Run at a changed power limit, clock lock or memory clock level.
                     setting = tuned_setting(Path(f).name, g_info, listed_tuned, declared_setting(data))
