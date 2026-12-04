@@ -48,8 +48,15 @@ out.lateKeys = run("COL_DEFS.filter(c => c.late).map(c => c.key)");
 out.lateVisibleByDefault = run("COL_DEFS.filter(c => c.late && c.visible).map(c => c.key)");
 out.lateUnitKeys = run("Object.keys(LATE_COLUMN_UNITS)");
 
+out.colKeys = run("COL_DEFS.map(c => c.key)");
+out.defaultVisible = run("COL_DEFS.filter(c => c.visible).map(c => c.label)");
+
 run("initColumnMenu();");
-out.chooser = elements["columnMenu"].children.slice(1).map(div => div.children[0].children[1].text);
+// What the chooser lists, top to bottom: a group's title, or a column's label. The first child is "Select All".
+out.chooserLayout = elements["columnMenu"].children.slice(1).map(el => el.className === "benchmark-menu-group"
+    ? { group: el.textContent }
+    : { col: el.children[0].children[1].text });
+out.chooser = out.chooserLayout.filter(item => "col" in item).map(item => item.col);
 
 if (input.xlsx) {
     const keys = JSON.stringify(input.xlsx.keys);

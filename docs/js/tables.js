@@ -1,87 +1,118 @@
 // --- CONFIGURATION: Define all available columns ---
-const COL_DEFS = [
-    { key: "gpu",         label: "GPU Model",   visible: true },
-    { key: "manufacturer",label: "Vendor",      visible: true },
-    { key: "test",        label: "Test Name",   visible: true },
-    { key: "version",     label: "Ver",         visible: true },
-    { key: "score",       label: "Score",       visible: false },
-    { key: "throughput",  label: "Throughput",  visible: true },
-    { key: "throughput_variance", label: "Throughput Variance", visible: false },
-    { key: "duration",    label: "Duration",    visible: true },
-    { key: "temp_max",    label: "Peak Temp",   visible: true },
-    { key: "power_max",   label: "Peak Power",  visible: true },
-    { key: "clock_avg",   label: "Avg Clock",   visible: true },
-    { key: "gpu_util_avg",label: "Avg GPU Util",visible: true },
-    { key: "memory_peak", label: "Peak Memory", visible: true },
-    { key: "energy_wh",   label: "Energy",      visible: true },
-    { key: "date",        label: "Date",        visible: true },
-    // --- Hidden by default (Pro Metrics) ---
-    { key: "efficiency",  label: "Efficiency (MB/J)", visible: false },
-    { key: "temp_mem",    label: "Mem Temp",    visible: false },
-    { key: "fan_max",     label: "Fan %",       visible: false },
-    { key: "pcie_gen",    label: "PCIe Gen",    visible: false },
-    { key: "pcie_width",  label: "PCIe Width",  visible: false },
-    { key: "throttle",    label: "Limit Reason",visible: false },
-    { key: "clock_min",   label: "Min Clock",   visible: false },
-    { key: "clock_max",   label: "Max Clock",   visible: false },
-    { key: "gpu_util_max",label: "Peak GPU Util",visible: false },
-    { key: "memory_total",label: "Total Memory",visible: false },
-    { key: "thermal_rise",label: "Thermal Rise",visible: false },
-    { key: "throttle_time",label: "Throttle Time",visible: false },
-    { key: "volts_core",  label: "Core (mV)",   visible: false },
-    { key: "volts_soc",   label: "SoC (mV)",    visible: false },
-    { key: "vram",     label: "VRAM",    visible: false },
-    // The vendor the board's VBIOS memory table was configured for, as the
-    // driver reports it: one value per card, not a survey of the chips.
-    { key: "memory_vendor", label: "Mem Vendor", visible: true },
-    { key: "memory_type",   label: "Mem Type",   visible: false },
-    { key: "driver",   label: "Driver",  visible: false },
-    { key: "toolkit",  label: "Toolkit", visible: false },
-    
-    { key: "power_limit", label: "TDP (W)",     visible: true }, 
-
-    // The GPU UUID the driver reported, published verbatim (decided
-    // 2026-08-31): it identifies the card, not a host, and it is what per-card
-    // history and dedup join on. Host identifiers are stripped upstream.
-    { key: "uuid",        label: "GPU ID",      visible: false },
-
-    // --- Clocks, limits, the state a run started in, and what the card is rated for ---
-    // Written by Pantheon releases after 1.2.4. "late" columns stay out of the column chooser until a published
-    // report carries a value for them, so nobody is offered a column that is N/A on every row; they are hidden by
-    // default either way. See "Why a column reads N/A" in the methodology.
-    { key: "mem_clock_avg",       label: "Avg Mem Clock",        visible: false, late: true },
-    { key: "mem_clock_max",       label: "Max Mem Clock",        visible: false, late: true },
-    { key: "temp_edge",           label: "Edge Temp",            visible: false, late: true },
-    { key: "temp_hotspot",        label: "Hotspot Temp",         visible: false, late: true },
-    { key: "thermal_margin",      label: "Thermal Margin",       visible: false, late: true },
-    { key: "throttle_power_s",    label: "Power Cap Active",     visible: false, late: true },
-    { key: "throttle_thermal_s",  label: "Thermal Limit Active", visible: false, late: true },
-    { key: "throttle_brake_s",    label: "Power Brake Active",   visible: false, late: true },
-    { key: "power_violation_s",   label: "Power Violation",      visible: false, late: true },
-    { key: "thermal_violation_s", label: "Thermal Violation",    visible: false, late: true },
-    { key: "start_temp",          label: "Start Temp",           visible: false, late: true },
-    { key: "start_power",         label: "Start Power",          visible: false, late: true },
-    { key: "start_util",          label: "Start GPU Util",       visible: false, late: true },
-    { key: "start_mem_used",      label: "Start Mem Used",       visible: false, late: true },
-    { key: "start_clock",         label: "Start Clock",          visible: false, late: true },
-    { key: "start_mem_clock",     label: "Start Mem Clock",      visible: false, late: true },
-    { key: "other_gpu_procs",     label: "Other GPU Procs",      visible: false, late: true },
-    { key: "host_load",           label: "Host Load (1m)",       visible: false, late: true },
-    { key: "cpu_util_avg",        label: "Host CPU Util",        visible: false, late: true },
-    { key: "cpu_busiest_avg",     label: "Busiest Host Core",    visible: false, late: true },
-    { key: "cpu_clock_avg",       label: "Host CPU Clock",       visible: false, late: true },
-    { key: "peak_bandwidth_gbs",  label: "Peak Memory BW",       visible: false, late: true },
-    { key: "bandwidth_pct",       label: "% of Peak Memory BW",  visible: false, late: true },
-    { key: "max_clock_mhz",       label: "Rated Clock",          visible: false, late: true },
-    { key: "max_mem_clock_mhz",   label: "Rated Mem Clock",      visible: false, late: true },
-    { key: "bus_width_bits",      label: "Memory Bus Width",     visible: false, late: true },
-    { key: "pcie_max_gen",        label: "PCIe Max Gen",         visible: false, late: true },
-    { key: "pcie_max_width",      label: "PCIe Max Width",       visible: false, late: true },
-    { key: "cuda_cores",          label: "CUDA Cores",           visible: false, late: true },
-    { key: "compute_units",       label: "Compute Units",        visible: false, late: true },
-    { key: "vbios",               label: "VBIOS",                visible: false, late: true },
-    { key: "temp_slowdown",       label: "Slowdown Temp",        visible: false, late: true },
+//
+// Columns are grouped by what they describe, not by when they were added: everything about the GPU's memory sits
+// together, the host's CPU columns sit together, and so on. The table and the column chooser both follow this order,
+// and the chooser prints each group's title above its columns. Add a new column to the group it belongs to.
+//
+// "late" columns are written by Pantheon releases after 1.2.4. They stay out of the column chooser until a published
+// report carries a value for them, so nobody is offered a column that is N/A on every row; they are hidden by
+// default either way. See "Why a column reads N/A" in the methodology.
+const COLUMN_GROUPS = [
+    { title: "Workload", columns: [
+        { key: "gpu",         label: "GPU Model",   visible: true },
+        { key: "manufacturer",label: "Vendor",      visible: true },
+        { key: "test",        label: "Test Name",   visible: true },
+        { key: "version",     label: "Ver",         visible: true },
+    ] },
+    { title: "Result", columns: [
+        { key: "throughput",  label: "Throughput",  visible: true },
+        { key: "score",       label: "Score",       visible: false },
+        { key: "throughput_variance", label: "Throughput Variance", visible: false },
+        { key: "efficiency",  label: "Efficiency (MB/J)", visible: false },
+    ] },
+    { title: "Run", columns: [
+        { key: "duration",    label: "Duration",    visible: true },
+        { key: "date",        label: "Date",        visible: true },
+        // The command Pantheon ran for the workload, with the directory removed: the program's file name, the GPU index, the
+        // seconds, the memory share and the flags. It is the workload's own command line, not the `pantheon` command the user
+        // typed, which no report records. Long, so hidden until someone asks for it.
+        { key: "command", label: "Workload command", visible: false },
+        { key: "driver",   label: "Driver",  visible: false },
+        { key: "toolkit",  label: "Toolkit", visible: false },
+    ] },
+    { title: "GPU memory", columns: [
+        { key: "memory_total",label: "Total Memory",visible: false },
+        { key: "vram",     label: "VRAM",    visible: false },
+        { key: "memory_type",   label: "Mem Type",   visible: false },
+        // The vendor the board's VBIOS memory table was configured for, as the
+        // driver reports it: one value per card, not a survey of the chips.
+        { key: "memory_vendor", label: "Mem Vendor", visible: true },
+        { key: "bus_width_bits",      label: "Memory Bus Width",     visible: false, late: true },
+        { key: "max_mem_clock_mhz",   label: "Rated Mem Clock",      visible: false, late: true },
+        { key: "peak_bandwidth_gbs",  label: "Peak Memory BW",       visible: false, late: true },
+        { key: "memory_peak", label: "Peak Memory", visible: true },
+        { key: "mem_clock_avg",       label: "Avg Mem Clock",        visible: false, late: true },
+        { key: "mem_clock_max",       label: "Max Mem Clock",        visible: false, late: true },
+        { key: "bandwidth_pct",       label: "% of Peak Memory BW",  visible: false, late: true },
+        { key: "temp_mem",    label: "Mem Temp",    visible: false },
+        { key: "start_mem_used",      label: "Start Mem Used",       visible: false, late: true },
+        { key: "start_mem_clock",     label: "Start Mem Clock",      visible: false, late: true },
+    ] },
+    { title: "Clocks", columns: [
+        { key: "clock_avg",   label: "Avg Clock",   visible: true },
+        { key: "clock_min",   label: "Min Clock",   visible: false },
+        { key: "clock_max",   label: "Max Clock",   visible: false },
+        { key: "max_clock_mhz",       label: "Rated Clock",          visible: false, late: true },
+        { key: "start_clock",         label: "Start Clock",          visible: false, late: true },
+    ] },
+    { title: "Power", columns: [
+        { key: "power_max",   label: "Peak Power",  visible: true },
+        { key: "energy_wh",   label: "Energy",      visible: true },
+        { key: "power_limit", label: "TDP (W)",     visible: true },
+        { key: "start_power",         label: "Start Power",          visible: false, late: true },
+        { key: "volts_core",  label: "Core (mV)",   visible: false },
+        { key: "volts_soc",   label: "SoC (mV)",    visible: false },
+    ] },
+    { title: "Temperature", columns: [
+        { key: "temp_max",    label: "Peak Temp",   visible: true },
+        { key: "thermal_rise",label: "Thermal Rise",visible: false },
+        { key: "temp_edge",           label: "Edge Temp",            visible: false, late: true },
+        { key: "temp_hotspot",        label: "Hotspot Temp",         visible: false, late: true },
+        { key: "thermal_margin",      label: "Thermal Margin",       visible: false, late: true },
+        { key: "temp_slowdown",       label: "Slowdown Temp",        visible: false, late: true },
+        { key: "start_temp",          label: "Start Temp",           visible: false, late: true },
+        { key: "fan_max",     label: "Fan %",       visible: false },
+    ] },
+    { title: "Throttling", columns: [
+        { key: "throttle",    label: "Limit Reason",visible: false },
+        { key: "throttle_time",label: "Throttle Time",visible: false },
+        { key: "throttle_power_s",    label: "Power Cap Active",     visible: false, late: true },
+        { key: "throttle_thermal_s",  label: "Thermal Limit Active", visible: false, late: true },
+        { key: "throttle_brake_s",    label: "Power Brake Active",   visible: false, late: true },
+        { key: "power_violation_s",   label: "Power Violation",      visible: false, late: true },
+        { key: "thermal_violation_s", label: "Thermal Violation",    visible: false, late: true },
+    ] },
+    { title: "GPU load", columns: [
+        { key: "gpu_util_avg",label: "Avg GPU Util",visible: true },
+        { key: "gpu_util_max",label: "Peak GPU Util",visible: false },
+        { key: "start_util",          label: "Start GPU Util",       visible: false, late: true },
+        { key: "other_gpu_procs",     label: "Other GPU Procs",      visible: false, late: true },
+    ] },
+    { title: "PCIe", columns: [
+        { key: "pcie_gen",    label: "PCIe Gen",    visible: false },
+        { key: "pcie_width",  label: "PCIe Width",  visible: false },
+        { key: "pcie_max_gen",        label: "PCIe Max Gen",         visible: false, late: true },
+        { key: "pcie_max_width",      label: "PCIe Max Width",       visible: false, late: true },
+    ] },
+    { title: "Host", columns: [
+        { key: "host_load",           label: "Host Load (1m)",       visible: false, late: true },
+        { key: "cpu_util_avg",        label: "Host CPU Util",        visible: false, late: true },
+        { key: "cpu_busiest_avg",     label: "Busiest Host Core",    visible: false, late: true },
+        { key: "cpu_clock_avg",       label: "Host CPU Clock",       visible: false, late: true },
+    ] },
+    { title: "Card", columns: [
+        // The GPU UUID the driver reported, published verbatim (decided
+        // 2026-08-31): it identifies the card, not a host, and it is what per-card
+        // history and dedup join on. Host identifiers are stripped upstream.
+        { key: "uuid",        label: "GPU ID",      visible: false },
+        { key: "cuda_cores",          label: "CUDA Cores",           visible: false, late: true },
+        { key: "compute_units",       label: "Compute Units",        visible: false, late: true },
+        { key: "vbios",               label: "VBIOS",                visible: false, late: true },
+    ] },
 ];
+
+// The flat list the rest of this file works with, in group order, each column knowing its group.
+const COL_DEFS = COLUMN_GROUPS.flatMap(group => group.columns.map(col => Object.assign(col, { group: group.title })));
 
 // The unit of each late column, for the cell and for the spreadsheet header. They are named by what they are, not
 // by the substrings the generic rules below match on ("power_violation_s" holds seconds, not watts), so these are
@@ -476,6 +507,9 @@ function renderTable(data) {
                 else if (col.key === "version") {
                     td.className = "benchmark-cell-version";
                 }
+                else if (col.key === "command") {
+                    td.className = "benchmark-cell-command";
+                }
 
                 td.textContent = val;
                 tr.appendChild(td);
@@ -836,7 +870,16 @@ function initColumnMenu() {
     // --- Create Individual Columns ---
     let itemCheckboxes = [];
 
+    let lastGroup = null;
     chooserColumns.forEach(col => {
+        // A group's title goes above its first column. A group none of whose columns is offered gets no title.
+        if (col.group !== lastGroup) {
+            lastGroup = col.group;
+            const heading = document.createElement("div");
+            heading.className = "benchmark-menu-group";
+            heading.textContent = col.group;
+            menu.appendChild(heading);
+        }
         let div = document.createElement("div");
         div.style.marginBottom = "5px";
         let label = document.createElement("label");
