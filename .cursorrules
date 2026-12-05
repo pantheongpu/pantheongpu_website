@@ -7,9 +7,12 @@ must never be committed here.
 
 ## Workflow
 - Verify before pushing: `python3 -m pytest` and `python3 -m mkdocs build --strict`.
-- `docs/assets/web_data.json` is generated from `database/` by
-  `python3 website_utils/generate_web_data.py`. Regenerate and commit it after
-  changing reports; never hand-edit generated files (including docs/release.md).
+- `docs/assets/web_data.json`, `gpu_history.json` and `unsupported_workloads.json`
+  are generated from `database/` by `python3 website_utils/generate_web_data.py`.
+  They are git-ignored build output: never commit them (pytest generates them when
+  they are missing or stale). The coverage table in docs/methodology.md is also
+  rewritten by that script and is committed. Never hand-edit generated files
+  (including docs/release.md).
 
 ## Hard Rules
 - Public repo: benchmark reports must not contain host identifiers

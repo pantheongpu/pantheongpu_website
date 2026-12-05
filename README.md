@@ -17,7 +17,8 @@ forms for benchmark submissions and reproducible hardware regressions. See
 - `docs/` - MkDocs pages, styles, JavaScript, images, and generated web assets.
 - `database/` - Raw `pantheon_report_*.json` benchmark reports.
 - `website_utils/generate_web_data.py` - Converts raw reports into
-  `docs/assets/web_data.json`.
+  `docs/assets/web_data.json`, `gpu_history.json` and `unsupported_workloads.json`
+  (build output, git-ignored).
 - `mkdocs.yml` - Site navigation, theme, analytics, CSS, and JavaScript config.
 - `.github/workflows/deploy.yml` - GitHub Pages deployment workflow.
 
@@ -43,8 +44,11 @@ python -m pip install -r requirements.txt
 
 ## Generate Benchmark Data
 
-The benchmark dashboard reads from `docs/assets/web_data.json`. Regenerate it
-after adding or updating reports in `database/`:
+The benchmark dashboard reads from `docs/assets/web_data.json`, with
+`gpu_history.json` and `unsupported_workloads.json` beside it. These are build
+output: they are git-ignored and never committed. Generate them before you
+preview the site (`mkdocs serve`), and after adding or updating reports in
+`database/`:
 
 ```bash
 python3 website_utils/generate_web_data.py
@@ -76,18 +80,22 @@ Use this before opening a pull request or publishing changes.
 
 The CI workflow runs on every push, pull request, and manual dispatch. It
 installs the Python dependencies on Python 3.11 and 3.12, runs `pip check`,
-runs the pytest suite, regenerates benchmark data, verifies that
-`docs/assets/web_data.json` has no uncommitted drift, and builds the MkDocs
-site in strict mode. The deploy workflow repeats the same data freshness,
-test, and build checks before publishing to GitHub Pages from `main`.
+generates the benchmark data, runs the pytest suite against it, verifies that
+the toolkit coverage table in `docs/methodology.md` has no uncommitted drift,
+and builds the MkDocs site in strict mode. The deploy workflow repeats the
+same generate, test, and build steps before publishing to GitHub Pages from
+`main`.
 
-If CI reports that `docs/assets/web_data.json` is out of sync, regenerate and
-commit it:
+If CI reports that the toolkit coverage table in `docs/methodology.md` is out of
+sync, regenerate and commit that page:
 
 ```bash
 python3 website_utils/generate_web_data.py
-git add docs/assets/web_data.json
+git add docs/methodology.md
 ```
+
+The three `docs/assets/*.json` files are not part of a pull request; pytest
+generates them itself when they are missing or older than the reports.
 
 ## Installing Pantheon and Downloading Releases
 
@@ -221,6 +229,6 @@ to create repository dispatch events in `pantheongpu/pantheongpu_website`.
 ## Deployment
 
 Pushing to `main` runs the GitHub Actions workflow in
-`.github/workflows/deploy.yml`. The workflow installs dependencies, regenerates
-`docs/assets/web_data.json`, verifies the site, and publishes the MkDocs site
-to GitHub Pages.
+`.github/workflows/deploy.yml`. The workflow installs dependencies, generates
+the benchmark data (`docs/assets/web_data.json` and its companions), verifies the
+site, and publishes the MkDocs site to GitHub Pages.
