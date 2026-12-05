@@ -1,0 +1,22 @@
+Origin: Pantheon
+Label: Pantheon
+Suite: stable
+Codename: stable
+Architectures: all amd64 arm64
+Components: main
+Description: Pantheon GPU stress testing and diagnostics
+Date: Thu, 01 Jan 1970 00:00:00 UTC
+MD5Sum:
+ dda8ad8480592ca5c8c5c0d9517de9c7 6474 main/binary-all/Packages
+ c00fc061713a600da245a60a161371af 1303 main/binary-all/Packages.gz
+ dda8ad8480592ca5c8c5c0d9517de9c7 6474 main/binary-amd64/Packages
+ c00fc061713a600da245a60a161371af 1303 main/binary-amd64/Packages.gz
+ dda8ad8480592ca5c8c5c0d9517de9c7 6474 main/binary-arm64/Packages
+ c00fc061713a600da245a60a161371af 1303 main/binary-arm64/Packages.gz
+SHA256:
+ 0b5c1b391f474a320919c49513403bcb82a5ee490b710840860d6a7ce2558e56 6474 main/binary-all/Packages
+ b824a23e31701721ce3ff4802b06c1a7d76a28e3dfd4b85df5024e504c7aae14 1303 main/binary-all/Packages.gz
+ 0b5c1b391f474a320919c49513403bcb82a5ee490b710840860d6a7ce2558e56 6474 main/binary-amd64/Packages
+ b824a23e31701721ce3ff4802b06c1a7d76a28e3dfd4b85df5024e504c7aae14 1303 main/binary-amd64/Packages.gz
+ 0b5c1b391f474a320919c49513403bcb82a5ee490b710840860d6a7ce2558e56 6474 main/binary-arm64/Packages
+ b824a23e31701721ce3ff4802b06c1a7d76a28e3dfd4b85df5024e504c7aae14 1303 main/binary-arm64/Packages.gz
