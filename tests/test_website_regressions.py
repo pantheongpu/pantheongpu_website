@@ -787,6 +787,16 @@ def test_ensure_generated_data_regenerates_only_what_is_missing_or_stale(tmp_pat
     assert stale_outputs(tmp_path, outputs) == [outputs[0]]
 
 
+def test_every_workflow_that_runs_pytest_installs_node_for_the_explorer_tests():
+    # The explorer tests need node and fail, rather than skip, when CI is set. A job container without it fails the
+    # whole workflow at the test step, and for Publish Website that means the site is not deployed.
+    workflows = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+    running_pytest = [path for path in workflows if "pytest" in path.read_text(encoding="utf-8")]
+    assert {path.name for path in running_pytest} >= {"ci.yml", "deploy.yml", "mirror-pantheon-release.yml"}
+    for path in running_pytest:
+        assert "nodejs" in path.read_text(encoding="utf-8"), path.name + " runs pytest without installing nodejs"
+
+
 def test_mirror_release_workflow_accepts_manual_and_dispatch_events_and_validates_assets():
     workflow = read(".github/workflows/mirror-pantheon-release.yml")
 
