@@ -727,7 +727,8 @@ def test_the_generated_benchmark_assets_are_ignored_and_not_tracked():
         assert "/" + asset in ignore, asset
     if shutil.which("git") is None or not (ROOT / ".git").exists():
         pytest.skip("needs a git checkout")
-    tracked = subprocess.run(["git", "ls-files", "--", *GENERATED_ASSETS], cwd=ROOT,
+    # The CI job container runs as root over a checkout another user owns, which git refuses to read unless told.
+    tracked = subprocess.run(["git", "-c", "safe.directory=*", "ls-files", "--", *GENERATED_ASSETS], cwd=ROOT,
                              capture_output=True, text=True, timeout=60)
     assert tracked.returncode == 0, tracked.stderr
     assert tracked.stdout.split() == [], "a generated file is tracked again: " + tracked.stdout
@@ -779,7 +780,10 @@ def test_ensure_generated_data_regenerates_only_what_is_missing_or_stale(tmp_pat
     os.utime(source, (4_000, 4_000))                                      # so does a newer generator
     assert ensure_generated_data(tmp_path, outputs, generate) is True and len(runs) == 3
 
-    outputs[0].unlink()                                                    # and a missing file
+    for path in outputs:                                                   # bring both up to date again
+        os.utime(path, (5_000, 5_000))
+    assert stale_outputs(tmp_path, outputs) == []
+    outputs[0].unlink()                                                    # a missing file is stale on its own
     assert stale_outputs(tmp_path, outputs) == [outputs[0]]
 
 
