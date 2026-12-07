@@ -1,6 +1,6 @@
 """Make sure the files generate_web_data.py writes exist and are not older than what they are built from.
 
-docs/assets/web_data.json, gpu_history.json and unsupported_workloads.json are build output: they are not committed.
+docs/assets/web_data.json, gpu_history.json, unsupported_workloads.json and fault_ledger.json are build output: they are not committed.
 CI, the deploy workflow and the release mirror generate them before they test or build. Anyone running pytest or
 mkdocs by hand needs them too, so the test suite calls ensure_generated_data() when it starts and regenerates
 only what is missing or stale. ``python website_utils/ensure_generated_data.py`` does the same from a shell.
@@ -20,6 +20,7 @@ GENERATED_FILES = (
     ASSETS_DIR / "web_data.json",
     ASSETS_DIR / "gpu_history.json",
     ASSETS_DIR / "unsupported_workloads.json",
+    ASSETS_DIR / "fault_ledger.json",
 )
 
 
@@ -27,7 +28,7 @@ def newest_input_mtime(root=ROOT_DIR):
     """The latest modification time among everything the generated files are built from."""
     root = Path(root)
     newest = 0.0
-    for pattern in ("database/**/*.json", "website_utils/*.py", "website_utils/*.json"):
+    for pattern in ("database/**/*.json", "faults/**/*.json", "website_utils/*.py", "website_utils/*.json"):
         for path in root.glob(pattern):
             try:
                 newest = max(newest, path.stat().st_mtime)

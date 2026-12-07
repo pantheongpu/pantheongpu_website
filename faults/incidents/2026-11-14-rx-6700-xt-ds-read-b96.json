@@ -1,0 +1,16 @@
+{
+  "id": "2026-11-14-rx-6700-xt-ds-read-b96",
+  "date": "2026-11-14",
+  "gpu": "AMD Radeon RX 6700 XT",
+  "class": "induced",
+  "kind": "hang",
+  "summary": "A test kernel that issues the ds_read_b96 instruction, run on the RX 6700 XT (gfx1031) under a profiler, took a GPU page fault. The driver then logged that the system management unit was not responding and that it failed to resume the compute stack, and every HIP program on the machine hung, including one that used a second, different card.",
+  "signals": [
+    "gfx page fault",
+    "SMU: no response",
+    "failed to resume KFD"
+  ],
+  "what_we_know": "The same instruction ran without a fault on the RX 6800 (gfx1030) in the same machine. Two processes stayed in uninterruptible sleep and could not be killed. A reboot cleared it, and the machine has worked normally since.",
+  "what_we_do_not_know": "Whether the fault is the instruction itself on gfx1031, the profiler's instrumentation, or this one card. We have not repeated it on the 6700 XT.",
+  "recovery": "Reboot."
+}
