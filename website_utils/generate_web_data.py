@@ -2,12 +2,15 @@ import os
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 try:  # run as a script (python3 website_utils/generate_web_data.py)
+    import fault_ledger
     from gpu_identity import public_gpu_id as _public_gpu_id
     from memory_specs import SPEC_SOURCE, spec_memory_type
 except ImportError:  # imported as a package (tests, other modules)
+    from website_utils import fault_ledger
     from website_utils.gpu_identity import public_gpu_id as _public_gpu_id
     from website_utils.memory_specs import SPEC_SOURCE, spec_memory_type
 
@@ -22,6 +25,8 @@ DB_DIR = ROOT_DIR / "database"
 OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "web_data.json"
 UNSUPPORTED_OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "unsupported_workloads.json"
 HISTORY_OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "gpu_history.json"
+FAULT_LEDGER_OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "fault_ledger.json"
+FAULT_INCIDENTS_DIR = ROOT_DIR / "faults" / "incidents"
 METHODOLOGY_FILE = ROOT_DIR / "docs" / "methodology.md"
 TUNED_REPORTS_FILE = ROOT_DIR / "website_utils" / "tuned_reports.json"
 
@@ -762,7 +767,8 @@ def tuned_setting(report_name, g_info, listed, declared=None):
     return declared or listed.get(report_name) or power_cap_setting(g_info)
 
 
-def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_file=TUNED_REPORTS_FILE):
+def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_file=TUNED_REPORTS_FILE,
+         incidents_dir=FAULT_INCIDENTS_DIR):
     db_dir = Path(db_dir)
     output_file = Path(output_file)
     listed_tuned = load_tuned_reports(tuned_file)
@@ -1029,6 +1035,13 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
     unsupported_output = output_file.with_name(UNSUPPORTED_OUTPUT_FILE.name)
     with open(unsupported_output, 'w', encoding="utf-8") as f:
         json.dump(unsupported, f, indent=2, cls=NumpyEncoder, allow_nan=False)
+
+    # The error ledger reads the same reports, so it is written beside the other assets and follows output_file the way
+    # they do. Incidents are hand-written files kept outside database/, which holds reports only.
+    ledger_output = output_file.with_name(FAULT_LEDGER_OUTPUT_FILE.name)
+    ledger = fault_ledger.write_ledger(ledger_output, db_dir, incidents_dir, sys.modules[__name__])
+    print(f"[Generate] Error ledger: {ledger['summary']['cards_with_findings']} card(s) with findings, "
+          f"{len(ledger['incidents'])} incident(s).")
 
     if methodology_file is not None:
         update_methodology_coverage(rows, methodology_file)

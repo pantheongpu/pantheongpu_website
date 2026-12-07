@@ -329,7 +329,7 @@ def test_documentation_pages_keep_the_navigation_sidebar():
     # hid it to give their charts room; the charts do not need it.
     for page in ("docs/methodology.md", "docs/getting-started.md",
                  "docs/community.md", "docs/programs-support.md", "docs/team.md",
-                 "docs/benchmark-comparisons.md", "docs/gpu-history.md"):
+                 "docs/benchmark-comparisons.md", "docs/gpu-history.md", "docs/gpu-errors.md"):
         assert "hide:" not in read(page).split("# ")[0], page
 
 
@@ -718,7 +718,8 @@ def test_ci_checks_generated_data_drift_and_dependency_health():
     assert 'git config --global --add safe.directory "$GITHUB_WORKSPACE"' in mirror
 
 
-GENERATED_ASSETS = ("docs/assets/web_data.json", "docs/assets/gpu_history.json", "docs/assets/unsupported_workloads.json")
+GENERATED_ASSETS = ("docs/assets/web_data.json", "docs/assets/gpu_history.json", "docs/assets/unsupported_workloads.json",
+                    "docs/assets/fault_ledger.json")
 
 
 def test_the_generated_benchmark_assets_are_ignored_and_not_tracked():

@@ -1,0 +1,15 @@
+{
+  "id": "2026-09-22-rtx-3080-ti-bar0-sweep",
+  "date": "2026-09-22",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "class": "induced",
+  "kind": "firmware-halt",
+  "driver": "595.84",
+  "summary": "A read-only sweep of the card's first 64 KiB of control registers, run while the NVIDIA driver was loaded and the card was idle, was followed at once by Xid 62 (internal microcontroller halt) and Xid 154 (GPU reset required).",
+  "signals": [
+    "Xid 62",
+    "Xid 154"
+  ],
+  "what_we_know": "The sweep read the whole range and returned mostly privilege-error values. The two Xids were logged immediately afterwards, and Xid 154 means the driver wanted the GPU reset. We have not run a register sweep on a card with a driver bound since.",
+  "what_we_do_not_know": "Which register caused it. Some registers have side effects on read, and some belong to firmware while the driver runs, but we did not narrow it down, and we do not know whether the same sweep would do the same on another unit of this model."
+}
