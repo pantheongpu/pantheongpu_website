@@ -108,12 +108,17 @@ def host_columns(data):
 
 def virtualization_label(virtualization, container):
     """"Bare metal", "kvm" or "kvm, docker container" from what systemd-detect-virt said, or None when it said nothing."""
-    virt = clean_text(virtualization) if isinstance(virtualization, str) else None
-    if virt is None:
-        return None
-    label = "Bare metal" if virt.lower() == "none" else virt
-    cont = clean_text(container) if isinstance(container, str) else None
-    if cont and cont.lower() != "none":
+    # "none" is what systemd-detect-virt says on bare metal, and clean_text would read it as "no value".
+    virt = virtualization.strip() if isinstance(virtualization, str) else ""
+    if virt.lower() == "none":
+        label = "Bare metal"
+    else:
+        label = clean_text(virt)
+        if label is None:
+            return None
+    cont = container.strip() if isinstance(container, str) else ""
+    cont = None if cont.lower() == "none" else clean_text(cont)
+    if cont:
         label = f"{label}, {cont} container" if label != "Bare metal" else f"{cont} container on bare metal"
     return label
 

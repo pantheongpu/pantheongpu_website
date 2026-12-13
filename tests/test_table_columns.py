@@ -269,7 +269,7 @@ def test_an_old_report_gets_no_label_it_cannot_support(tmp_path):
     old = {"Test Name": "memory_read", "GPU ID": 0, "Score": 250.0, "Unit": "GB/s", "Duration (s)": 300,
            "Max Power (W)": 300.0, "Max Temp (C)": 65.0, "Avg Clock(MHz)": 1700}
     [published] = generate(tmp_path, {"old.json": [old]})
-    assert "run_quality" not in published and "ras_status" not in published
+    assert published["run_quality"] == "N/A" and published["ras_status"] == "N/A"
     assert published["power_avg"] == "N/A" and "mem_share" not in published
 
 

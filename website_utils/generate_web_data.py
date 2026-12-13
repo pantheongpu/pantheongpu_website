@@ -1034,6 +1034,9 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                     record.update(table_columns.profile_columns(test))
                     record.update(ras_columns)
                     record.update(table_columns.derived_columns(record, ras_counts))
+                    # The two columns the table opens with are always in the row: N/A where they cannot be told.
+                    for field in table_columns.ALWAYS_COLUMNS:
+                        record.setdefault(field, "N/A")
 
                     # The leaderboard keeps one row per card, workload and
                     # release, so a card that slows down over time is invisible

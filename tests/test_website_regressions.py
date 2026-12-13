@@ -2865,7 +2865,7 @@ def test_the_column_chooser_groups_columns_by_what_they_describe(tmp_path):
         "Start Mem Used", "Start Mem Clock"}, memory
     elsewhere = [item["col"] for item in layout if "col" in item and item["col"] not in memory]
     # "Memory Share" is how much of the card's memory the run was told to use: a setting of the run, so it sits with Run.
-    assert not [c for c in elsewhere if re.search(r"\bMem\b|Memory|VRAM", c) and c != "Memory Share"], elsewhere
+    assert not [c for c in elsewhere if re.search(r"\bMem\b|Memory|VRAM", c) and c not in {"Memory Share", "Memory Throughput"}], elsewhere
     assert columns_of("Host") == ["Host Load (1m)", "Host CPU Util", "Busiest Host Core", "Host CPU Clock",
                                   "Peak Host CPU Util", "Host CPU", "Host CPU Cores", "Host RAM", "Kernel", "Virtualization",
                                   "Provider", "Instance Type"]
