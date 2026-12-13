@@ -193,6 +193,7 @@ body, input, .md-nav__link, .md-typeset {
   border-radius: 4px;
 }
 .benchmark-cell-version { color: var(--pantheon-muted); }
+.benchmark-cell-flag { font-weight: 700; color: var(--pantheon-ink); }
 .benchmark-cell-test { font-family: "Roboto Mono", monospace; font-size: .82rem; color: var(--pantheon-ink); }
 .md-typeset table:not([class]) { box-shadow: none; border-color: var(--pantheon-line); }
 .md-typeset table:not([class]) th { color: var(--pantheon-muted); background: var(--pantheon-subtle); }
