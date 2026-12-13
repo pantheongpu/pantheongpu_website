@@ -4,9 +4,11 @@
 // together, the host's CPU columns sit together, and so on. The table and the column chooser both follow this order,
 // and the chooser prints each group's title above its columns. Add a new column to the group it belongs to.
 //
-// "late" columns are written by Pantheon releases after 1.2.4. They stay out of the column chooser until a published
-// report carries a value for them, so nobody is offered a column that is N/A on every row; they are hidden by
-// default either way. See "Why a column reads N/A" in the methodology.
+// "late" columns are written by Pantheon releases after 1.2.4, or exist only for some runs (a profiled run's counters,
+// a report that names its CPU). They stay out of the column chooser until a published report carries a value for them,
+// so nobody is offered a column that is N/A on every row; they are hidden by default either way. The two columns that
+// are not late and are on by default, Run Quality and Error Status, are worked out for every run that can be checked.
+// See "Why a column reads N/A" in the methodology.
 const COLUMN_GROUPS = [
     { title: "Workload", columns: [
         { key: "gpu",         label: "GPU Model",   visible: true },
@@ -18,17 +20,24 @@ const COLUMN_GROUPS = [
         { key: "throughput",  label: "Throughput",  visible: true },
         { key: "score",       label: "Score",       visible: false },
         { key: "throughput_variance", label: "Throughput Variance", visible: false },
-        { key: "efficiency",  label: "Efficiency (MB/J)", visible: false },
+        { key: "efficiency",  label: "Efficiency", visible: false },
     ] },
     { title: "Run", columns: [
         { key: "duration",    label: "Duration",    visible: true },
         { key: "date",        label: "Date",        visible: true },
+        // One label for how fit the run is to compare: Clean, or what was wrong with it (error counters moved, thermal
+        // throttling, another process on the card, a card that was already busy). How it is worked out is in the methodology.
+        { key: "run_quality", label: "Run Quality", visible: true },
         // The command Pantheon ran for the workload, with the directory removed: the program's file name, the GPU index, the
         // seconds, the memory share and the flags. It is the workload's own command line, not the `pantheon` command the user
         // typed, which no report records. Long, so hidden until someone asks for it.
         { key: "command", label: "Workload command", visible: false },
         { key: "driver",   label: "Driver",  visible: false },
         { key: "toolkit",  label: "Toolkit", visible: false },
+        // The share of the card's memory the run was told to use (--mem). A 50 % and a 99 % run are not the same test.
+        { key: "mem_share",           label: "Memory Share",         visible: false, late: true },
+        { key: "runs_count",          label: "Runs on Card",         visible: false, late: true },
+        { key: "run_spread_pct",      label: "Run Spread",           visible: false, late: true },
     ] },
     { title: "GPU memory", columns: [
         { key: "memory_total",label: "Total Memory",visible: false },
@@ -45,6 +54,7 @@ const COLUMN_GROUPS = [
         { key: "mem_clock_max",       label: "Max Mem Clock",        visible: false, late: true },
         { key: "bandwidth_pct",       label: "% of Peak Memory BW",  visible: false, late: true },
         { key: "temp_mem",    label: "Mem Temp",    visible: false },
+        { key: "temp_mem_avg",label: "Avg Mem Temp",visible: false },
         { key: "start_mem_used",      label: "Start Mem Used",       visible: false, late: true },
         { key: "start_mem_clock",     label: "Start Mem Clock",      visible: false, late: true },
     ] },
@@ -53,18 +63,25 @@ const COLUMN_GROUPS = [
         { key: "clock_min",   label: "Min Clock",   visible: false },
         { key: "clock_max",   label: "Max Clock",   visible: false },
         { key: "max_clock_mhz",       label: "Rated Clock",          visible: false, late: true },
+        { key: "clock_pct_rated",     label: "% of Rated Clock",     visible: false, late: true },
+        { key: "time_near_rated_pct", label: "Time Near Rated Clock",visible: false, late: true },
+        { key: "clock_stability",     label: "Clock Stability",      visible: false, late: true },
         { key: "start_clock",         label: "Start Clock",          visible: false, late: true },
     ] },
     { title: "Power", columns: [
         { key: "power_max",   label: "Peak Power",  visible: true },
         { key: "energy_wh",   label: "Energy",      visible: true },
         { key: "power_limit", label: "TDP (W)",     visible: true },
+        { key: "power_limit_default", label: "Default TDP (W)", visible: false, late: true },
+        { key: "power_avg",   label: "Avg Power",   visible: false },
+        { key: "power_pct_tdp",       label: "% of TDP",             visible: false, late: true },
         { key: "start_power",         label: "Start Power",          visible: false, late: true },
         { key: "volts_core",  label: "Core (mV)",   visible: false },
         { key: "volts_soc",   label: "SoC (mV)",    visible: false },
     ] },
     { title: "Temperature", columns: [
         { key: "temp_max",    label: "Peak Temp",   visible: true },
+        { key: "temp_avg",    label: "Avg Temp",    visible: false },
         { key: "thermal_rise",label: "Thermal Rise",visible: false },
         { key: "temp_edge",           label: "Edge Temp",            visible: false, late: true },
         { key: "temp_hotspot",        label: "Hotspot Temp",         visible: false, late: true },
@@ -81,6 +98,8 @@ const COLUMN_GROUPS = [
         { key: "throttle_brake_s",    label: "Power Brake Active",   visible: false, late: true },
         { key: "power_violation_s",   label: "Power Violation",      visible: false, late: true },
         { key: "thermal_violation_s", label: "Thermal Violation",    visible: false, late: true },
+        // The share of the run any clock limit was active. A power cap counts, and most heavy loads sit at one.
+        { key: "throttle_share",      label: "Clock Limit Share",    visible: false, late: true },
     ] },
     { title: "GPU load", columns: [
         { key: "gpu_util_avg",label: "Avg GPU Util",visible: true },
@@ -93,12 +112,38 @@ const COLUMN_GROUPS = [
         { key: "pcie_width",  label: "PCIe Width",  visible: false },
         { key: "pcie_max_gen",        label: "PCIe Max Gen",         visible: false, late: true },
         { key: "pcie_max_width",      label: "PCIe Max Width",       visible: false, late: true },
+        { key: "pcie_tx_mbs",         label: "PCIe Tx",              visible: false, late: true },
+        { key: "pcie_rx_mbs",         label: "PCIe Rx",              visible: false, late: true },
+    ] },
+    // What the error counters did during the run. The status is the GPU errors page's reading of them, so the two agree:
+    // Clean means no counter moved apart from the link recovery idle PCIe links do routinely.
+    { title: "Errors", columns: [
+        { key: "ras_status",          label: "Error Status",         visible: true },
+        { key: "ras_findings",        label: "Error Findings",       visible: false, late: true },
+    ] },
+    // Only a profiled (--profile) run on an NVIDIA card has these.
+    { title: "Profiler", columns: [
+        { key: "sm_throughput_pct",     label: "SM Throughput",     visible: false, late: true },
+        { key: "memory_throughput_pct", label: "Memory Throughput", visible: false, late: true },
+        { key: "dram_throughput_pct",   label: "DRAM Throughput",   visible: false, late: true },
+        { key: "l2_hit_pct",            label: "L2 Hit Rate",       visible: false, late: true },
+        { key: "occupancy_pct",         label: "Occupancy",         visible: false, late: true },
+        { key: "bound_by",              label: "Bound By",          visible: false, late: true },
     ] },
     { title: "Host", columns: [
         { key: "host_load",           label: "Host Load (1m)",       visible: false, late: true },
         { key: "cpu_util_avg",        label: "Host CPU Util",        visible: false, late: true },
         { key: "cpu_busiest_avg",     label: "Busiest Host Core",    visible: false, late: true },
         { key: "cpu_clock_avg",       label: "Host CPU Clock",       visible: false, late: true },
+        { key: "cpu_util_max",        label: "Peak Host CPU Util",   visible: false, late: true },
+        { key: "cpu_model",           label: "Host CPU",             visible: false, late: true },
+        { key: "cpu_cores",           label: "Host CPU Cores",       visible: false, late: true },
+        { key: "host_ram_gb",         label: "Host RAM",             visible: false, late: true },
+        { key: "kernel",              label: "Kernel",               visible: false, late: true },
+        { key: "virtualization",      label: "Virtualization",       visible: false, late: true },
+        // Where a run on a rented cloud instance ran. The report does not say; website_utils/report_sources.json does.
+        { key: "provider",            label: "Provider",             visible: false, late: true },
+        { key: "instance_type",       label: "Instance Type",        visible: false, late: true },
     ] },
     { title: "Card", columns: [
         // The GPU UUID the driver reported, published verbatim (decided
@@ -108,6 +153,11 @@ const COLUMN_GROUPS = [
         { key: "cuda_cores",          label: "CUDA Cores",           visible: false, late: true },
         { key: "compute_units",       label: "Compute Units",        visible: false, late: true },
         { key: "vbios",               label: "VBIOS",                visible: false, late: true },
+        // How the card was set up for the run: settings that change what a result means.
+        { key: "ecc_mode",            label: "ECC",                  visible: false, late: true },
+        { key: "persistence_mode",    label: "Persistence Mode",     visible: false, late: true },
+        { key: "compute_mode",        label: "Compute Mode",         visible: false, late: true },
+        { key: "mig_mode",            label: "MIG Mode",             visible: false, late: true },
     ] },
 ];
 
@@ -130,6 +180,12 @@ const LATE_COLUMN_UNITS = {
     max_clock_mhz: "MHz", max_mem_clock_mhz: "MHz", bus_width_bits: "bit",
     pcie_max_gen: "", pcie_max_width: "", cuda_cores: "", compute_units: "",
     temp_slowdown: "\u00b0C",
+    mem_share: "%", runs_count: "", run_spread_pct: "%",
+    clock_pct_rated: "%", time_near_rated_pct: "%", clock_stability: "MHz",
+    power_limit_default: "W", power_pct_tdp: "%", throttle_share: "%",
+    pcie_tx_mbs: "MB/s", pcie_rx_mbs: "MB/s", ras_findings: "",
+    sm_throughput_pct: "%", memory_throughput_pct: "%", dram_throughput_pct: "%", l2_hit_pct: "%", occupancy_pct: "%",
+    cpu_util_max: "%", cpu_cores: "", host_ram_gb: "GB",
 };
 
 // The temperature columns that are readings of how hot the run got, and so are coloured when it was hot. The start
@@ -340,6 +396,10 @@ function compactNumber(value) {
     return trim(num);
 }
 
+// What "efficiency" is in, by the throughput unit it was worked out from: GB/s over watts is MB per joule, TFLOPS over
+// watts is GFLOPS per watt. Any other unit reads "<unit> per W".
+const EFFICIENCY_UNITS = { "GB/s": "MB/J", "TFLOPS": "GFLOPS/W" };
+
 function formatCellValue(row, key, display = false) {
     let val = row[key];
 
@@ -368,6 +428,10 @@ function formatCellValue(row, key, display = false) {
     }
     if (key === "throughput_variance") {
         return formatMetric(val, "%");
+    }
+    if (key === "efficiency") {
+        // Throughput per watt, in the unit the row's own throughput is in; the generator leaves it out when no power was read.
+        return formatMetric(val, EFFICIENCY_UNITS[row.unit] || (row.unit ? `${row.unit} per W` : ""));
     }
     if (key === "duration") {
         return isMissingValue(val) ? "N/A" : `${val}s`;
@@ -509,6 +573,10 @@ function renderTable(data) {
                 }
                 else if (col.key === "command") {
                     td.className = "benchmark-cell-command";
+                }
+                else if (col.key === "run_quality" || col.key === "ras_status") {
+                    // Bold for anything that is not clean, so a flagged run stands out in a column of "Clean".
+                    if (!["Clean", "Unavailable", "N/A"].includes(val)) td.className = "benchmark-cell-flag";
                 }
 
                 td.textContent = val;
@@ -949,7 +1017,8 @@ function getColorForTemp(temp) {
 const XLSX_COLUMN_UNITS = {
     throughput_variance: "%", duration: "s", throttle_time: "s",
     temp_max: "\u00b0C", temp_mem: "\u00b0C", thermal_rise: "\u00b0C",
-    power_max: "W", energy_wh: "Wh",
+    power_max: "W", power_avg: "W", energy_wh: "Wh",
+    temp_avg: "\u00b0C", temp_mem_avg: "\u00b0C",
     clock_avg: "MHz", clock_min: "MHz", clock_max: "MHz",
     gpu_util_avg: "%", gpu_util_max: "%",
     memory_peak: "MiB", memory_total: "MiB", vram: "MiB",
