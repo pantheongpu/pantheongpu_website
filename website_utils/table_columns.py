@@ -32,15 +32,18 @@ SATURATED_PCT = 60.0
 
 # Every key this module can add. The explorer offers a column for each of them only once a published row has a value.
 HOST_COLUMNS = ("cpu_model", "cpu_cores", "host_ram_gb", "kernel", "virtualization")
+# Where a rented run ran, from website_utils/report_sources.json (the report itself does not say).
+SOURCE_COLUMNS = ("provider", "instance_type")
 PROFILE_COLUMNS = ("sm_throughput_pct", "memory_throughput_pct", "dram_throughput_pct", "l2_hit_pct", "occupancy_pct",
                    "bound_by")
 DERIVED_COLUMNS = ("power_pct_tdp", "clock_pct_rated", "throttle_share")
 REPEATABILITY_COLUMNS = ("runs_count", "run_spread_pct")
-SPARSE_COLUMNS = (HOST_COLUMNS + PROFILE_COLUMNS + DERIVED_COLUMNS + REPEATABILITY_COLUMNS + ("ras_findings",))
+SPARSE_COLUMNS = (HOST_COLUMNS + SOURCE_COLUMNS + PROFILE_COLUMNS + DERIVED_COLUMNS + REPEATABILITY_COLUMNS + ("ras_findings",))
 # Always offered, because some data exists for every release: the error status and the run-quality label.
 ALWAYS_COLUMNS = ("ras_status", "run_quality")
 # Of those, the ones that hold words rather than a number (so they have no unit).
-TEXT_COLUMNS = ("cpu_model", "kernel", "virtualization", "bound_by", "ras_status", "run_quality")
+TEXT_COLUMNS = ("cpu_model", "kernel", "virtualization", "provider", "instance_type", "bound_by", "ras_status",
+                "run_quality")
 
 _NUMBER = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)")
 _UNSAFE_TEXT = re.compile(r"[^\w .,()@+/:-]")

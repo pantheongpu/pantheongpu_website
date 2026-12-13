@@ -141,6 +141,9 @@ const COLUMN_GROUPS = [
         { key: "host_ram_gb",         label: "Host RAM",             visible: false, late: true },
         { key: "kernel",              label: "Kernel",               visible: false, late: true },
         { key: "virtualization",      label: "Virtualization",       visible: false, late: true },
+        // Where a run on a rented cloud instance ran. The report does not say; website_utils/report_sources.json does.
+        { key: "provider",            label: "Provider",             visible: false, late: true },
+        { key: "instance_type",       label: "Instance Type",        visible: false, late: true },
     ] },
     { title: "Card", columns: [
         // The GPU UUID the driver reported, published verbatim (decided

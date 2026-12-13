@@ -31,6 +31,7 @@ FAULT_LEDGER_OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "fault_ledger.json"
 FAULT_INCIDENTS_DIR = ROOT_DIR / "faults" / "incidents"
 METHODOLOGY_FILE = ROOT_DIR / "docs" / "methodology.md"
 TUNED_REPORTS_FILE = ROOT_DIR / "website_utils" / "tuned_reports.json"
+REPORT_SOURCES_FILE = ROOT_DIR / "website_utils" / "report_sources.json"
 
 COVERAGE_START = "<!-- TOOLKIT_COVERAGE:START -->"
 COVERAGE_END = "<!-- TOOLKIT_COVERAGE:END -->"
@@ -756,6 +757,27 @@ def load_tuned_reports(path):
     return listed
 
 
+def load_report_sources(path):
+    """Report file name -> {"provider", "instance_type"}, from the manifest of runs made on rented cloud instances.
+
+    A report does not say where it ran; the bench driver does, and bench/report_sources.py writes this file from its
+    rig records. A missing file means no report is listed. A report named twice is refused.
+    """
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    with open(path, "r", encoding="utf-8") as fp:
+        manifest = json.load(fp)
+    listed = {}
+    for group in manifest.get("groups", []):
+        where = {"provider": str(group["provider"]), "instance_type": str(group["instance_type"])}
+        for name in group["reports"]:
+            if name in listed:
+                raise ValueError(f"{name} is listed twice in {path.name}")
+            listed[name] = where
+    return listed
+
+
 def power_cap_setting(g_info):
     """"power limit 298 W (default 350 W)" when the run enforced less than the card's default.
 
@@ -798,10 +820,11 @@ def tuned_setting(report_name, g_info, listed, declared=None):
 
 
 def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_file=TUNED_REPORTS_FILE,
-         incidents_dir=FAULT_INCIDENTS_DIR):
+         incidents_dir=FAULT_INCIDENTS_DIR, sources_file=REPORT_SOURCES_FILE):
     db_dir = Path(db_dir)
     output_file = Path(output_file)
     listed_tuned = load_tuned_reports(tuned_file)
+    report_sources = load_report_sources(sources_file)
     best_runs = {}
     history = []
     errors = []
@@ -1007,6 +1030,7 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                     # above. These read the finished record, so they come after absent sensors have become N/A.
                     ras_columns, ras_counts = table_columns.reliability(test)
                     record.update(table_columns.host_columns(data))
+                    record.update(report_sources.get(Path(f).name, {}))
                     record.update(table_columns.profile_columns(test))
                     record.update(ras_columns)
                     record.update(table_columns.derived_columns(record, ras_counts))

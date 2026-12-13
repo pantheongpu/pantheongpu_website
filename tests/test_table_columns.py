@@ -279,3 +279,43 @@ def test_every_key_the_module_can_add_has_an_explorer_column():
     added = set(tc.SPARSE_COLUMNS) | set(tc.ALWAYS_COLUMNS)
     assert added <= defined, sorted(added - defined)
     assert set(tc.TEXT_COLUMNS) <= added
+
+
+# --- where a rented run ran ---------------------------------------------------------------------------------------------
+
+def test_a_listed_report_gets_its_provider_and_instance_type_and_an_unlisted_one_gets_neither(tmp_path):
+    manifest = tmp_path / "sources.json"
+    manifest.write_text(json.dumps({"groups": [
+        {"provider": "AWS", "instance_type": "g5.2xlarge", "reports": ["listed.json"]}]}), encoding="utf-8")
+    db_dir = tmp_path / "database"
+    db_dir.mkdir()
+    write_report(db_dir, "listed.json", [row(300.0)], timestamp="2026-12-01 10:00:00")
+    write_report(db_dir, "unlisted.json", [row(310.0, **{"Test Name": "memory_write"})], timestamp="2026-12-02 10:00:00")
+    rows = generate_web_data.main(db_dir=db_dir, output_file=tmp_path / "docs" / "assets" / "web_data.json",
+                                  incidents_dir=tmp_path / "no-incidents", sources_file=manifest)
+    by_test = {r["test"]: r for r in rows}
+    assert (by_test["memory_read"]["provider"], by_test["memory_read"]["instance_type"]) == ("AWS", "g5.2xlarge")
+    assert "provider" not in by_test["memory_write"] and "instance_type" not in by_test["memory_write"]
+
+
+def test_a_report_listed_twice_in_the_sources_manifest_is_refused(tmp_path):
+    import pytest
+
+    manifest = tmp_path / "sources.json"
+    manifest.write_text(json.dumps({"groups": [
+        {"provider": "AWS", "instance_type": "g5.2xlarge", "reports": ["r.json"]},
+        {"provider": "Lambda", "instance_type": "gpu_1x_a10", "reports": ["r.json"]}]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="listed twice"):
+        generate_web_data.load_report_sources(manifest)
+    assert generate_web_data.load_report_sources(tmp_path / "missing.json") == {}
+
+
+def test_every_report_in_the_sources_manifest_is_published_and_the_file_names_no_machine():
+    manifest_text = read("website_utils/report_sources.json")
+    listed = generate_web_data.load_report_sources(generate_web_data.REPORT_SOURCES_FILE)
+    assert listed, "the manifest lists no report"
+    present = {p.name for p in generate_web_data.DB_DIR.rglob("*.json")}
+    assert sorted(set(listed) - present) == []
+    # Provider and instance type only: no instance id, address or host name.
+    assert not re.search(r"\bi-[0-9a-f]{8,}\b|\b\d{1,3}(?:\.\d{1,3}){3}\b|server\d", manifest_text)
+    assert {(v["provider"]) for v in listed.values()} <= {"AWS", "Lambda"}
