@@ -7,10 +7,12 @@ from pathlib import Path
 
 try:  # run as a script (python3 website_utils/generate_web_data.py)
     import fault_ledger
+    import table_columns
     from gpu_identity import public_gpu_id as _public_gpu_id
     from memory_specs import SPEC_SOURCE, spec_memory_type
 except ImportError:  # imported as a package (tests, other modules)
     from website_utils import fault_ledger
+    from website_utils import table_columns
     from website_utils.gpu_identity import public_gpu_id as _public_gpu_id
     from website_utils.memory_specs import SPEC_SOURCE, spec_memory_type
 
@@ -29,6 +31,7 @@ FAULT_LEDGER_OUTPUT_FILE = ROOT_DIR / "docs" / "assets" / "fault_ledger.json"
 FAULT_INCIDENTS_DIR = ROOT_DIR / "faults" / "incidents"
 METHODOLOGY_FILE = ROOT_DIR / "docs" / "methodology.md"
 TUNED_REPORTS_FILE = ROOT_DIR / "website_utils" / "tuned_reports.json"
+REPORT_SOURCES_FILE = ROOT_DIR / "website_utils" / "report_sources.json"
 
 COVERAGE_START = "<!-- TOOLKIT_COVERAGE:START -->"
 COVERAGE_END = "<!-- TOOLKIT_COVERAGE:END -->"
@@ -124,6 +127,9 @@ RETIRED_AI_UNITS_FIXED_IN = (1, 0, 19)
 ABSENT_WHEN_ZERO = {
     "clock_max",
     "clock_min",
+    # Average readings and the efficiency worked out from them: a run that read no power has none of the three, and the
+    # report writes 0 for each.
+    "efficiency",
     "energy_wh",
     # AMD reports carry a total of 0 MiB and a fan of 0 % when the driver
     # exposes neither; a card has memory, and a fan that is not there did not
@@ -133,9 +139,12 @@ ABSENT_WHEN_ZERO = {
     "gpu_util_max",
     "memory_peak",
     "memory_total",
+    "power_avg",
     "power_max",
+    "temp_avg",
     "temp_max",
     "temp_mem",
+    "temp_mem_avg",
     "volts_core",
     "volts_soc",
 }
@@ -167,6 +176,16 @@ RUN_CONTEXT_FIELDS = (
     ("cpu_util_avg", "Avg CPU Util (%)"),
     ("cpu_busiest_avg", "Avg Busiest Core (%)"),
     ("cpu_clock_avg", "Avg CPU Clock (MHz)"),
+    # Written by every release but never shown until now. "Mem Usage (%)" is the share of the card's memory the run was
+    # told to use (--mem), not what it ended up using: a 50 % and a 99 % run of one workload are not the same test.
+    ("mem_share", "Mem Usage (%)"),
+    ("cpu_util_max", "Max CPU Util (%)"),
+    # Written by Pantheon releases after 1.2.5: how steady the clock was, how much of the run it sat near its rating, and
+    # the PCIe traffic the card moved during the run.
+    ("clock_stability", "Clock Stability (MHz)"),
+    ("time_near_rated_pct", "Time Near Rated Clock (%)"),
+    ("pcie_tx_mbs", "PCIe Tx Avg (MB/s)"),
+    ("pcie_rx_mbs", "PCIe Rx Avg (MB/s)"),
 )
 # What each card is rated for: the web column on the left, the gpu_static_info key on the right.
 DEVICE_SPEC_FIELDS = (
@@ -179,6 +198,12 @@ DEVICE_SPEC_FIELDS = (
     ("compute_units", "compute_units"),
     ("vbios", "vbios_version"),
     ("temp_slowdown", "temp_slowdown_c"),
+    # How the card was set up. Reports from 1.2.5 carry the first four; "ecc_mode" is written by later releases.
+    ("persistence_mode", "persistence_mode"),
+    ("compute_mode", "compute_mode"),
+    ("mig_mode", "mig_mode"),
+    ("power_limit_default", "power_limit_default"),
+    ("ecc_mode", "ecc_mode"),
 )
 # The two workloads whose score is sequential device-memory bandwidth in GB/s. Every other GB/s workload measures
 # something else (PCIe, a thrasher, a cache), where a share of DRAM peak would be wrong.
@@ -273,6 +298,7 @@ HISTORY_FIELDS = (
     "power_max",
     "clock_avg",
     "throttle_time",
+    "mem_share",
     "tuned",
 )
 
@@ -454,14 +480,19 @@ def record_key(row):
     throughput was recorded) is a different quantity from a throughput; with
     the unit left out the two competed on raw magnitude.
     """
-    test = normalize(row.get("test"), "unknown").lower()
-    version = normalize(row.get("version"), "1.0.0")
-    unit = normalize(row.get("unit"), "")
+    return leaderboard_key(card_identity(row), row.get("test"), row.get("version"), row.get("duration"), row.get("unit"))
+
+
+def leaderboard_key(card, test, version, duration, unit):
+    """The key record_key builds, from its parts, so a history run and a leaderboard row of one measurement agree."""
+    test = normalize(test, "unknown").lower()
+    version = normalize(version, "1.0.0")
+    unit = normalize(unit, "")
     try:
-        duration = int(float(row.get("duration") or 0))
+        duration = int(float(duration or 0))
     except (TypeError, ValueError):
         duration = 0
-    return f"{card_identity(row)}|{test}|{version}|{duration}s|{unit}"
+    return f"{card}|{test}|{version}|{duration}s|{unit}"
 
 
 def to_float(value, default=0.0):
@@ -726,6 +757,27 @@ def load_tuned_reports(path):
     return listed
 
 
+def load_report_sources(path):
+    """Report file name -> {"provider", "instance_type"}, from the manifest of runs made on rented cloud instances.
+
+    A report does not say where it ran; the bench driver does, and bench/report_sources.py writes this file from its
+    rig records. A missing file means no report is listed. A report named twice is refused.
+    """
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    with open(path, "r", encoding="utf-8") as fp:
+        manifest = json.load(fp)
+    listed = {}
+    for group in manifest.get("groups", []):
+        where = {"provider": str(group["provider"]), "instance_type": str(group["instance_type"])}
+        for name in group["reports"]:
+            if name in listed:
+                raise ValueError(f"{name} is listed twice in {path.name}")
+            listed[name] = where
+    return listed
+
+
 def power_cap_setting(g_info):
     """"power limit 298 W (default 350 W)" when the run enforced less than the card's default.
 
@@ -768,10 +820,11 @@ def tuned_setting(report_name, g_info, listed, declared=None):
 
 
 def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_file=TUNED_REPORTS_FILE,
-         incidents_dir=FAULT_INCIDENTS_DIR):
+         incidents_dir=FAULT_INCIDENTS_DIR, sources_file=REPORT_SOURCES_FILE):
     db_dir = Path(db_dir)
     output_file = Path(output_file)
     listed_tuned = load_tuned_reports(tuned_file)
+    report_sources = load_report_sources(sources_file)
     best_runs = {}
     history = []
     errors = []
@@ -920,6 +973,9 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                         "duration": test.get("Duration (s)", 0),
                         "temp_max": test.get("Max Temp (C)", 0),
                         "power_max": test.get("Max Power (W)", 0),
+                        "power_avg": test.get("Avg Power (W)", 0),
+                        "temp_avg": test.get("Avg Temp (C)", 0),
+                        "temp_mem_avg": test.get("Avg Mem Temp (C)", 0),
                         "clock_avg": first_present(test, ["Avg Clock (MHz)", "Avg Clock(MHz)"], 0),
                         "clock_min": test.get("Min Clock (MHz)", 0),
                         "clock_max": test.get("Max Clock (MHz)", 0),
@@ -970,6 +1026,18 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                     for field in ABSENT_WHEN_ZERO:
                         record[field] = sensor_reading(record[field])
 
+                    # The host, the profiler's counters, the error status, and what can be worked out from the fields
+                    # above. These read the finished record, so they come after absent sensors have become N/A.
+                    ras_columns, ras_counts = table_columns.reliability(test)
+                    record.update(table_columns.host_columns(data))
+                    record.update(report_sources.get(Path(f).name, {}))
+                    record.update(table_columns.profile_columns(test))
+                    record.update(ras_columns)
+                    record.update(table_columns.derived_columns(record, ras_counts))
+                    # The two columns the table opens with are always in the row: N/A where they cannot be told.
+                    for field in table_columns.ALWAYS_COLUMNS:
+                        record.setdefault(field, "N/A")
+
                     # The leaderboard keeps one row per card, workload and
                     # release, so a card that slows down over time is invisible
                     # there: the good early run wins and every later, worse run
@@ -1019,10 +1087,23 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
     output_file.parent.mkdir(parents=True, exist_ok=True)
     rows = sorted(best_runs.values(), key=record_key)
 
+    history = dedupe_history(history)
+
+    # How many runs the card has of each workload, and how far they spread. The runs are the history's, which has
+    # already folded the several files one run writes into one point; tuned runs are a different setting, so they are
+    # not counted.
+    # Runs at a different memory share (--mem 50 against 99) are a different test, so they are counted apart.
+    scores = {}
+    for run in history:
+        if not run.get("tuned"):
+            key = leaderboard_key(run["card"], run.get("test"), run.get("version"), run.get("duration"), run.get("unit"))
+            scores.setdefault((key, run.get("mem_share")), []).append(run.get("score"))
+    for row in rows:
+        row.update(table_columns.repeatability(scores.get((record_key(row), row.get("mem_share")), [])))
+
     with open(output_file, 'w', encoding="utf-8") as f:
         json.dump(rows, f, indent=2, cls=NumpyEncoder, allow_nan=False)
 
-    history = dedupe_history(history)
     # Sorted so the committed file is byte-stable for the CI freshness check.
     history.sort(key=lambda run: (
         str(run.get("card")), str(run.get("test")),

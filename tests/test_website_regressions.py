@@ -2722,14 +2722,17 @@ NEEDS_NODE = pytest.mark.skipif(shutil.which("node") is None and not os.environ.
 
 @NEEDS_NODE
 def test_every_field_the_generator_publishes_has_an_explorer_column(tmp_path):
+    from website_utils import table_columns
     from website_utils.generate_web_data import DEVICE_SPEC_FIELDS, RUN_CONTEXT_FIELDS
 
-    published = {k for k, _ in RUN_CONTEXT_FIELDS} | {k for k, _ in DEVICE_SPEC_FIELDS} | {"peak_bandwidth_gbs", "bandwidth_pct"}
+    published = ({k for k, _ in RUN_CONTEXT_FIELDS} | {k for k, _ in DEVICE_SPEC_FIELDS}
+                 | {"peak_bandwidth_gbs", "bandwidth_pct"} | set(table_columns.SPARSE_COLUMNS))
     out = _explorer(tmp_path, [])
     assert set(out["lateKeys"]) == published, sorted(set(out["lateKeys"]) ^ published)
     assert out["lateVisibleByDefault"] == []                    # hidden until someone asks for them
-    # Every numeric column has a unit entry (for the cell and the spreadsheet header); only the VBIOS is text.
-    assert set(out["lateKeys"]) - set(out["lateUnitKeys"]) == {"vbios"}
+    # Every numeric column has a unit entry (for the cell and the spreadsheet header); the ones that hold words do not.
+    words = {"vbios", "ecc_mode", "persistence_mode", "compute_mode", "mig_mode"} | set(table_columns.TEXT_COLUMNS)
+    assert set(out["lateKeys"]) - set(out["lateUnitKeys"]) == words & set(out["lateKeys"])
 
 
 def test_only_heat_readings_are_coloured_not_the_start_temperature_or_a_rated_limit():
@@ -2784,15 +2787,56 @@ def test_late_columns_export_as_numbers_with_the_unit_in_the_header(tmp_path):
                         "VBIOS": "90.04.96.00.02", "Thermal Margin (°C)": ""}
 
 
+@NEEDS_NODE
+def test_worked_out_columns_show_their_unit_and_words_show_as_words(tmp_path):
+    row = {"unit": "GB/s", "efficiency": 4.1, "power_avg": 262.5, "power_pct_tdp": 75.0, "temp_avg": 61.0,
+           "clock_pct_rated": 81.4, "mem_share": 99, "runs_count": 3, "run_spread_pct": 9.5, "host_ram_gb": 216,
+           "pcie_tx_mbs": 12.5, "sm_throughput_pct": 17.5, "bound_by": "Memory", "run_quality": "Clean",
+           "ras_status": "Warning", "ras_findings": 0, "virtualization": "Bare metal", "ecc_mode": "Disabled"}
+    keys = list(row)[1:]
+    out = _explorer(tmp_path, [row], cells=[[0, key] for key in keys])
+    shown = dict(zip(keys, out["cells"]))
+    # "power_pct_tdp" holds a percentage: the generic rule for keys containing "power" would have called it watts.
+    assert shown["power_pct_tdp"] == "75 %" and shown["power_avg"] == "262.5 W" and shown["temp_avg"] == "61 \u00b0C"
+    assert shown["clock_pct_rated"] == "81.4 %" and shown["mem_share"] == "99 %" and shown["run_spread_pct"] == "9.5 %"
+    assert shown["runs_count"] == "3" and shown["host_ram_gb"] == "216 GB" and shown["pcie_tx_mbs"] == "12.5 MB/s"
+    assert shown["sm_throughput_pct"] == "17.5 %" and shown["ras_findings"] == "0"
+    assert shown["bound_by"] == "Memory" and shown["run_quality"] == "Clean" and shown["ras_status"] == "Warning"
+    assert shown["virtualization"] == "Bare metal" and shown["ecc_mode"] == "Disabled"
+    # Efficiency is in the unit of the row's own throughput, not always MB/J.
+    assert shown["efficiency"] == "4.1 MB/J"
+
+
+@NEEDS_NODE
+def test_efficiency_is_labelled_by_the_throughput_unit_it_came_from(tmp_path):
+    rows = [{"unit": "GB/s", "efficiency": 4.1}, {"unit": "TFLOPS", "efficiency": 93.4}, {"unit": "MAPS", "efficiency": 2.0},
+            {"unit": "GB/s", "efficiency": "N/A"}]
+    out = _explorer(tmp_path, rows, cells=[[i, "efficiency"] for i in range(len(rows))])
+    assert out["cells"] == ["4.1 MB/J", "93.4 GFLOPS/W", "2 MAPS per W", "N/A"]
+
+
+@NEEDS_NODE
+def test_worked_out_columns_export_numbers_for_numbers_and_text_for_words(tmp_path):
+    row = {"power_avg": 262.5, "power_pct_tdp": 75.0, "runs_count": 3, "run_quality": "Thermal throttled, Shared GPU",
+           "bound_by": "Latency"}
+    keys = ["power_avg", "power_pct_tdp", "runs_count", "temp_avg", "run_quality", "bound_by"]
+    out = _explorer(tmp_path, [row], xlsx={"keys": keys, "row": 0})
+    exported = dict(zip(out["xlsxHeader"], out["xlsxRow"]))
+    assert exported == {"Avg Power (W)": 262.5, "% of TDP (%)": 75.0, "Runs on Card": 3, "Avg Temp (\u00b0C)": "",
+                        "Run Quality": "Thermal throttled, Shared GPU", "Bound By": "Latency"}
+
+
 # --- The explorer's column order, and the workload command column -------------------------------------------------
 
 def _every_column_offered(tmp_path):
     """The chooser for a row that carries every newer field, so no column is held back for want of data."""
+    from website_utils import table_columns
     from website_utils.generate_web_data import DEVICE_SPEC_FIELDS, RUN_CONTEXT_FIELDS
 
     row = {"gpu": "NVIDIA Test", "test": "memory_read", "version": "1.2.5", "score": 1.0, "unit": "GB/s"}
     row.update({key: 1 for key, _ in RUN_CONTEXT_FIELDS})
     row.update({key: 1 for key, _ in DEVICE_SPEC_FIELDS})
+    row.update({key: 1 for key in table_columns.SPARSE_COLUMNS})
     row.update(peak_bandwidth_gbs=320.1, bandwidth_pct=81.6, command="memory_read 0 300 99 --verify")
     return _explorer(tmp_path, [row])
 
@@ -2802,7 +2846,7 @@ def test_the_column_chooser_groups_columns_by_what_they_describe(tmp_path):
     layout = _every_column_offered(tmp_path)["chooserLayout"]
     groups = [item["group"] for item in layout if "group" in item]
     assert groups == ["Workload", "Result", "Run", "GPU memory", "Clocks", "Power", "Temperature", "Throttling",
-                      "GPU load", "PCIe", "Host", "Card"]
+                      "GPU load", "PCIe", "Errors", "Profiler", "Host", "Card"]
 
     def columns_of(title):
         names, inside = [], False
@@ -2817,12 +2861,19 @@ def test_the_column_chooser_groups_columns_by_what_they_describe(tmp_path):
     memory = columns_of("GPU memory")
     assert set(memory) == {
         "Total Memory", "VRAM", "Mem Type", "Mem Vendor", "Memory Bus Width", "Rated Mem Clock", "Peak Memory BW",
-        "Peak Memory", "Avg Mem Clock", "Max Mem Clock", "% of Peak Memory BW", "Mem Temp", "Start Mem Used",
-        "Start Mem Clock"}, memory
+        "Peak Memory", "Avg Mem Clock", "Max Mem Clock", "% of Peak Memory BW", "Mem Temp", "Avg Mem Temp",
+        "Start Mem Used", "Start Mem Clock"}, memory
     elsewhere = [item["col"] for item in layout if "col" in item and item["col"] not in memory]
-    assert not [c for c in elsewhere if re.search(r"\bMem\b|Memory|VRAM", c)], elsewhere
-    assert columns_of("Host") == ["Host Load (1m)", "Host CPU Util", "Busiest Host Core", "Host CPU Clock"]
-    assert columns_of("Run") == ["Duration", "Date", "Workload command", "Driver", "Toolkit"]
+    # "Memory Share" is how much of the card's memory the run was told to use: a setting of the run, so it sits with Run.
+    assert not [c for c in elsewhere if re.search(r"\bMem\b|Memory|VRAM", c) and c not in {"Memory Share", "Memory Throughput"}], elsewhere
+    assert columns_of("Host") == ["Host Load (1m)", "Host CPU Util", "Busiest Host Core", "Host CPU Clock",
+                                  "Peak Host CPU Util", "Host CPU", "Host CPU Cores", "Host RAM", "Kernel", "Virtualization",
+                                  "Provider", "Instance Type"]
+    assert columns_of("Run") == ["Duration", "Date", "Run Quality", "Workload command", "Driver", "Toolkit",
+                                 "Memory Share", "Runs on Card", "Run Spread"]
+    assert columns_of("Errors") == ["Error Status", "Error Findings"]
+    assert columns_of("Profiler") == ["SM Throughput", "Memory Throughput", "DRAM Throughput", "L2 Hit Rate", "Occupancy",
+                                      "Bound By"]
 
 
 @NEEDS_NODE
@@ -2834,7 +2885,7 @@ def test_every_explorer_column_is_defined_once_and_the_default_view_keeps_its_co
     # stylesheet lets that column wrap, by position.
     assert set(out["defaultVisible"]) == {
         "GPU Model", "Vendor", "Test Name", "Ver", "Throughput", "Duration", "Date", "Peak Memory", "Mem Vendor",
-        "Avg Clock", "Peak Power", "Energy", "TDP (W)", "Peak Temp", "Avg GPU Util"}
+        "Avg Clock", "Peak Power", "Energy", "TDP (W)", "Peak Temp", "Avg GPU Util", "Run Quality", "Error Status"}
     assert out["defaultVisible"][0] == "GPU Model"
     assert "Workload command" not in out["defaultVisible"]     # long, so offered but not on
 

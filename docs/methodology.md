@@ -47,6 +47,12 @@ columns are blank for every card of some kinds on purpose:
 | GPU ID | Reads "no GPU ID" for reports before 1.0.8 and for cards whose driver has no unique id: an AMD driver reports `0x0` for the RX 6700 XT. |
 | Avg and Max Mem Clock, Edge and Hotspot Temp, Thermal Margin, the throttle and violation seconds, the Start columns, Other GPU Procs, Host Load, the host CPU columns | Written by Pantheon releases after 1.2.4, so every earlier result reads N/A. The explorer lists these columns in its column chooser only once a published result has them. Hotspot Temp is AMD's; the throttle seconds, the violation seconds and Other GPU Procs are NVIDIA's (they need NVML) and read N/A on AMD. |
 | Peak Memory BW, % of Peak Memory BW | Derived from the card's bus width and maximum memory clock, which only those releases record, and only where the vendor's clock convention is known: every NVIDIA card, and AMD cards with GDDR6. The share is shown for the two device-memory workloads, `memory_read` and `memory_write`. |
+| Run Quality | Left out, not "Clean", when a run cannot be fully checked: Clean needs the error counters, the other-process count, the per-cause throttle seconds and the start utilisation, which Pantheon 1.2.5 records and earlier releases do not. A run that raises a flag shows the flag whatever else is missing. |
+| Error Status, Error Findings | N/A for a run whose report carries no error status. "Unavailable" means the driver would not give the counters, which is not the same as none moving. |
+| Efficiency | N/A when the run read no power. It is throughput per watt in the unit of the row's own throughput: MB/J for GB/s, GFLOPS/W for TFLOPS, and "<unit> per W" otherwise. |
+| SM Throughput, Memory Throughput, DRAM Throughput, L2 Hit Rate, Occupancy, Bound By | Only a profiled (`--profile`) run on an NVIDIA card has them. A share above 100 % is not a measurement (the profiler summed it over units instead of averaging), so it is left out. |
+| Provider, Instance Type | Only runs made on a rented cloud instance (AWS or Lambda) that we could tie to the instance it ran on. A report does not say where it ran, so this comes from our own rig records (`website_utils/report_sources.json`); a machine we own, a marketplace rental and a run whose origin was not recorded read N/A. The instance type is the provider's own name, which says how many GPUs the instance holds: a `gpu_4x_h100_sxm5` result is one of its four cards. |
+| Host CPU, Host CPU Cores, Host RAM, Kernel, Virtualization | Taken from the report's own host section; the CPU model is recorded only by newer releases and Virtualization only by those after 1.2.5. None of them names the machine. |
 | Rated Clock, Rated Mem Clock, Memory Bus Width, PCIe Max Gen and Width, CUDA Cores, Compute Units, VBIOS, Slowdown Temp | The card's own limits as its driver reports them. CUDA Cores is NVIDIA's and Compute Units is AMD's, so one of the two is always N/A; a driver or a VM that does not answer one leaves it N/A (CUDA Cores reads N/A under WSL). |
 
 ## The Workload command column
@@ -63,7 +69,7 @@ chooser. It is part of the CSV and XLSX export when it is on.
 ## Column order
 
 The table and the column chooser list columns by what they describe: workload, result, run, GPU memory, clocks,
-power, temperature, throttling, GPU load, PCIe, host, and the card itself. All of the GPU's memory columns (size, type,
+power, temperature, throttling, GPU load, PCIe, errors, the profiler's counters, host, and the card itself. All of the GPU's memory columns (size, type,
 vendor, bus width, clocks, bandwidth, temperature, and the state a run started in) are in one group, and the host's
 CPU columns are in another. The group titles show in the chooser. Exports follow the same order.
 
@@ -93,6 +99,46 @@ default; add them from the column chooser once a published result has them.
   whose tools report the DDR clock; 16 for AMD GDDR6). The share is shown for `memory_read` and `memory_write` only,
   the workloads whose score is sequential device-memory bandwidth, and not for a run that started with another process
   on the card (its score is the share it got). A share above 100% would mean the data stayed in a cache.
+
+## Run quality, error status and the other worked-out columns
+
+Some columns are not read from the report; we work them out from fields the report does carry. The thresholds are
+fixed and written here so that a label can be checked by hand.
+
+- **Run Quality.** One label for how fit the run is to compare, from the fields below. It lists every flag that
+  applies, most serious first, or says **Clean** when none does. A run is Clean only when each input was read; a run
+  with an input missing and no flag raised has no label at all.
+    - *Errors* and *Warnings*: an error counter moved during the run (see Error Status).
+    - *Thermal throttled*: a thermal limit or the power brake was active for at least 5 % of the run. A power cap is
+      not counted: a card running at its power limit under a heavy load is working as designed. Releases before 1.2.5
+      do not split the causes, so they are flagged only when the most common reason was thermal or the power brake and
+      throttling covered at least 5 % of the run.
+    - *Shared GPU*: another process was already using the card.
+    - *Busy start*: the card was at least 10 % utilised when the run began.
+- **Error Status.** The GPU errors page's reading of the counters, not the tool's own RAS Status. Pantheon calls any
+  change in a PCIe counter a warning, and idle PCIe links drop into recovery and come back routinely, so about a
+  third of all runs carry that warning. The page sets link recovery aside and so does the column: **Clean** means no
+  counter moved apart from link recovery, **Warning** that a counter moved, **Error** that an uncorrectable or fatal one
+  did, **Unavailable** that the counters could not be read. **Error Findings** counts the findings behind it. A counter
+  measures the link or the memory during one run and can come from the slot, the riser or the host as easily as the
+  card, so the status is never a verdict on the card; see [GPU errors](gpu-errors.md).
+- **% of TDP, % of Rated Clock.** Average power over the card's power limit, and average graphics clock over its rated
+  maximum. **Clock Limit Share** is the seconds any clock limit was active over the run's length, power cap included, and
+  is shown only where the run also says which cause held the clock back.
+- **Memory Share.** The share of the card's memory the run was told to use (`--mem`), not what it ended up using. A 50 %
+  and a 99 % run of the same workload are not the same test, and the leaderboard does not tell them apart, so read this
+  column before comparing two rows.
+- **Runs on Card, Run Spread.** How many runs the card has of that workload under that release, run length and memory
+  share, and the gap between the best and the worst as a share of the median. Runs at a changed setting are not counted.
+  A spread is shown from two runs.
+- **Memory Throughput, SM Throughput, Bound By.** Memory Throughput is the largest of the DRAM, L2 and L1 throughput
+  shares, as Nsight Compute reports it, and SM Throughput is its compute share. Bound By follows Nsight Compute's own
+  rule: **Latency** when both are under 60 %, otherwise **Compute** if the SM share is at least the memory share, else
+  **Memory**. The counters are the profiled kernel's, so they describe that kernel and not the whole workload.
+- **Efficiency.** Throughput per watt, using the run's average power, in the unit of the row's own throughput.
+- **Settings.** ECC, Persistence Mode, Compute Mode and MIG Mode are how the card was set up for the run. ECC alone
+  changes the memory a card offers and the bandwidth it reaches. Default TDP is the limit the card ships with; TDP is the
+  limit in force.
 
 <!-- TOOLKIT_COVERAGE:START -->
 ## Toolkit and driver coverage
