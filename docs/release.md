@@ -4,7 +4,47 @@ Download stable releases of the Pantheon GPU toolkit. The newest release is list
 
 ---
 
-## Pantheon v1.2.5 (Latest)
+## Pantheon v1.2.6 (Latest)
+**Release Date:** December 14, 2026
+
+### Release Notes
+Source: https://github.com/pantheongpu/pantheon/tree/v1.2.6
+
+**Changes since v1.2.5:**
+
+- Reports: record the ECC mode, what the run executed under, clock stability and PCIe traffic (#62)
+- Reports: carry the error counters in a form that can be published and analysed (#61)
+- Sponsor button: point the GitHub Sponsors entry at saqibkh (#60)
+- Profile on NVIDIA: stop the profiler gracefully, release the clocks it leaves locked, skip scheduler; record a declared run setting (#59)
+- Profile on AMD: check that counters can be collected, skip the counter pass when they cannot (#58)
+- Integrations: point the image tags at 1.2.5 (#57)
+
+Install from PyPI (`pipx install pantheon-gpu`), the apt or
+COPR repositories, the container image
+(`ghcr.io/pantheongpu/pantheon:1.2.6`), or the wheel below:
+
+```
+pip install pantheon_gpu-1.2.6-py3-none-any.whl
+pantheon --test baseline_metrics --duration 10
+```
+
+Kernels compile on first run into a per-user cache (roughly a
+minute, once) and need a CUDA or ROCm toolchain; use
+`--platform mock` to exercise the tooling with no GPU.
+
+### Downloads
+| File | Format | Size |
+| :--- | :--- | :--- |
+| [Pantheon v1.2.6 Debian Package](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/pantheon-gpu_1.2.6_all.deb) | `.deb` | 233.3 KB |
+| [Pantheon v1.2.6 Python Wheel](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/pantheon_gpu-1.2.6-py3-none-any.whl) | `.whl` | 435.1 KB |
+| [Pantheon v1.2.6 Source Tarball](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/pantheon-1.2.6-source.tar.gz) | `.tar.gz` | 449.6 KB |
+| [Pantheon v1.2.6 Source Distribution](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/pantheon_gpu-1.2.6.tar.gz) | `.tar.gz` | 364.6 KB |
+| [Pantheon v1.2.6 Source ZIP](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/pantheon-1.2.6-source.zip) | `.zip` | 587.1 KB |
+| [Pantheon v1.2.6 Checksums](https://github.com/pantheongpu/pantheongpu_website/releases/download/v1.2.6/SHA256SUMS) | `SHA256SUMS` | 484 B |
+
+---
+
+## Pantheon v1.2.5
 **Release Date:** November 11, 2026
 
 ### Release Notes
