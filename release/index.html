@@ -4695,13 +4695,15 @@
 <p>Source: https://github.com/pantheongpu/pantheon/tree/v1.2.6</p>
 <p><strong>Changes since v1.2.5:</strong></p>
 <ul>
-<li>Reports: record the ECC mode, what the run executed under, clock stability and PCIe traffic (#62)</li>
-<li>Reports: carry the error counters in a form that can be published and analysed (#61)</li>
-<li>Sponsor button: point the GitHub Sponsors entry at saqibkh (#60)</li>
-<li>Profile on NVIDIA: stop the profiler gracefully, release the clocks it leaves locked, skip scheduler; record a declared run setting (#59)</li>
-<li>Profile on AMD: check that counters can be collected, skip the counter pass when they cannot (#58)</li>
-<li>Integrations: point the image tags at 1.2.5 (#57)</li>
+<li>Reports carry the error counters in a form that can be published and analysed: <code>RAS Counters</code> (the non-zero counters at the start and end of each workload), <code>RAS Sources</code> (which counter sources the system exposed, and whether the kernel log was readable) and <code>RAS Events</code> (new kernel events as data: scope, Xid code or AER severity). <code>RAS Error Delta</code> no longer carries PCI bus addresses, timestamps or process names: a device is named by role (<code>gpu</code>, <code>upstream1</code>) and a kernel line is reduced to its kind (#61)</li>
+<li>Reports record the ECC mode, whether the run executed under a virtual machine or container and whether the CUDA MPS daemon was running, how steady the graphics clock was, the share of the run near the rated clock, and PCIe traffic in each direction on NVIDIA. On AMD, ECC mode and PCIe traffic read N/A (#62)</li>
+<li><code>--profile</code> on NVIDIA: a profiler that is stopped gets SIGTERM and a grace period before it is killed; after a counter pass that ended by a signal, Pantheon resets the clock locks as a precaution (<code>PANTHEON_CUDA_CLOCK_CONTROL=none</code> turns that off); <code>scheduler</code> is skipped under <code>--profile</code> (<code>PANTHEON_PROFILE_ALL=1</code> runs it anyway); and <code>PANTHEON_RUN_SETTING=&lt;text&gt;</code> writes a setting the operator declared into every report as <code>run_setting</code>. The cause of the base-clock lock seen after a killed counter pass was not reproduced on a T4, so these are precautions, not a confirmed fix (#59)</li>
+<li><code>--profile</code> on AMD (RX 6800 and RX 6700 XT, ROCm 7.2): a one-kernel probe checks first whether counters can be collected, and the counter pass is skipped with a warning when they cannot, instead of hanging on a profiler bug (#58)</li>
+<li>Integrations: the image tags point at 1.2.5 (#57)</li>
+<li>The GitHub Sponsors entry points at saqibkh (#60)</li>
 </ul>
+<p><strong>Scores are comparable with 1.2.5.</strong> No workload kernel changed.</p>
+<p><strong>Not verified on a live card:</strong> the PCIe throughput thread and the ECC fallback ran in CI and on synthetic inputs. NVML reports PCIe throughput in KB/s and we did not confirm whether its kilobyte is 1000 or 1024 bytes (a 2.4% difference).</p>
 <p>Install from PyPI (<code>pipx install pantheon-gpu</code>), the apt or
 COPR repositories, the container image
 (<code>ghcr.io/pantheongpu/pantheon:1.2.6</code>), or the wheel below:</p>
