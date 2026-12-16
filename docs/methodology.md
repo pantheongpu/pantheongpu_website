@@ -160,7 +160,7 @@ that have real hardware results behind them.
 | CUDA | 13.2 | 595.91.07, 595.112.07, 596.36, 610.88 | 9 |
 | CUDA | 13.3 | 595.91.07 | 1 |
 | CUDA | 13.4 | 595.112.07 | 1 |
-| ROCm | 7.2.0 | 7.0.0-42-generic | 2 |
+| ROCm | 7.2.0 | 7.0.0-42-generic, 7.0.0-44-generic | 2 |
 <!-- TOOLKIT_COVERAGE:END -->
 
 ## Reproducing a result

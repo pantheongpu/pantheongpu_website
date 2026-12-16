@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-14 23:05:12",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "12th Gen Intel(R) Core(TM) i9-12900K",
+        "physical_cores": 10,
+        "logical_cores": 20,
+        "freq": "3187.20Mhz"
+    },
+    "ram_info": {
+        "total": "23.59GB",
+        "available": "19.58GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA GeForce RTX 3060",
+            "memory_total": "12288 MB",
+            "driver_version": "610.88",
+            "power_limit": 170.0,
+            "uuid": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
+            "serial": "Unknown",
+            "memory_type": "N/A",
+            "memory_vendor": "N/A",
+            "memory_vendor_source": "unavailable: [Errno 2] No such file or directory: '/dev/nvidiactl'",
+            "max_graphics_clock_mhz": 2145,
+            "max_memory_clock_mhz": 7501,
+            "memory_bus_width_bits": 192,
+            "pcie_max_gen": 4,
+            "pcie_max_width": 16,
+            "cuda_cores": "N/A",
+            "compute_units": "N/A",
+            "vbios_version": "94.06.2f.00.95",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "N/A",
+            "power_limit_default": 170.0,
+            "power_limit_enforced": 170.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "13.2",
+    "environment": {
+        "virtualization": "microsoft",
+        "container": "wsl",
+        "mps_running": false
+    },
+    "run_id": "20261214-230512",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-14 23:10:15",
+    "test_results": [
+        {
+            "Test Name": "tlb_avalanche",
+            "Version": "1.2.6",
+            "Description": "TLB Avalanche (MMU Page Walk Stress)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 13.6282,
+            "Unit": "GB/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 63.4,
+            "Max Temp (C)": 65.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 112.1,
+            "Max Power (W)": 113.9,
+            "Avg Clock(MHz)": 1953.3,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 1980.0,
+            "Avg GPU Util (%)": 98.0,
+            "Max GPU Util (%)": 99.0,
+            "Avg CPU Util (%)": 7.3,
+            "Max CPU Util (%)": 55.8,
+            "Avg Busiest Core (%)": 89.4,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 3187.2,
+            "Peak Memory (MiB)": 11423.7,
+            "Memory Total (MiB)": 12288.0,
+            "Energy (Wh)": 9.387,
+            "Thermal Rise (C)": 17.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 124.49,
+            "PCIe Gen": 4.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 71.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 7276.5,
+            "Max Mem Clock (MHz)": 7301.0,
+            "Max Edge Temp (C)": 65.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 30.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.21,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 48.0,
+            "Start Power (W)": 13.7,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 173.0,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 3.72,
+            "Clock Stability (MHz)": 104.1,
+            "Time Near Rated Clock (%)": 0.0,
+            "PCIe Tx Avg (MB/s)": 14.2,
+            "PCIe Rx Avg (MB/s)": 39.0,
+            "Command Lines": "./build/tlb_avalanche 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 581
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 582
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 22
+                },
+                "kernel_log": {
+                    "status": "supported"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261214-230512/reliability/tlb_avalanche/gpu0/ras.json"
+        }
+    ]
+}

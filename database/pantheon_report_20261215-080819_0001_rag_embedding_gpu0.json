@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-15 08:08:19",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.8.0-151-generic",
+        "version": "#151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "AMD Ryzen 9 5900X 12-Core Processor",
+        "physical_cores": 12,
+        "logical_cores": 24,
+        "freq": "2866.37Mhz"
+    },
+    "ram_info": {
+        "total": "31.26GB",
+        "available": "27.06GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA GeForce RTX 3080 Ti",
+            "memory_total": "12288 MB",
+            "driver_version": "595.99.02",
+            "power_limit": 350.0,
+            "uuid": "GPU-cd8cd258-8258-ad6b-1694-a1e9c5218330",
+            "serial": "1654121001422",
+            "memory_type": "GDDR6X",
+            "memory_vendor": "Micron",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 2100,
+            "max_memory_clock_mhz": 9501,
+            "memory_bus_width_bits": 384,
+            "pcie_max_gen": 4,
+            "pcie_max_width": 16,
+            "cuda_cores": 10240,
+            "compute_units": "N/A",
+            "vbios_version": "94.02.71.00.CA",
+            "persistence_mode": "Disabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "N/A",
+            "power_limit_default": 350.0,
+            "power_limit_enforced": 350.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "12.6",
+    "environment": {
+        "virtualization": "none",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20261215-080819",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-15 08:13:21",
+    "test_results": [
+        {
+            "Test Name": "rag_embedding",
+            "Version": "1.2.6",
+            "Description": "RAG Embedding (Synthetic Projection Proxy)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 117230000.0,
+            "Unit": "ai-ops/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 73.2,
+            "Max Temp (C)": 75.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 296.1,
+            "Max Power (W)": 300.7,
+            "Avg Clock(MHz)": 1917.7,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 1965.0,
+            "Avg GPU Util (%)": 99.7,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 11.4,
+            "Max CPU Util (%)": 34.5,
+            "Avg Busiest Core (%)": 99.6,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 2653.1,
+            "Peak Memory (MiB)": 12175.0,
+            "Memory Total (MiB)": 12288.0,
+            "Energy (Wh)": 24.777,
+            "Thermal Rise (C)": 21.0,
+            "Throttle Time (s)": 2.0,
+            "Efficiency": 395913.54,
+            "PCIe Gen": 4.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 54.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 9221.5,
+            "Max Mem Clock (MHz)": 9251.0,
+            "Max Edge Temp (C)": 75.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 20.0,
+            "Throttle Power (s)": 2.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.02,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 54.0,
+            "Start Power (W)": 19.5,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 376.8,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 3.38,
+            "Clock Stability (MHz)": 99.1,
+            "Time Near Rated Clock (%)": 0.0,
+            "PCIe Tx Avg (MB/s)": 0.8,
+            "PCIe Rx Avg (MB/s)": 0.6,
+            "Command Lines": "./build/rag_embedding 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 1260
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 1261
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "supported",
+                    "counters": 117
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 22
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261215-080819/reliability/rag_embedding/gpu0/ras.json"
+        }
+    ]
+}
