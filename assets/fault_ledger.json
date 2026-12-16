@@ -1188,28 +1188,62 @@
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "id": "GPU-cd8cd258-8258-ad6b-1694-a1e9c5218330",
       "incomplete_runs": 0,
-      "last_seen": "2026-11-14 20:22:37",
+      "last_seen": "2026-12-16 18:38:16",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 310,
+          "runs": 565,
           "severity": "info",
-          "total": 1086
+          "total": 1837
         }
       },
-      "runs": 310,
-      "runs_with_counters": 310,
+      "runs": 565,
+      "runs_with_counters": 565,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 310,
+      "runs_with_link_recovery": 565,
       "severity": "info",
       "versions": [
         "1.2.0",
         "1.2.2",
         "1.2.3",
         "1.2.4",
-        "1.2.5"
+        "1.2.5",
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "596.36",
+        "610.88"
+      ],
+      "first_seen": "2026-09-08 04:47:01",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "id": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-16 12:48:05",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 254,
+          "severity": "info",
+          "total": 916
+        }
+      },
+      "runs": 287,
+      "runs_with_counters": 287,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 254,
+      "severity": "info",
+      "versions": [
+        "1.2.0",
+        "1.2.2",
+        "1.2.4",
+        "1.2.5",
+        "1.2.6"
       ]
     },
     {
@@ -1270,34 +1304,31 @@
     },
     {
       "drivers": [
-        "596.36",
         "610.88"
       ],
-      "first_seen": "2026-09-08 04:47:01",
+      "first_seen": "2026-11-16 08:15:43",
       "gpu": "NVIDIA GeForce RTX 3060",
-      "id": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
+      "id": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
       "incomplete_runs": 0,
-      "last_seen": "2026-11-12 21:27:48",
+      "last_seen": "2026-12-16 09:21:55",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 148,
+          "runs": 121,
           "severity": "info",
-          "total": 323
+          "total": 726
         }
       },
-      "runs": 181,
-      "runs_with_counters": 181,
+      "runs": 121,
+      "runs_with_counters": 121,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 148,
+      "runs_with_link_recovery": 121,
       "severity": "info",
       "versions": [
-        "1.2.0",
-        "1.2.2",
-        "1.2.4",
-        "1.2.5"
+        "1.2.5",
+        "1.2.6"
       ]
     },
     {
@@ -3762,34 +3793,6 @@
       "severity": "info",
       "versions": [
         "1.2.2"
-      ]
-    },
-    {
-      "drivers": [
-        "610.88"
-      ],
-      "first_seen": "2026-11-16 08:15:43",
-      "gpu": "NVIDIA GeForce RTX 3060",
-      "id": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
-      "incomplete_runs": 0,
-      "last_seen": "2026-11-16 16:35:03",
-      "manufacturer": "NVIDIA",
-      "metrics": {
-        "pcie.l0_to_recovery": {
-          "family": "link_recovery",
-          "runs": 31,
-          "severity": "info",
-          "total": 285
-        }
-      },
-      "runs": 31,
-      "runs_with_counters": 31,
-      "runs_with_errors": 0,
-      "runs_with_findings": 0,
-      "runs_with_link_recovery": 31,
-      "severity": "info",
-      "versions": [
-        "1.2.5"
       ]
     },
     {
@@ -8556,21 +8559,21 @@
       "cards_with_counters": 4,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
+      "gpu": "AMD Radeon RX 6700 XT",
+      "manufacturer": "AMD",
+      "runs": 296,
+      "runs_with_counters": 296,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 4,
+      "cards_with_counters": 4,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
       "gpu": "NVIDIA RTX A6000",
       "manufacturer": "NVIDIA",
       "runs": 310,
       "runs_with_counters": 310,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 3,
-      "cards_with_counters": 3,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "AMD Radeon RX 6700 XT",
-      "manufacturer": "AMD",
-      "runs": 211,
-      "runs_with_counters": 211,
       "runs_with_findings": 0
     },
     {
@@ -8580,8 +8583,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3060",
       "manufacturer": "NVIDIA",
-      "runs": 409,
-      "runs_with_counters": 213,
+      "runs": 605,
+      "runs_with_counters": 409,
       "runs_with_findings": 0
     },
     {
@@ -8602,8 +8605,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "manufacturer": "NVIDIA",
-      "runs": 560,
-      "runs_with_counters": 355,
+      "runs": 815,
+      "runs_with_counters": 610,
       "runs_with_findings": 0
     },
     {
@@ -8635,8 +8638,8 @@
       "cards_with_findings": 0,
       "gpu": "AMD Radeon RX 6800",
       "manufacturer": "AMD",
-      "runs": 229,
-      "runs_with_counters": 229,
+      "runs": 524,
+      "runs_with_counters": 524,
       "runs_with_findings": 0
     },
     {
@@ -8818,8 +8821,8 @@
   ],
   "schema_version": 1,
   "summary": {
-    "cards": 401,
-    "cards_with_counters": 362,
+    "cards": 402,
+    "cards_with_counters": 363,
     "cards_with_errors": 0,
     "cards_with_findings": 26,
     "cards_with_link_recovery_only": 149,
@@ -8829,8 +8832,8 @@
         "runs": 228
       }
     },
-    "runs": 18122,
-    "runs_with_counters": 16414,
+    "runs": 18953,
+    "runs_with_counters": 17245,
     "runs_without_counters": 1708,
     "unreadable_files": 0
   }
