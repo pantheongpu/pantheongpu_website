@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-16 19:45:53",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "12th Gen Intel(R) Core(TM) i9-12900K",
+        "physical_cores": 10,
+        "logical_cores": 20,
+        "freq": "3187.20Mhz"
+    },
+    "ram_info": {
+        "total": "23.59GB",
+        "available": "21.20GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 1,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA GeForce RTX 3060",
+            "memory_total": "12288 MB",
+            "driver_version": "610.88",
+            "power_limit": 170.0,
+            "uuid": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
+            "serial": "Unknown",
+            "memory_type": "N/A",
+            "memory_vendor": "N/A",
+            "memory_vendor_source": "unavailable: [Errno 2] No such file or directory: '/dev/nvidiactl'",
+            "max_graphics_clock_mhz": 2100,
+            "max_memory_clock_mhz": 7501,
+            "memory_bus_width_bits": 192,
+            "pcie_max_gen": 3,
+            "pcie_max_width": 16,
+            "cuda_cores": "N/A",
+            "compute_units": "N/A",
+            "vbios_version": "94.06.25.00.8c",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "N/A",
+            "power_limit_default": 170.0,
+            "power_limit_enforced": 170.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "13.2",
+    "environment": {
+        "virtualization": "microsoft",
+        "container": "wsl",
+        "mps_running": false
+    },
+    "run_id": "20261216-194553",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-16 19:50:56",
+    "test_results": [
+        {
+            "Test Name": "galpat",
+            "Version": "1.2.6",
+            "Description": "GALPAT (Galloping Pattern, Region-Bounded)",
+            "GPU ID": 1,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 50,
+            "Score": 7604210000.0,
+            "Unit": "gallop-reads/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 62.7,
+            "Max Temp (C)": 65.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 108.0,
+            "Max Power (W)": 110.1,
+            "Avg Clock(MHz)": 1917.8,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 1950.0,
+            "Avg GPU Util (%)": 99.4,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 5.2,
+            "Max CPU Util (%)": 9.2,
+            "Avg Busiest Core (%)": 97.6,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 3187.2,
+            "Peak Memory (MiB)": 5911.1,
+            "Memory Total (MiB)": 12288.0,
+            "Energy (Wh)": 9.048,
+            "Thermal Rise (C)": 24.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 70409351.85,
+            "PCIe Gen": 3.0,
+            "PCIe Width": 4.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 0.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 7280.3,
+            "Max Mem Clock (MHz)": 7501.0,
+            "Max Edge Temp (C)": 65.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 30.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.0,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 41.0,
+            "Start Power (W)": 12.2,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 182.4,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.23,
+            "Clock Stability (MHz)": 95.3,
+            "Time Near Rated Clock (%)": 0.0,
+            "PCIe Tx Avg (MB/s)": 0.1,
+            "PCIe Rx Avg (MB/s)": 0.1,
+            "Command Lines": "./build/galpat 0 300 50 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 200
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 201
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 22
+                },
+                "kernel_log": {
+                    "status": "supported"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261216-194553/reliability/galpat/gpu1/ras.json"
+        }
+    ]
+}
