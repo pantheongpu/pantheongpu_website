@@ -1,0 +1,163 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-19 07:25:14",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.8.0-1077-gcp",
+        "version": "#85~22.04.1-Ubuntu SMP Thu Dec  3 11:18:07 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+        "physical_cores": 2,
+        "logical_cores": 4,
+        "freq": "2300.00Mhz"
+    },
+    "ram_info": {
+        "total": "14.63GB",
+        "available": "13.49GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "Tesla P4",
+            "memory_total": "7680 MB",
+            "driver_version": "580.196.11",
+            "power_limit": 75.0,
+            "uuid": "GPU-44b32a29-b00f-611a-e892-30cb6aa919eb",
+            "serial": "0324917057051",
+            "memory_type": "GDDR5",
+            "memory_vendor": "Samsung",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 1531,
+            "max_memory_clock_mhz": 3003,
+            "memory_bus_width_bits": 256,
+            "pcie_max_gen": 3,
+            "pcie_max_width": 16,
+            "cuda_cores": 2560,
+            "compute_units": "N/A",
+            "vbios_version": "86.04.AE.00.01",
+            "persistence_mode": "Disabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 75.0,
+            "power_limit_enforced": 75.0,
+            "temp_slowdown_c": 91,
+            "temp_shutdown_c": 94,
+            "numa_node": 0
+        }
+    ],
+    "toolkit_version": "12.9",
+    "environment": {
+        "virtualization": "kvm",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_setting": "short run, 60 s per workload",
+    "run_id": "20261219-072514",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-19 07:26:16",
+    "test_results": [
+        {
+            "Test Name": "cache_lat",
+            "Version": "1.2.6",
+            "Description": "Cache Latency",
+            "GPU ID": 0,
+            "Duration (s)": 60,
+            "Mem Usage (%)": 99,
+            "Score": 1085870000.0,
+            "Unit": "dependent-loads/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 69.2,
+            "Max Temp (C)": 70.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 42.5,
+            "Max Power (W)": 42.9,
+            "Avg Clock(MHz)": 1109.3,
+            "Min Clock (MHz)": 885.0,
+            "Max Clock (MHz)": 1113.0,
+            "Avg GPU Util (%)": 97.8,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 0.5,
+            "Max CPU Util (%)": 7.8,
+            "Avg Busiest Core (%)": 1.3,
+            "Max Busiest Core (%)": 21.2,
+            "Avg CPU Clock (MHz)": 2300.0,
+            "Peak Memory (MiB)": 4296.8,
+            "Memory Total (MiB)": 7680.0,
+            "Energy (Wh)": 0.714,
+            "Thermal Rise (C)": 1.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 25549882.35,
+            "PCIe Gen": 3.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": "N/A",
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 2999.0,
+            "Max Mem Clock (MHz)": 2999.0,
+            "Max Edge Temp (C)": 70.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 21.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.0,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 69.0,
+            "Start Power (W)": 26.5,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 80.6,
+            "Start Clock (MHz)": 885.0,
+            "Start Mem Clock (MHz)": 2999.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.16,
+            "Clock Stability (MHz)": 29.0,
+            "Time Near Rated Clock (%)": 0.0,
+            "PCIe Tx Avg (MB/s)": 7.3,
+            "PCIe Rx Avg (MB/s)": 20.0,
+            "Command Lines": "./build/cache_latency 0 60 99 --verify",
+            "RAS Status": "CLEAN",
+            "RAS Error Delta": "None",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.ecc.errors.corrected.aggregate.device_memory": 1,
+                    "vendor_ras.ecc.errors.corrected.aggregate.dram": 1,
+                    "vendor_ras.ecc.errors.corrected.aggregate.total": 1,
+                    "vendor_ras.pcie.l0_to_recovery": 34
+                },
+                "end": {
+                    "vendor_ras.ecc.errors.corrected.aggregate.device_memory": 1,
+                    "vendor_ras.ecc.errors.corrected.aggregate.dram": 1,
+                    "vendor_ras.ecc.errors.corrected.aggregate.total": 1,
+                    "vendor_ras.pcie.l0_to_recovery": 34
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 28
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261219-072514/reliability/cache_lat/gpu0/ras.json"
+        }
+    ]
+}

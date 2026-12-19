@@ -1,0 +1,188 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-18 05:45:32",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.18.58.1-microsoft-standard-WSL2",
+        "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "12th Gen Intel(R) Core(TM) i9-12900K",
+        "physical_cores": 10,
+        "logical_cores": 20,
+        "freq": "3187.20Mhz"
+    },
+    "ram_info": {
+        "total": "23.59GB",
+        "available": "20.55GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA GeForce RTX 3060",
+            "memory_total": "12288 MB",
+            "driver_version": "610.88",
+            "power_limit": 170.0,
+            "uuid": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
+            "serial": "Unknown",
+            "memory_type": "N/A",
+            "memory_vendor": "N/A",
+            "memory_vendor_source": "unavailable: [Errno 2] No such file or directory: '/dev/nvidiactl'",
+            "max_graphics_clock_mhz": 2145,
+            "max_memory_clock_mhz": 7501,
+            "memory_bus_width_bits": 192,
+            "pcie_max_gen": 4,
+            "pcie_max_width": 16,
+            "cuda_cores": "N/A",
+            "compute_units": "N/A",
+            "vbios_version": "94.06.2f.00.95",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "N/A",
+            "power_limit_default": 170.0,
+            "power_limit_enforced": 170.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        },
+        {
+            "id": 1,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA GeForce RTX 3060",
+            "memory_total": "12288 MB",
+            "driver_version": "610.88",
+            "power_limit": 170.0,
+            "uuid": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
+            "serial": "Unknown",
+            "memory_type": "N/A",
+            "memory_vendor": "N/A",
+            "memory_vendor_source": "unavailable: [Errno 2] No such file or directory: '/dev/nvidiactl'",
+            "max_graphics_clock_mhz": 2100,
+            "max_memory_clock_mhz": 7501,
+            "memory_bus_width_bits": 192,
+            "pcie_max_gen": 3,
+            "pcie_max_width": 16,
+            "cuda_cores": "N/A",
+            "compute_units": "N/A",
+            "vbios_version": "94.06.25.00.8c",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "N/A",
+            "power_limit_default": 170.0,
+            "power_limit_enforced": 170.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "12.8",
+    "environment": {
+        "virtualization": "vm",
+        "container": "docker",
+        "mps_running": false
+    },
+    "run_setting": "run inside the container image pantheon:1.2.6-cuda12.8",
+    "run_id": "20261218-054532",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-18 05:50:34",
+    "test_results": [
+        {
+            "Test Name": "graph_replay",
+            "Version": "1.2.6",
+            "Description": "Graph Replay (CUDA Graphs / HIP Graphs)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 213896000.0,
+            "Unit": "graph-steps/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 64.7,
+            "Max Temp (C)": 67.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 118.7,
+            "Max Power (W)": 120.3,
+            "Avg Clock(MHz)": 1952.7,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 1980.0,
+            "Avg GPU Util (%)": 98.6,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 5.3,
+            "Max CPU Util (%)": 9.1,
+            "Avg Busiest Core (%)": 97.9,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 3187.2,
+            "Peak Memory (MiB)": 11421.1,
+            "Memory Total (MiB)": 12288.0,
+            "Energy (Wh)": 9.934,
+            "Thermal Rise (C)": 18.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 1801988.21,
+            "PCIe Gen": 4.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 73.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 7277.8,
+            "Max Mem Clock (MHz)": 7301.0,
+            "Max Edge Temp (C)": 67.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 28.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.19,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 49.0,
+            "Start Power (W)": 14.0,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 182.4,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.61,
+            "Clock Stability (MHz)": 101.4,
+            "Time Near Rated Clock (%)": 0.0,
+            "PCIe Tx Avg (MB/s)": 13.6,
+            "PCIe Rx Avg (MB/s)": 37.2,
+            "Command Lines": "./build/graph_replay 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 916
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 917
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 22
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261218-054532/reliability/graph_replay/gpu0/ras.json"
+        }
+    ]
+}
