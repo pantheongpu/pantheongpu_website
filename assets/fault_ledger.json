@@ -1188,21 +1188,21 @@
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "id": "GPU-cd8cd258-8258-ad6b-1694-a1e9c5218330",
       "incomplete_runs": 0,
-      "last_seen": "2026-12-16 18:38:16",
+      "last_seen": "2026-12-18 03:12:22",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 565,
+          "runs": 767,
           "severity": "info",
-          "total": 1837
+          "total": 2326
         }
       },
-      "runs": 565,
-      "runs_with_counters": 565,
+      "runs": 767,
+      "runs_with_counters": 767,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 565,
+      "runs_with_link_recovery": 767,
       "severity": "info",
       "versions": [
         "1.2.0",
@@ -1222,26 +1222,55 @@
       "gpu": "NVIDIA GeForce RTX 3060",
       "id": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
       "incomplete_runs": 0,
-      "last_seen": "2026-12-16 12:48:05",
+      "last_seen": "2026-12-18 01:56:14",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 254,
+          "runs": 414,
           "severity": "info",
-          "total": 916
+          "total": 1105
         }
       },
-      "runs": 287,
-      "runs_with_counters": 287,
+      "runs": 455,
+      "runs_with_counters": 455,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 254,
+      "runs_with_link_recovery": 414,
       "severity": "info",
       "versions": [
         "1.2.0",
         "1.2.2",
         "1.2.4",
+        "1.2.5",
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "610.88"
+      ],
+      "first_seen": "2026-11-16 08:15:43",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "id": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-17 19:33:03",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 222,
+          "severity": "info",
+          "total": 846
+        }
+      },
+      "runs": 223,
+      "runs_with_counters": 223,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 222,
+      "severity": "info",
+      "versions": [
         "1.2.5",
         "1.2.6"
       ]
@@ -1300,35 +1329,6 @@
       "severity": "info",
       "versions": [
         "1.2.0"
-      ]
-    },
-    {
-      "drivers": [
-        "610.88"
-      ],
-      "first_seen": "2026-11-16 08:15:43",
-      "gpu": "NVIDIA GeForce RTX 3060",
-      "id": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
-      "incomplete_runs": 0,
-      "last_seen": "2026-12-16 09:21:55",
-      "manufacturer": "NVIDIA",
-      "metrics": {
-        "pcie.l0_to_recovery": {
-          "family": "link_recovery",
-          "runs": 121,
-          "severity": "info",
-          "total": 726
-        }
-      },
-      "runs": 121,
-      "runs_with_counters": 121,
-      "runs_with_errors": 0,
-      "runs_with_findings": 0,
-      "runs_with_link_recovery": 121,
-      "severity": "info",
-      "versions": [
-        "1.2.5",
-        "1.2.6"
       ]
     },
     {
@@ -4409,6 +4409,34 @@
       "severity": "info",
       "versions": [
         "1.2.2"
+      ]
+    },
+    {
+      "drivers": [
+        "580.196.07"
+      ],
+      "first_seen": "2026-12-18 05:11:37",
+      "gpu": "NVIDIA L4",
+      "id": "GPU-a8cde955-c569-1538-73a7-e4ef4f8e1108",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-18 05:24:30",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 12,
+          "severity": "info",
+          "total": 14
+        }
+      },
+      "runs": 12,
+      "runs_with_counters": 12,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 12,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
       ]
     },
     {
@@ -8482,21 +8510,21 @@
       "cards_with_counters": 22,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
+      "gpu": "NVIDIA L4",
+      "manufacturer": "NVIDIA",
+      "runs": 1028,
+      "runs_with_counters": 1028,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 22,
+      "cards_with_counters": 22,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
       "gpu": "NVIDIA L40S",
       "manufacturer": "NVIDIA",
       "runs": 1111,
       "runs_with_counters": 1111,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 21,
-      "cards_with_counters": 21,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "NVIDIA L4",
-      "manufacturer": "NVIDIA",
-      "runs": 1016,
-      "runs_with_counters": 1016,
       "runs_with_findings": 0
     },
     {
@@ -8561,8 +8589,8 @@
       "cards_with_findings": 0,
       "gpu": "AMD Radeon RX 6700 XT",
       "manufacturer": "AMD",
-      "runs": 296,
-      "runs_with_counters": 296,
+      "runs": 538,
+      "runs_with_counters": 538,
       "runs_with_findings": 0
     },
     {
@@ -8583,8 +8611,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3060",
       "manufacturer": "NVIDIA",
-      "runs": 605,
-      "runs_with_counters": 409,
+      "runs": 875,
+      "runs_with_counters": 679,
       "runs_with_findings": 0
     },
     {
@@ -8605,8 +8633,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "manufacturer": "NVIDIA",
-      "runs": 815,
-      "runs_with_counters": 610,
+      "runs": 1017,
+      "runs_with_counters": 812,
       "runs_with_findings": 0
     },
     {
@@ -8638,8 +8666,8 @@
       "cards_with_findings": 0,
       "gpu": "AMD Radeon RX 6800",
       "manufacturer": "AMD",
-      "runs": 524,
-      "runs_with_counters": 524,
+      "runs": 613,
+      "runs_with_counters": 613,
       "runs_with_findings": 0
     },
     {
@@ -8821,19 +8849,19 @@
   ],
   "schema_version": 1,
   "summary": {
-    "cards": 402,
-    "cards_with_counters": 363,
+    "cards": 403,
+    "cards_with_counters": 364,
     "cards_with_errors": 0,
     "cards_with_findings": 26,
-    "cards_with_link_recovery_only": 149,
+    "cards_with_link_recovery_only": 150,
     "findings_by_family": {
       "pcie_transport": {
         "events": 6245,
         "runs": 228
       }
     },
-    "runs": 18953,
-    "runs_with_counters": 17245,
+    "runs": 19768,
+    "runs_with_counters": 18060,
     "runs_without_counters": 1708,
     "unreadable_files": 0
   }
