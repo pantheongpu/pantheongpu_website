@@ -2,6 +2,57 @@
   "about": "Reports of runs the report itself does not mark as a changed setting: runs made on purpose at a locked graphics clock or a chosen memory clock level, and profile runs that held the graphics clock fixed far below the card's maximum. generate_web_data.py keeps them out of the leaderboard and marks them in the card history. Runs at a lowered power limit are not listed: the report carries the enforced and default limits and the generator reads them.",
   "groups": [
     {
+      "setting": "graphics clock locked at 40% of the clock the card sustains under load",
+      "reports": [
+        "pantheon_report_20261218-053151_0001_int_virus_gpu0.json",
+        "pantheon_report_20261218-053724_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261218-054301_0001_sfu_stress_gpu0.json",
+        "pantheon_report_20261218-054835_0001_atomic_virus_gpu0.json",
+        "pantheon_report_20261218-055408_0001_memory_read_gpu0.json",
+        "pantheon_report_20261218-055942_0001_memory_write_gpu0.json",
+        "pantheon_report_20261218-060516_0001_cache_lat_gpu0.json",
+        "pantheon_report_20261218-061050_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261218-061623_0001_pcie_bandwidth_gpu0.json",
+        "pantheon_report_20261218-062156_0001_incinerator_gpu0.json",
+        "pantheon_report_20261218-062729_0001_llm_decode_gpu0.json",
+        "pantheon_report_20261218-063303_0001_graph_replay_gpu0.json"
+      ]
+    },
+    {
+      "setting": "graphics clock locked at 55% of the clock the card sustains under load",
+      "reports": [
+        "pantheon_report_20261218-042438_0001_int_virus_gpu0.json",
+        "pantheon_report_20261218-043041_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261218-043616_0001_sfu_stress_gpu0.json",
+        "pantheon_report_20261218-044150_0001_atomic_virus_gpu0.json",
+        "pantheon_report_20261218-044723_0001_memory_read_gpu0.json",
+        "pantheon_report_20261218-045257_0001_memory_write_gpu0.json",
+        "pantheon_report_20261218-045831_0001_cache_lat_gpu0.json",
+        "pantheon_report_20261218-050404_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261218-050938_0001_pcie_bandwidth_gpu0.json",
+        "pantheon_report_20261218-051511_0001_incinerator_gpu0.json",
+        "pantheon_report_20261218-052044_0001_llm_decode_gpu0.json",
+        "pantheon_report_20261218-052617_0001_graph_replay_gpu0.json"
+      ]
+    },
+    {
+      "setting": "graphics clock locked at 70% of the clock the card sustains under load",
+      "reports": [
+        "pantheon_report_20261218-031755_0001_int_virus_gpu0.json",
+        "pantheon_report_20261218-032328_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261218-032904_0001_sfu_stress_gpu0.json",
+        "pantheon_report_20261218-033437_0001_atomic_virus_gpu0.json",
+        "pantheon_report_20261218-034010_0001_memory_read_gpu0.json",
+        "pantheon_report_20261218-034544_0001_memory_write_gpu0.json",
+        "pantheon_report_20261218-035118_0001_cache_lat_gpu0.json",
+        "pantheon_report_20261218-035651_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261218-040225_0001_pcie_bandwidth_gpu0.json",
+        "pantheon_report_20261218-040758_0001_incinerator_gpu0.json",
+        "pantheon_report_20261218-041331_0001_llm_decode_gpu0.json",
+        "pantheon_report_20261218-041904_0001_graph_replay_gpu0.json"
+      ]
+    },
+    {
       "setting": "graphics clock locked at 85% of the clock the card sustains under load",
       "reports": [
         "pantheon_report_20261114-075312_0001_baseline_metrics_gpu0.json",
@@ -184,7 +235,25 @@
         "pantheon_report_20261217-214548_0001_media_enc_virus_gpu0.json",
         "pantheon_report_20261217-220148_0001_galpat_gpu0.json",
         "pantheon_report_20261217-221746_0001_march_test_gpu0.json",
-        "pantheon_report_20261217-223335_0001_memory_hammer_gpu0.json"
+        "pantheon_report_20261217-223335_0001_memory_hammer_gpu0.json",
+        "pantheon_report_20261219-042207_0001_memory_thermal_asym_gpu0.json"
+      ]
+    },
+    {
+      "setting": "memory clock level 1",
+      "reports": [
+        "pantheon_report_20261218-234816_0001_int_virus_gpu0.json",
+        "pantheon_report_20261218-235349_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261218-235923_0001_sfu_stress_gpu0.json",
+        "pantheon_report_20261219-000457_0001_atomic_virus_gpu0.json",
+        "pantheon_report_20261219-001032_0001_memory_read_gpu0.json",
+        "pantheon_report_20261219-001608_0001_memory_write_gpu0.json",
+        "pantheon_report_20261219-002145_0001_cache_lat_gpu0.json",
+        "pantheon_report_20261219-002719_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261219-003253_0001_pcie_bandwidth_gpu0.json",
+        "pantheon_report_20261219-003826_0001_incinerator_gpu0.json",
+        "pantheon_report_20261219-004400_0001_llm_decode_gpu0.json",
+        "pantheon_report_20261219-004933_0001_graph_replay_gpu0.json"
       ]
     },
     {
@@ -472,7 +541,81 @@
         "pantheon_report_20261218-025733_0001_atomic_virus_gpu1.json",
         "pantheon_report_20261218-030307_0001_omni_virus_gpu1.json",
         "pantheon_report_20261218-030918_0001_llm_decode_gpu1.json",
-        "pantheon_report_20261218-031451_0001_llm_prefill_gpu1.json"
+        "pantheon_report_20261218-031451_0001_llm_prefill_gpu1.json",
+        "pantheon_report_20261218-032024_0001_kv_cache_churn_gpu1.json",
+        "pantheon_report_20261218-032558_0001_fused_attention_gpu1.json",
+        "pantheon_report_20261218-033132_0001_rope_stress_gpu1.json",
+        "pantheon_report_20261218-033705_0001_quantized_gemm_gpu1.json",
+        "pantheon_report_20261218-034640_0001_serving_mix_gpu1.json",
+        "pantheon_report_20261218-035214_0001_speculative_decode_gpu1.json",
+        "pantheon_report_20261218-035819_0001_moe_router_gpu1.json",
+        "pantheon_report_20261218-040353_0001_transformer_train_step_gpu1.json",
+        "pantheon_report_20261218-040927_0001_allocation_fragmentation_gpu1.json",
+        "pantheon_report_20261218-041601_0001_graph_replay_gpu1.json",
+        "pantheon_report_20261218-042135_0001_rag_embedding_gpu1.json",
+        "pantheon_report_20261218-042709_0001_vision_encoder_gpu1.json",
+        "pantheon_report_20261218-043317_0001_galpat_gpu1.json",
+        "pantheon_report_20261218-043851_0001_march_test_gpu1.json",
+        "pantheon_report_20261218-044424_0001_memory_hammer_gpu1.json",
+        "pantheon_report_20261218-044958_0001_baseline_metrics_gpu1.json",
+        "pantheon_report_20261218-045535_0001_memory_thermal_asym_gpu1.json",
+        "pantheon_report_20261218-050111_0001_memory_cache_fracture_gpu1.json",
+        "pantheon_report_20261218-050649_0001_memory_retention_bake_gpu1.json",
+        "pantheon_report_20261218-051225_0001_memory_retention_gpu1.json",
+        "pantheon_report_20261218-051801_0001_memory_pc_pingpong_gpu1.json",
+        "pantheon_report_20261218-052337_0001_memory_bank_thrash_gpu1.json",
+        "pantheon_report_20261218-052915_0001_memory_tsv_thrasher_gpu1.json",
+        "pantheon_report_20261218-053453_0001_tlb_avalanche_gpu1.json",
+        "pantheon_report_20261218-054032_0001_ras_validator_gpu1.json",
+        "pantheon_report_20261218-054609_0001_int_virus_gpu1.json",
+        "pantheon_report_20261218-055220_0001_fp64_virus_gpu1.json",
+        "pantheon_report_20261218-055757_0001_memory_write_gpu1.json",
+        "pantheon_report_20261218-060407_0001_memory_write_agg_gpu1.json",
+        "pantheon_report_20261218-060947_0001_memory_read_gpu1.json",
+        "pantheon_report_20261218-061526_0001_memory_read_agg_gpu1.json",
+        "pantheon_report_20261218-062104_0001_voltage_gpu1.json",
+        "pantheon_report_20261218-062640_0001_incinerator_gpu1.json",
+        "pantheon_report_20261218-063316_0001_cache_lat_gpu1.json",
+        "pantheon_report_20261218-063853_0001_sfu_stress_gpu1.json",
+        "pantheon_report_20261218-064430_0001_pcie_bandwidth_gpu1.json",
+        "pantheon_report_20261218-065007_0001_pulse_virus_gpu1.json",
+        "pantheon_report_20261218-065543_0001_tensor_virus_gpu1.json",
+        "pantheon_report_20261218-070122_0001_atomic_virus_gpu1.json",
+        "pantheon_report_20261218-070659_0001_omni_virus_gpu1.json",
+        "pantheon_report_20261218-071520_0001_llm_decode_gpu1.json",
+        "pantheon_report_20261218-072056_0001_llm_prefill_gpu1.json",
+        "pantheon_report_20261218-072632_0001_kv_cache_churn_gpu1.json",
+        "pantheon_report_20261218-073209_0001_fused_attention_gpu1.json",
+        "pantheon_report_20261218-073745_0001_rope_stress_gpu1.json",
+        "pantheon_report_20261218-074352_0001_quantized_gemm_gpu1.json",
+        "pantheon_report_20261218-074929_0001_serving_mix_gpu1.json",
+        "pantheon_report_20261218-075505_0001_speculative_decode_gpu1.json",
+        "pantheon_report_20261218-080041_0001_moe_router_gpu1.json",
+        "pantheon_report_20261218-080617_0001_transformer_train_step_gpu1.json",
+        "pantheon_report_20261218-081153_0001_allocation_fragmentation_gpu1.json",
+        "pantheon_report_20261218-081829_0001_graph_replay_gpu1.json",
+        "pantheon_report_20261218-082407_0001_rag_embedding_gpu1.json",
+        "pantheon_report_20261218-082944_0001_vision_encoder_gpu1.json",
+        "pantheon_report_20261218-083557_0001_galpat_gpu1.json",
+        "pantheon_report_20261218-084133_0001_march_test_gpu1.json",
+        "pantheon_report_20261218-084709_0001_memory_hammer_gpu1.json"
+      ]
+    },
+    {
+      "setting": "memory clock level 3",
+      "reports": [
+        "pantheon_report_20261219-005506_0001_int_virus_gpu0.json",
+        "pantheon_report_20261219-010040_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261219-010614_0001_sfu_stress_gpu0.json",
+        "pantheon_report_20261219-011148_0001_atomic_virus_gpu0.json",
+        "pantheon_report_20261219-011723_0001_memory_read_gpu0.json",
+        "pantheon_report_20261219-012259_0001_memory_write_gpu0.json",
+        "pantheon_report_20261219-012834_0001_cache_lat_gpu0.json",
+        "pantheon_report_20261219-013408_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261219-013941_0001_pcie_bandwidth_gpu0.json",
+        "pantheon_report_20261219-014515_0001_incinerator_gpu0.json",
+        "pantheon_report_20261219-015048_0001_llm_decode_gpu0.json",
+        "pantheon_report_20261219-015622_0001_graph_replay_gpu0.json"
       ]
     },
     {
