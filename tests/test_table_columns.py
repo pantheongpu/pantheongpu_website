@@ -318,4 +318,4 @@ def test_every_report_in_the_sources_manifest_is_published_and_the_file_names_no
     assert sorted(set(listed) - present) == []
     # Provider and instance type only: no instance id, address or host name.
     assert not re.search(r"\bi-[0-9a-f]{8,}\b|\b\d{1,3}(?:\.\d{1,3}){3}\b|server\d", manifest_text)
-    assert {(v["provider"]) for v in listed.values()} <= {"AWS", "Lambda"}
+    assert {(v["provider"]) for v in listed.values()} <= {"AWS", "Google Cloud", "Lambda"}
