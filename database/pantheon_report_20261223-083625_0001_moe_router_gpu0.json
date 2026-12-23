@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-23 08:36:25",
+    "os_info": {
+        "system": "Linux",
+        "release": "7.0.0-1021-aws",
+        "version": "#22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "Intel(R) Xeon(R) 6975P-C",
+        "physical_cores": 8,
+        "logical_cores": 8,
+        "freq": "3903.36Mhz"
+    },
+    "ram_info": {
+        "total": "30.07GB",
+        "available": "28.48GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+            "memory_total": "32623 MB",
+            "driver_version": "620.70.10",
+            "power_limit": 165.0,
+            "uuid": "GPU-e62546ee-001d-0625-3d1e-fa5b0e3cfb6a",
+            "serial": "1790626045843",
+            "memory_type": "GDDR7",
+            "memory_vendor": "SK hynix",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 2415,
+            "max_memory_clock_mhz": 12501,
+            "memory_bus_width_bits": 256,
+            "pcie_max_gen": 5,
+            "pcie_max_width": 16,
+            "cuda_cores": 10496,
+            "compute_units": "N/A",
+            "vbios_version": "98.03.BB.00.01",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "Disabled",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 165.0,
+            "power_limit_enforced": 165.0,
+            "temp_slowdown_c": 97,
+            "temp_shutdown_c": 100,
+            "numa_node": 0
+        }
+    ],
+    "toolkit_version": "13.5",
+    "environment": {
+        "virtualization": "amazon",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20261223-083625",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-23 08:41:27",
+    "test_results": [
+        {
+            "Test Name": "moe_router",
+            "Version": "1.2.6",
+            "Description": "MoE Router (Synthetic Top-K Routing Proxy)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 2365280000.0,
+            "Unit": "ai-ops/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 72.1,
+            "Max Temp (C)": 78.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 157.9,
+            "Max Power (W)": 163.9,
+            "Avg Clock(MHz)": 2399.6,
+            "Min Clock (MHz)": 180.0,
+            "Max Clock (MHz)": 2407.0,
+            "Avg GPU Util (%)": 99.7,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 12.6,
+            "Max CPU Util (%)": 13.4,
+            "Avg Busiest Core (%)": 100.0,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 3485.5,
+            "Peak Memory (MiB)": 32305.9,
+            "Memory Total (MiB)": 32623.0,
+            "Energy (Wh)": 13.2,
+            "Thermal Rise (C)": 30.0,
+            "Throttle Time (s)": 1.0,
+            "Efficiency": 14979607.35,
+            "PCIe Gen": 5.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": "N/A",
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 12460.8,
+            "Max Mem Clock (MHz)": 12501.0,
+            "Max Edge Temp (C)": 78.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 19.0,
+            "Throttle Power (s)": 1.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.2,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 48.0,
+            "Start Power (W)": 19.5,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 433.8,
+            "Start Clock (MHz)": 180.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.63,
+            "Clock Stability (MHz)": 128.1,
+            "Time Near Rated Clock (%)": 99.7,
+            "PCIe Tx Avg (MB/s)": 2.4,
+            "PCIe Rx Avg (MB/s)": 1.9,
+            "Command Lines": "./build/moe_router 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 4188
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 4189
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 39
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261223-083625/reliability/moe_router/gpu0/ras.json"
+        }
+    ]
+}
