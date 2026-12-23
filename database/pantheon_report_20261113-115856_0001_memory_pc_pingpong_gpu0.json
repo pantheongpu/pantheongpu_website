@@ -178,7 +178,7 @@
             "RAS Report": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0/ras.json",
             "Profile Artifact Directory": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0",
             "Profile Manifest": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0/profile_manifest.json",
-            "Profiler Trace Files": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/server2/3086113_hip_api_trace.csv || results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/server2/3086113_kernel_trace.csv || results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/server2/3086113_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/host/3086113_hip_api_trace.csv || results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/host/3086113_kernel_trace.csv || results/20261113-115856/profiles/memory_pc_pingpong/gpu0/rocprof/host/3086113_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261113-115856/profiles/memory_pc_pingpong/gpu0/profile_summary.html"
         }
     ]

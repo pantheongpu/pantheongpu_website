@@ -1179,6 +1179,37 @@ def test_sanitizer_scrubs_home_paths_together_with_network_info(tmp_path):
     assert data["test_results"][0]["Command Lines"] == "/home/user/run"
 
 
+def test_sanitizer_scrubs_hostname_from_rocprof_trace_paths(tmp_path):
+    sr = _load_sanitizer()
+    base = "results/1/profiles/memory_read/gpu1/"
+    report = tmp_path / "pantheon_report_20261010-000002.json"
+    report.write_text(json.dumps({"test_results": [{"Profiler Trace Files": "|".join([
+        base + "rocprof/bench-host/42_kernel_trace.csv",
+        base + "rocprof/bench-host/42_hip_api_trace.csv",
+        base + "trace.nsys-rep",
+    ])}]}, indent=4) + "\n")
+
+    assert sr.sanitize_report(report) is True
+    text = report.read_text()
+    assert "bench-host" not in text
+    assert base + "rocprof/host/42_kernel_trace.csv|" in text
+    assert base + "trace.nsys-rep" in text
+    # A second pass has nothing left to do.
+    assert sr.sanitize_report(report) is False
+
+
+def test_published_reports_carry_no_hostname_in_trace_paths():
+    """Fix with: python3 website_utils/sanitize_reports.py"""
+    root = Path(__file__).resolve().parent.parent
+    sr = _load_sanitizer()
+    offenders = []
+    for path in sorted((root / "database").rglob("*.json")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if "/rocprof/" in text and sr.scrub_trace_hosts(text) != text:
+            offenders.append(path.name)
+    assert offenders == [], offenders[:5]
+
+
 def test_published_reports_carry_no_personal_home_paths():
     """338 reports once named the benchmark users in their command lines.
 

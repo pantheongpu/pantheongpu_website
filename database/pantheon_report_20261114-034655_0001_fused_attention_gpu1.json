@@ -178,7 +178,7 @@
             "RAS Report": "results/20261114-034655/profiles/fused_attention/gpu1/ras.json",
             "Profile Artifact Directory": "results/20261114-034655/profiles/fused_attention/gpu1",
             "Profile Manifest": "results/20261114-034655/profiles/fused_attention/gpu1/profile_manifest.json",
-            "Profiler Trace Files": "results/20261114-034655/profiles/fused_attention/gpu1/rocprof/server2/956529_hip_api_trace.csv || results/20261114-034655/profiles/fused_attention/gpu1/rocprof/server2/956529_kernel_trace.csv || results/20261114-034655/profiles/fused_attention/gpu1/rocprof/server2/956529_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261114-034655/profiles/fused_attention/gpu1/rocprof/host/956529_hip_api_trace.csv || results/20261114-034655/profiles/fused_attention/gpu1/rocprof/host/956529_kernel_trace.csv || results/20261114-034655/profiles/fused_attention/gpu1/rocprof/host/956529_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261114-034655/profiles/fused_attention/gpu1/profile_summary.html"
         }
     ]

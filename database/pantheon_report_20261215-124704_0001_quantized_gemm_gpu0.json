@@ -212,7 +212,7 @@
             "RAS Report": "results/20261215-124704/profiles/quantized_gemm/gpu0/ras.json",
             "Profile Artifact Directory": "results/20261215-124704/profiles/quantized_gemm/gpu0",
             "Profile Manifest": "results/20261215-124704/profiles/quantized_gemm/gpu0/profile_manifest.json",
-            "Profiler Trace Files": "results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/server2/639412_hip_api_trace.csv || results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/server2/639412_kernel_trace.csv || results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/server2/639412_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/host/639412_hip_api_trace.csv || results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/host/639412_kernel_trace.csv || results/20261215-124704/profiles/quantized_gemm/gpu0/rocprof/host/639412_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261215-124704/profiles/quantized_gemm/gpu0/profile_summary.html"
         }
     ]
