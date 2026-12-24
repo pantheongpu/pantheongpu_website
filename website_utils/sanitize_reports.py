@@ -18,6 +18,10 @@ rewrite is done on the file text, so JSON formatting and key order are kept
 and the diff is only the replaced paths. Git history keeps whatever was
 committed before this scrub existed.
 
+rocprof names its output folder after the host, so the "Profiler Trace Files"
+of an AMD profile run carries the hostname. That folder is rewritten to
+``host``; the rest of the path is kept.
+
 GPU identifiers -- the UUID and serial in ``gpu_static_info`` -- are NOT
 scrubbed: the owner decided (2026-08-31) to publish them verbatim. They are
 load-bearing for per-card identity, dedup and history on the dashboards, and
@@ -67,6 +71,20 @@ def scrub_home_paths(text):
         return NEUTRAL_HOME
 
     return _HOME_PATH.sub(replace, text)
+
+
+# rocprof writes its CSV files into a folder named after the host:
+# .../rocprof/<hostname>/<pid>_kernel_trace.csv
+NEUTRAL_TRACE_HOST = "host"
+_TRACE_HOST = re.compile(r'(/rocprof/)[^/\\\s",|]+(?=/\d+_)')
+
+
+def scrub_trace_hosts(text):
+    """Replace the hostname folder in rocprof trace paths with ``host``.
+
+    Works on any text, including raw JSON, and touches nothing else.
+    """
+    return _TRACE_HOST.sub(lambda m: m.group(1) + NEUTRAL_TRACE_HOST, text)
 
 
 def _is_octet(token):
@@ -150,7 +168,7 @@ def sanitize_report(path):
         indent = len(indent_match.group(1)) if indent_match else 4
         trailing = "\n" if raw.endswith("\n") else ""
         text = json.dumps(data, indent=indent) + trailing
-    text = scrub_home_paths(text)
+    text = scrub_trace_hosts(scrub_home_paths(text))
     if text == raw:
         return False
     with open(path, "w", encoding="utf-8", newline="") as handle:

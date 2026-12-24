@@ -178,7 +178,7 @@
             "RAS Report": "results/20261114-000936/profiles/transformer_train_step/gpu1/ras.json",
             "Profile Artifact Directory": "results/20261114-000936/profiles/transformer_train_step/gpu1",
             "Profile Manifest": "results/20261114-000936/profiles/transformer_train_step/gpu1/profile_manifest.json",
-            "Profiler Trace Files": "results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/server2/638496_hip_api_trace.csv || results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/server2/638496_kernel_trace.csv || results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/server2/638496_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/host/638496_hip_api_trace.csv || results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/host/638496_kernel_trace.csv || results/20261114-000936/profiles/transformer_train_step/gpu1/rocprof/host/638496_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261114-000936/profiles/transformer_train_step/gpu1/profile_summary.html"
         }
     ]

@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-23 06:17:41",
+    "os_info": {
+        "system": "Linux",
+        "release": "7.0.0-1021-aws",
+        "version": "#22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "AMD EPYC 7R32",
+        "physical_cores": 2,
+        "logical_cores": 4,
+        "freq": "3302.91Mhz"
+    },
+    "ram_info": {
+        "total": "15.41GB",
+        "available": "14.23GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA A10G",
+            "memory_total": "23028 MB",
+            "driver_version": "620.70.10",
+            "power_limit": 300.0,
+            "uuid": "GPU-62673776-910a-9dba-129b-f55c167645b4",
+            "serial": "1793224007273",
+            "memory_type": "GDDR6",
+            "memory_vendor": "Samsung",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 1710,
+            "max_memory_clock_mhz": 6251,
+            "memory_bus_width_bits": 384,
+            "pcie_max_gen": 4,
+            "pcie_max_width": 16,
+            "cuda_cores": 10240,
+            "compute_units": "N/A",
+            "vbios_version": "94.02.91.00.07",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 300.0,
+            "power_limit_enforced": 300.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "13.5",
+    "environment": {
+        "virtualization": "amazon",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20261223-061741",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-23 06:22:43",
+    "test_results": [
+        {
+            "Test Name": "scheduler",
+            "Version": "1.2.6",
+            "Description": "Scheduler Virus (Context Switch / KIPS)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 341.275,
+            "Unit": "KIPS",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 27.0,
+            "Max Temp (C)": 34.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 66.7,
+            "Max Power (W)": 69.7,
+            "Avg Clock(MHz)": 1710.0,
+            "Min Clock (MHz)": 1710.0,
+            "Max Clock (MHz)": 1710.0,
+            "Avg GPU Util (%)": 92.8,
+            "Max GPU Util (%)": 95.0,
+            "Avg CPU Util (%)": 25.3,
+            "Max CPU Util (%)": 29.6,
+            "Avg Busiest Core (%)": 95.1,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 3289.6,
+            "Peak Memory (MiB)": 717.0,
+            "Memory Total (MiB)": 23028.0,
+            "Energy (Wh)": 5.57,
+            "Thermal Rise (C)": 0.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 5.12,
+            "PCIe Gen": 4.0,
+            "PCIe Width": 8.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 0.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 6251.0,
+            "Max Mem Clock (MHz)": 6251.0,
+            "Max Edge Temp (C)": 34.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 61.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.0,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 34.0,
+            "Start Power (W)": 60.9,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 418.8,
+            "Start Clock (MHz)": 1710.0,
+            "Start Mem Clock (MHz)": 6251.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.08,
+            "Clock Stability (MHz)": 0.0,
+            "Time Near Rated Clock (%)": 100.0,
+            "PCIe Tx Avg (MB/s)": 69.6,
+            "PCIe Rx Avg (MB/s)": 335.7,
+            "Command Lines": "./build/scheduler_virus 0 300 99 --verify",
+            "RAS Status": "CLEAN",
+            "RAS Error Delta": "None",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 7
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 7
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 39
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261223-061741/reliability/scheduler/gpu0/ras.json"
+        }
+    ]
+}

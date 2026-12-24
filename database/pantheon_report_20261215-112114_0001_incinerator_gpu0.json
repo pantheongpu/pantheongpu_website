@@ -212,7 +212,7 @@
             "RAS Report": "results/20261215-112114/profiles/incinerator/gpu0/ras.json",
             "Profile Artifact Directory": "results/20261215-112114/profiles/incinerator/gpu0",
             "Profile Manifest": "results/20261215-112114/profiles/incinerator/gpu0/profile_manifest.json",
-            "Profiler Trace Files": "results/20261215-112114/profiles/incinerator/gpu0/rocprof/server2/161947_hip_api_trace.csv || results/20261215-112114/profiles/incinerator/gpu0/rocprof/server2/161947_kernel_trace.csv || results/20261215-112114/profiles/incinerator/gpu0/rocprof/server2/161947_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261215-112114/profiles/incinerator/gpu0/rocprof/host/161947_hip_api_trace.csv || results/20261215-112114/profiles/incinerator/gpu0/rocprof/host/161947_kernel_trace.csv || results/20261215-112114/profiles/incinerator/gpu0/rocprof/host/161947_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261215-112114/profiles/incinerator/gpu0/profile_summary.html"
         }
     ]

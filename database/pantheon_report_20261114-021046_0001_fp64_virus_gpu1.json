@@ -178,7 +178,7 @@
             "RAS Report": "results/20261114-021046/profiles/fp64_virus/gpu1/ras.json",
             "Profile Artifact Directory": "results/20261114-021046/profiles/fp64_virus/gpu1",
             "Profile Manifest": "results/20261114-021046/profiles/fp64_virus/gpu1/profile_manifest.json",
-            "Profiler Trace Files": "results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/server2/866849_hip_api_trace.csv || results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/server2/866849_kernel_trace.csv || results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/server2/866849_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/host/866849_hip_api_trace.csv || results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/host/866849_kernel_trace.csv || results/20261114-021046/profiles/fp64_virus/gpu1/rocprof/host/866849_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261114-021046/profiles/fp64_virus/gpu1/profile_summary.html"
         }
     ]

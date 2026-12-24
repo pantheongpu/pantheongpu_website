@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-19 06:37:19",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.8.0-1077-gcp",
+        "version": "#85~22.04.1-Ubuntu SMP Thu Dec  3 11:18:07 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "physical_cores": 2,
+        "logical_cores": 4,
+        "freq": "2200.16Mhz"
+    },
+    "ram_info": {
+        "total": "15.62GB",
+        "available": "14.49GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA L4",
+            "memory_total": "23034 MB",
+            "driver_version": "580.196.07",
+            "power_limit": 72.0,
+            "uuid": "GPU-1d9a20e7-91c7-8cf0-d517-9985b8587c76",
+            "serial": "1794024035737",
+            "memory_type": "GDDR6",
+            "memory_vendor": "SK hynix",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 2040,
+            "max_memory_clock_mhz": 6251,
+            "memory_bus_width_bits": 192,
+            "pcie_max_gen": 3,
+            "pcie_max_width": 16,
+            "cuda_cores": 7424,
+            "compute_units": "N/A",
+            "vbios_version": "95.04.29.00.07",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 72.0,
+            "power_limit_enforced": 72.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": 0
+        }
+    ],
+    "toolkit_version": "12.9",
+    "environment": {
+        "virtualization": "kvm",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20261219-063719",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-19 06:42:21",
+    "test_results": [
+        {
+            "Test Name": "galpat",
+            "Version": "1.2.6",
+            "Description": "GALPAT (Galloping Pattern, Region-Bounded)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 9289680000.0,
+            "Unit": "gallop-reads/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 76.2,
+            "Max Temp (C)": 79.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 51.2,
+            "Max Power (W)": 52.9,
+            "Avg Clock(MHz)": 2033.9,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 2040.0,
+            "Avg GPU Util (%)": 99.7,
+            "Max GPU Util (%)": 100.0,
+            "Avg CPU Util (%)": 25.1,
+            "Max CPU Util (%)": 26.0,
+            "Avg Busiest Core (%)": 99.6,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 2200.2,
+            "Peak Memory (MiB)": 22812.9,
+            "Memory Total (MiB)": 23034.0,
+            "Energy (Wh)": 4.279,
+            "Thermal Rise (C)": 13.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 181439062.5,
+            "PCIe Gen": 3.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": "N/A",
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 6231.6,
+            "Max Mem Clock (MHz)": 6251.0,
+            "Max Edge Temp (C)": 79.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 16.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.0,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 66.0,
+            "Start Power (W)": 18.8,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 470.9,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.39,
+            "Clock Stability (MHz)": 105.3,
+            "Time Near Rated Clock (%)": 99.7,
+            "PCIe Tx Avg (MB/s)": 0.7,
+            "PCIe Rx Avg (MB/s)": 0.5,
+            "Command Lines": "./build/galpat 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 74
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 75
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 39
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261219-063719/reliability/galpat/gpu0/ras.json"
+        }
+    ]
+}

@@ -178,7 +178,7 @@
             "RAS Report": "results/20261113-205028/profiles/memory_hammer/gpu0/ras.json",
             "Profile Artifact Directory": "results/20261113-205028/profiles/memory_hammer/gpu0",
             "Profile Manifest": "results/20261113-205028/profiles/memory_hammer/gpu0/profile_manifest.json",
-            "Profiler Trace Files": "results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/server2/548699_hip_api_trace.csv || results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/server2/548699_kernel_trace.csv || results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/server2/548699_memory_allocation_trace.csv",
+            "Profiler Trace Files": "results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/host/548699_hip_api_trace.csv || results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/host/548699_kernel_trace.csv || results/20261113-205028/profiles/memory_hammer/gpu0/rocprof/host/548699_memory_allocation_trace.csv",
             "Profile HTML Summary": "results/20261113-205028/profiles/memory_hammer/gpu0/profile_summary.html"
         }
     ]
