@@ -1518,10 +1518,10 @@ def test_published_ids_match_the_reports():
     assert stored, "expected pseudonymised ids in the reports"
 
     # A card is legitimately absent when every one of its runs was excluded --
-    # an incomplete run, a multi-GPU workload, or a retired metric. Anything
+    # an incomplete run, a multi-GPU workload that did not run, or a retired metric. Anything
     # else means the id does not join, which is the bug this guards.
     from website_utils.generate_web_data import (
-        PUBLIC_EXCLUDED_TESTS, is_retired_metric, is_unmeasured, to_float)
+        MULTI_GPU_TESTS, is_retired_metric, is_unmeasured, to_float)
 
     publishable = set()
     for path in (ROOT / "database").glob("*pantheon_report_*.json"):
@@ -1544,7 +1544,7 @@ def test_published_ids_match_the_reports():
             name = str(result.get("Test Name", "")).lower()
             version = result.get("Version") or report.get("Version") or report.get("pantheon_version")
             unit = str(result.get("Unit"))
-            if name and name not in PUBLIC_EXCLUDED_TESTS \
+            if name and not (name in MULTI_GPU_TESTS and not to_float(result.get("Score")) > 0) \
                     and not is_retired_metric(unit, version) \
                     and not is_unmeasured(name, to_float(result.get("Score"), default=None), unit):
                 publishable.add(identifier)
@@ -2227,7 +2227,8 @@ def test_every_measured_workload_is_accounted_for():
 
     * `run_status` partial/failed/incomplete -- the whole report is skipped
     * `GPU_NAME_ALIASES` -- the card is published under a different name
-    * `PUBLIC_EXCLUDED_TESTS` -- all_reduce and p2p_thrasher are never published
+    * `MULTI_GPU_TESTS` -- a multi-GPU workload that did not run is left out; a
+      measured one is published under its name plus the machine's GPU count
     * `is_retired_metric` -- a unit naming work the run's release never did
     * `is_unmeasured` -- a throughput of exactly zero goes to the unsupported
       list rather than under a real card as a fake worst result
@@ -2244,11 +2245,12 @@ def test_every_measured_workload_is_accounted_for():
     rule changes and fails when a result stops being covered by any of them.
     """
     from website_utils.generate_web_data import (
-        PUBLIC_EXCLUDED_TESTS, is_retired_metric, is_unmeasured,
-        normalize, normalize_gpu_name,
+        MULTI_GPU_TESTS, is_retired_metric, is_unmeasured,
+        normalize, normalize_gpu_name, to_float,
     )
 
-    published = {(row["gpu"], row["test"]) for row in _asset_rows("web_data.json")}
+    published = {(row["gpu"], re.sub(r" \(\d+ GPUs\)$", "", row["test"]))
+                 for row in _asset_rows("web_data.json")}
     unsupported = {(row.get("gpu"), row.get("test"))
                    for row in _asset_rows("unsupported_workloads.json")}
 
@@ -2274,7 +2276,7 @@ def test_every_measured_workload_is_accounted_for():
                 continue
             if (gpu, test) in published or (gpu, test) in unsupported:
                 continue
-            if normalize(test, "").lower() in PUBLIC_EXCLUDED_TESTS:
+            if normalize(test, "").lower() in MULTI_GPU_TESTS and not to_float(row.get("Score")) > 0:
                 continue
             unit, version = row.get("Unit"), row.get("Version")
             if is_retired_metric(unit, version):
