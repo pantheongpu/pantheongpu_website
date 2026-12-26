@@ -8,6 +8,19 @@
 !!! note "Data provenance"
     Benchmark results are collected from third-party cloud and community systems, including providers such as Vast.ai and RunPod. They are not collected, certified, or endorsed by NVIDIA, AMD, or their employees.
 
+!!! note "Multi-GPU workloads"
+    `all_reduce`, `nccl_all_reduce`, `p2p_matrix` and `p2p_thrasher` move data
+    between the GPUs of one machine. Their names carry the number of GPUs in
+    that machine, for example `all_reduce (4 GPUs)`, and each row is one GPU's
+    figure. Compare only rows with the same count. There is no `p2p_matrix` or
+    `p2p_thrasher` row where GPUs cannot reach each other directly.
+
+    `all_reduce` and `p2p_thrasher` pair each GPU with the next-numbered one, so
+    their figure also depends on how that pair is wired. On an 8-GPU V100
+    machine, for example, a GPU with no direct link to the next one goes through
+    host memory in `all_reduce` and has no `p2p_thrasher` row. A lower figure on
+    some GPUs of a machine does not by itself mean a faulty card.
+
 !!! note "Runs without a result"
     Some runs have no result to publish, and none of them appears here as a
     zero. Each is listed with its reason in

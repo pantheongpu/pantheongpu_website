@@ -3,6 +3,20 @@
   "groups": [
     {
       "provider": "AWS",
+      "instance_type": "g4dn.12xlarge",
+      "reports": [
+        "pantheon_report_20261224-045905_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261224-045905_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261224-045905_0001_all_reduce_gpu2.json",
+        "pantheon_report_20261224-045905_0001_all_reduce_gpu3.json",
+        "pantheon_report_20261224-050441_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261224-050441_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261224-050441_0001_nccl_all_reduce_gpu2.json",
+        "pantheon_report_20261224-050441_0001_nccl_all_reduce_gpu3.json"
+      ]
+    },
+    {
+      "provider": "AWS",
       "instance_type": "g4dn.2xlarge",
       "reports": [
         "pantheon_report_20261018-050226_0001_baseline_metrics_gpu0.json",
@@ -233,6 +247,20 @@
         "pantheon_report_20261223-091617_0001_galpat_gpu0.json",
         "pantheon_report_20261223-092151_0001_march_test_gpu0.json",
         "pantheon_report_20261223-092728_0001_memory_hammer_gpu0.json"
+      ]
+    },
+    {
+      "provider": "AWS",
+      "instance_type": "g5.12xlarge",
+      "reports": [
+        "pantheon_report_20261224-055526_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261224-055526_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261224-055526_0001_all_reduce_gpu2.json",
+        "pantheon_report_20261224-055526_0001_all_reduce_gpu3.json",
+        "pantheon_report_20261224-060101_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261224-060101_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261224-060101_0001_nccl_all_reduce_gpu2.json",
+        "pantheon_report_20261224-060101_0001_nccl_all_reduce_gpu3.json"
       ]
     },
     {
@@ -732,6 +760,20 @@
     },
     {
       "provider": "AWS",
+      "instance_type": "g6.12xlarge",
+      "reports": [
+        "pantheon_report_20261224-052934_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261224-052934_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261224-052934_0001_all_reduce_gpu2.json",
+        "pantheon_report_20261224-052934_0001_all_reduce_gpu3.json",
+        "pantheon_report_20261224-053509_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261224-053509_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261224-053509_0001_nccl_all_reduce_gpu2.json",
+        "pantheon_report_20261224-053509_0001_nccl_all_reduce_gpu3.json"
+      ]
+    },
+    {
+      "provider": "AWS",
       "instance_type": "g6.2xlarge",
       "reports": [
         "pantheon_report_20261018-045432_0001_baseline_metrics_gpu0.json",
@@ -1004,6 +1046,20 @@
         "pantheon_report_20261115-234145_0001_galpat_gpu0.json",
         "pantheon_report_20261115-234717_0001_march_test_gpu0.json",
         "pantheon_report_20261115-235251_0001_memory_hammer_gpu0.json"
+      ]
+    },
+    {
+      "provider": "AWS",
+      "instance_type": "g6e.12xlarge",
+      "reports": [
+        "pantheon_report_20261224-070450_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261224-070450_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261224-070450_0001_all_reduce_gpu2.json",
+        "pantheon_report_20261224-070450_0001_all_reduce_gpu3.json",
+        "pantheon_report_20261224-071027_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261224-071027_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261224-071027_0001_nccl_all_reduce_gpu2.json",
+        "pantheon_report_20261224-071027_0001_nccl_all_reduce_gpu3.json"
       ]
     },
     {
@@ -1450,6 +1506,20 @@
         "pantheon_report_20261223-091553_0001_galpat_gpu0.json",
         "pantheon_report_20261223-092126_0001_march_test_gpu0.json",
         "pantheon_report_20261223-092700_0001_memory_hammer_gpu0.json"
+      ]
+    },
+    {
+      "provider": "AWS",
+      "instance_type": "g7.12xlarge",
+      "reports": [
+        "pantheon_report_20261224-061751_0001_p2p_matrix_gpu0.json",
+        "pantheon_report_20261224-061751_0001_p2p_matrix_gpu1.json",
+        "pantheon_report_20261224-062225_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261224-062225_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261224-062759_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261224-062759_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261224-063346_0001_p2p_thrasher_gpu0.json",
+        "pantheon_report_20261224-063346_0001_p2p_thrasher_gpu1.json"
       ]
     },
     {
@@ -5238,7 +5308,37 @@
         "pantheon_report_20261223-171108_0001_vision_encoder_gpu0.json",
         "pantheon_report_20261223-171728_0001_galpat_gpu0.json",
         "pantheon_report_20261223-172308_0001_march_test_gpu0.json",
-        "pantheon_report_20261223-172849_0001_memory_hammer_gpu0.json"
+        "pantheon_report_20261223-172849_0001_memory_hammer_gpu0.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu0.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu1.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu2.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu3.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu4.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu5.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu6.json",
+        "pantheon_report_20261225-221513_0001_p2p_matrix_gpu7.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu0.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu1.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu2.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu3.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu4.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu5.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu6.json",
+        "pantheon_report_20261225-221817_0001_all_reduce_gpu7.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu0.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu1.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu2.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu3.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu4.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu5.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu6.json",
+        "pantheon_report_20261225-222400_0001_nccl_all_reduce_gpu7.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu0.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu1.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu2.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu4.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu5.json",
+        "pantheon_report_20261225-222943_0001_p2p_thrasher_gpu6.json"
       ]
     },
     {
