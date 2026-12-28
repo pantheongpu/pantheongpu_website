@@ -292,7 +292,14 @@
         "pantheon_report_20261226-092323_0001_media_enc_virus_gpu0.json",
         "pantheon_report_20261226-092857_0001_galpat_gpu0.json",
         "pantheon_report_20261226-093430_0001_march_test_gpu0.json",
-        "pantheon_report_20261226-094004_0001_memory_hammer_gpu0.json"
+        "pantheon_report_20261226-094004_0001_memory_hammer_gpu0.json",
+        "pantheon_report_20261228-064649_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-065222_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-065756_0001_memory_cache_fracture_gpu0.json",
+        "pantheon_report_20261228-070330_0001_memory_retention_bake_gpu0.json",
+        "pantheon_report_20261228-070521_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-070903_0001_memory_retention_gpu0.json",
+        "pantheon_report_20261228-071054_0001_memory_thermal_asym_gpu0.json"
       ]
     },
     {
@@ -658,7 +665,17 @@
         "pantheon_report_20261226-092310_0001_media_enc_virus_gpu0.json",
         "pantheon_report_20261226-092844_0001_galpat_gpu0.json",
         "pantheon_report_20261226-093417_0001_march_test_gpu0.json",
-        "pantheon_report_20261226-093950_0001_memory_hammer_gpu0.json"
+        "pantheon_report_20261226-093950_0001_memory_hammer_gpu0.json",
+        "pantheon_report_20261228-064644_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-065217_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-065750_0001_memory_cache_fracture_gpu0.json",
+        "pantheon_report_20261228-070325_0001_memory_retention_bake_gpu0.json",
+        "pantheon_report_20261228-070511_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-070858_0001_memory_retention_gpu0.json",
+        "pantheon_report_20261228-071044_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-071431_0001_memory_pc_pingpong_gpu0.json",
+        "pantheon_report_20261228-072004_0001_memory_bank_thrash_gpu0.json",
+        "pantheon_report_20261228-072540_0001_memory_tsv_thrasher_gpu0.json"
       ]
     },
     {
@@ -7980,7 +7997,39 @@
         "pantheon_report_20261226-092303_0001_media_enc_virus_gpu0.json",
         "pantheon_report_20261226-092836_0001_galpat_gpu0.json",
         "pantheon_report_20261226-093409_0001_march_test_gpu0.json",
-        "pantheon_report_20261226-093942_0001_memory_hammer_gpu0.json"
+        "pantheon_report_20261226-093942_0001_memory_hammer_gpu0.json",
+        "pantheon_report_20261228-064620_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-065153_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-065726_0001_memory_cache_fracture_gpu0.json",
+        "pantheon_report_20261228-070300_0001_memory_retention_bake_gpu0.json",
+        "pantheon_report_20261228-070449_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-070833_0001_memory_retention_gpu0.json",
+        "pantheon_report_20261228-071023_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-071406_0001_memory_pc_pingpong_gpu0.json",
+        "pantheon_report_20261228-071940_0001_memory_bank_thrash_gpu0.json",
+        "pantheon_report_20261228-072516_0001_memory_tsv_thrasher_gpu0.json"
+      ]
+    },
+    {
+      "provider": "AWS",
+      "instance_type": "g5g.xlarge",
+      "reports": [
+        "pantheon_report_20261228-055129_0001_baseline_metrics_gpu0.json",
+        "pantheon_report_20261228-055703_0001_memory_thermal_asym_gpu0.json",
+        "pantheon_report_20261228-060236_0001_memory_cache_fracture_gpu0.json",
+        "pantheon_report_20261228-060810_0001_memory_retention_bake_gpu0.json",
+        "pantheon_report_20261228-061343_0001_memory_retention_gpu0.json",
+        "pantheon_report_20261228-061916_0001_memory_pc_pingpong_gpu0.json",
+        "pantheon_report_20261228-062450_0001_memory_bank_thrash_gpu0.json",
+        "pantheon_report_20261228-063027_0001_memory_tsv_thrasher_gpu0.json",
+        "pantheon_report_20261228-063604_0001_tlb_avalanche_gpu0.json",
+        "pantheon_report_20261228-064137_0001_ras_validator_gpu0.json",
+        "pantheon_report_20261228-064714_0001_int_virus_gpu0.json",
+        "pantheon_report_20261228-065247_0001_scheduler_gpu0.json",
+        "pantheon_report_20261228-065820_0001_mma_virus_gpu0.json",
+        "pantheon_report_20261228-070354_0001_fp64_virus_gpu0.json",
+        "pantheon_report_20261228-070928_0001_memory_write_gpu0.json",
+        "pantheon_report_20261228-071505_0001_memory_write_agg_gpu0.json"
       ]
     }
   ]
