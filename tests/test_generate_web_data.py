@@ -1218,6 +1218,18 @@ def test_every_held_clock_report_really_held_its_clock():
                 assert peak < 0.95 * info["max_graphics_clock_mhz"], name
 
 
+def test_every_listed_ecc_off_report_records_ecc_disabled():
+    """A report listed as an ECC-off run must show it, or a stock run would be kept off the leaderboard."""
+    from website_utils.generate_web_data import DB_DIR, TUNED_REPORTS_FILE
+    manifest = json.loads(Path(TUNED_REPORTS_FILE).read_text(encoding="utf-8"))
+    names = [n for g in manifest["groups"] if g["setting"] == "ECC turned off" for n in g["reports"]]
+    assert names, "no ECC-off group in the manifest"
+    by_name = {p.name: p for p in DB_DIR.rglob("*.json")}
+    for name in names:
+        report = json.loads(by_name[name].read_text(encoding="utf-8"))
+        assert report["gpu_static_info"][0]["ecc_mode"] == "Disabled", name
+
+
 def _declared_run(db_dir, name, score, setting, stamp):
     path = write_report(db_dir, name, [dict(TUNED_GPU)],
                         [{"Test Name": "graph_replay", "GPU ID": 0, "Score": score, "Unit": "TFLOPS"}], version="1.2.5")
