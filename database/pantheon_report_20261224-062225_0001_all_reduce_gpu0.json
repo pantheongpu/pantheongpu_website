@@ -1,0 +1,187 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2026-12-24 06:22:25",
+    "os_info": {
+        "system": "Linux",
+        "release": "7.0.0-1021-aws",
+        "version": "#22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "Intel(R) Xeon(R) 6975P-C",
+        "physical_cores": 48,
+        "logical_cores": 48,
+        "freq": "2975.08Mhz"
+    },
+    "ram_info": {
+        "total": "181.27GB",
+        "available": "177.66GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+            "memory_total": "32623 MB",
+            "driver_version": "620.70.10",
+            "power_limit": 165.0,
+            "uuid": "GPU-8f12ce8e-6523-8ec7-2869-9bd407a5bc33",
+            "serial": "1791626020532",
+            "memory_type": "GDDR7",
+            "memory_vendor": "SK hynix",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 2415,
+            "max_memory_clock_mhz": 12501,
+            "memory_bus_width_bits": 256,
+            "pcie_max_gen": 5,
+            "pcie_max_width": 16,
+            "cuda_cores": 10496,
+            "compute_units": "N/A",
+            "vbios_version": "98.03.BB.00.01",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "Disabled",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 165.0,
+            "power_limit_enforced": 165.0,
+            "temp_slowdown_c": 97,
+            "temp_shutdown_c": 100,
+            "numa_node": 0
+        },
+        {
+            "id": 1,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+            "memory_total": "32623 MB",
+            "driver_version": "620.70.10",
+            "power_limit": 165.0,
+            "uuid": "GPU-b68bc7c0-2e31-eaee-7c3f-929c54976cee",
+            "serial": "1791626016142",
+            "memory_type": "GDDR7",
+            "memory_vendor": "SK hynix",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 2415,
+            "max_memory_clock_mhz": 12501,
+            "memory_bus_width_bits": 256,
+            "pcie_max_gen": 5,
+            "pcie_max_width": 16,
+            "cuda_cores": 10496,
+            "compute_units": "N/A",
+            "vbios_version": "98.03.BB.00.01",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "Disabled",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 165.0,
+            "power_limit_enforced": 165.0,
+            "temp_slowdown_c": 97,
+            "temp_shutdown_c": 100,
+            "numa_node": 0
+        }
+    ],
+    "toolkit_version": "13.5",
+    "environment": {
+        "virtualization": "amazon",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20261224-062225",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2026-12-24 06:27:28",
+    "test_results": [
+        {
+            "Test Name": "all_reduce",
+            "Version": "1.2.6",
+            "Description": "All-Reduce (Two-Rank Peer DMA Collective)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 27.4051,
+            "Unit": "GB/s",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 41.3,
+            "Max Temp (C)": 43.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 62.5,
+            "Max Power (W)": 64.7,
+            "Avg Clock(MHz)": 2399.6,
+            "Min Clock (MHz)": 180.0,
+            "Max Clock (MHz)": 2407.0,
+            "Avg GPU Util (%)": 94.8,
+            "Max GPU Util (%)": 98.0,
+            "Avg CPU Util (%)": 4.2,
+            "Max CPU Util (%)": 6.2,
+            "Avg Busiest Core (%)": 100.0,
+            "Max Busiest Core (%)": 100.0,
+            "Avg CPU Clock (MHz)": 2922.4,
+            "Peak Memory (MiB)": 1149.3,
+            "Memory Total (MiB)": 32623.0,
+            "Energy (Wh)": 5.226,
+            "Thermal Rise (C)": 10.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 449.01,
+            "PCIe Gen": 5.0,
+            "PCIe Width": 16.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": "N/A",
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 12460.8,
+            "Max Mem Clock (MHz)": 12501.0,
+            "Max Edge Temp (C)": 43.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 54.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.08,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 33.0,
+            "Start Power (W)": 18.8,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 433.8,
+            "Start Clock (MHz)": 180.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.69,
+            "Clock Stability (MHz)": 128.1,
+            "Time Near Rated Clock (%)": 99.7,
+            "PCIe Tx Avg (MB/s)": 31232.3,
+            "PCIe Rx Avg (MB/s)": 38550.6,
+            "Command Lines": "./build/all_reduce 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 680
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 681
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 39
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20261224-062225/reliability/all_reduce/gpu0/ras.json"
+        }
+    ]
+}

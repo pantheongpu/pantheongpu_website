@@ -58,9 +58,9 @@ KNOWN_TEST_UNITS = {
     "transformer_virus": "TFLOPS",
 }
 
-# Keep multi-GPU/interconnect workloads in raw reports and documentation, but
-# do not present single-GPU-incompatible results in the public leaderboard.
-PUBLIC_EXCLUDED_TESTS = {"all_reduce", "p2p_thrasher"}
+# Workloads that move data between the GPUs of one machine. Their figure depends on how many GPUs took part, so the
+# published name says how many the machine had and different counts are never ranked against each other.
+MULTI_GPU_TESTS = {"all_reduce", "nccl_all_reduce", "p2p_matrix", "p2p_thrasher"}
 
 # A run of a few seconds measures start-up, not the card. The only ones in the
 # database are debug runs from early releases, and they never reached the
@@ -867,7 +867,11 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
 
                 for test in data.get("test_results", []):
                     test_name = test.get("Test Name", "unknown")
-                    if normalize(test_name, "").lower() in PUBLIC_EXCLUDED_TESTS:
+                    multi_gpu = normalize(test_name, "").lower() in MULTI_GPU_TESTS
+                    # A multi-GPU workload that did not run (one GPU, or no direct GPU-to-GPU access) says nothing about
+                    # the card, so it is in neither the results nor the runs without one. A failed one is listed as usual.
+                    if multi_gpu and not is_failed_workload(test) and not to_float(
+                            test.get("Score", test.get("Throughput (GB/s)"))) > 0:
                         continue
                     gid = test.get("GPU ID", 0)
                     
@@ -1043,6 +1047,10 @@ def main(db_dir=DB_DIR, output_file=OUTPUT_FILE, methodology_file=None, tuned_fi
                     # there: the good early run wins and every later, worse run
                     # is dropped. Keep every run here, with its timestamp, so a
                     # single card can be followed across releases and dates.
+                    # Renamed only here: everything above looks the workload up by its own name.
+                    if multi_gpu and len(gpu_info_map) > 1:
+                        record["test"] = f"{test_name} ({len(gpu_info_map)} GPUs)"
+
                     run = {
                         field: record[field]
                         for field in HISTORY_FIELDS

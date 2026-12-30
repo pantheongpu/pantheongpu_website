@@ -60,25 +60,43 @@ def test_partial_reports_are_not_published(tmp_path):
     assert main(db_dir=db_dir, output_file=output_file) == []
 
 
-def test_multi_gpu_workloads_are_excluded_from_public_benchmark_data(tmp_path):
+def test_multi_gpu_workloads_are_listed_with_their_gpu_count(tmp_path):
+    """A multi-GPU figure depends on how many GPUs took part, so the name says so; a skip says nothing about the card."""
     db_dir = tmp_path / "database"
     db_dir.mkdir()
     output_file = tmp_path / "docs" / "assets" / "web_data.json"
 
     write_report(
         db_dir,
-        "pantheon_report_multi_gpu.json",
-        [{"id": 0, "name": "Single GPU", "uuid": "GPU-UUID"}],
+        "pantheon_report_one_gpu.json",
+        [{"id": 0, "name": "Single GPU", "uuid": "GPU-ONE"}],
         [
-            {"Test Name": "all_reduce", "GPU ID": 0, "Score": 0, "Unit": "GB/s"},
-            {"Test Name": "p2p_thrasher", "GPU ID": 0, "Score": 0, "Unit": "GB/s"},
+            {"Test Name": "all_reduce", "GPU ID": 0, "Score": 0, "Unit": "SKIP"},
+            {"Test Name": "p2p_thrasher", "GPU ID": 0, "Score": 0, "Unit": "SKIP"},
+            {"Test Name": "p2p_matrix", "GPU ID": 0, "Score": 0, "Unit": "SKIP"},
             {"Test Name": "memory_write", "GPU ID": 0, "Score": 100, "Unit": "GB/s"},
         ],
+    )
+    write_report(
+        db_dir,
+        "pantheon_report_two_gpus.json",
+        [{"id": i, "name": "Pair GPU", "uuid": f"GPU-TWO-{i}"} for i in range(2)],
+        [{"Test Name": "all_reduce", "GPU ID": 0, "Score": 27, "Unit": "GB/s"}],
+    )
+    write_report(
+        db_dir,
+        "pantheon_report_four_gpus.json",
+        [{"id": i, "name": "Quad GPU", "uuid": f"GPU-FOUR-{i}"} for i in range(4)],
+        [{"Test Name": "nccl_all_reduce", "GPU ID": 3, "Score": 5, "Unit": "GB/s"}],
     )
 
     rows = main(db_dir=db_dir, output_file=output_file)
 
-    assert [row["test"] for row in rows] == ["memory_write"]
+    expected = ["all_reduce (2 GPUs)", "memory_write", "nccl_all_reduce (4 GPUs)"]
+    assert sorted(row["test"] for row in rows) == expected
+    history = json.loads((output_file.parent / "gpu_history.json").read_text())
+    assert sorted(run["test"] for run in history) == expected
+    assert json.loads((output_file.parent / "unsupported_workloads.json").read_text()) == []
 
 
 def test_h100_name_variants_use_one_public_name(tmp_path):
@@ -1198,6 +1216,18 @@ def test_every_held_clock_report_really_held_its_clock():
                 peak = first_present(test, ["Max Clock (MHz)", "Max Clock(MHz)"], None)
                 assert avg == peak == clock, (name, avg, peak, clock)
                 assert peak < 0.95 * info["max_graphics_clock_mhz"], name
+
+
+def test_every_listed_ecc_off_report_records_ecc_disabled():
+    """A report listed as an ECC-off run must show it, or a stock run would be kept off the leaderboard."""
+    from website_utils.generate_web_data import DB_DIR, TUNED_REPORTS_FILE
+    manifest = json.loads(Path(TUNED_REPORTS_FILE).read_text(encoding="utf-8"))
+    names = [n for g in manifest["groups"] if g["setting"] == "ECC turned off" for n in g["reports"]]
+    assert names, "no ECC-off group in the manifest"
+    by_name = {p.name: p for p in DB_DIR.rglob("*.json")}
+    for name in names:
+        report = json.loads(by_name[name].read_text(encoding="utf-8"))
+        assert report["gpu_static_info"][0]["ecc_mode"] == "Disabled", name
 
 
 def _declared_run(db_dir, name, score, setting, stamp):
