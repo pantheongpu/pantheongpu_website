@@ -1,6 +1,6 @@
 ---
 title: Pantest troubleshooting
-description: SmartScreen warnings, no graphics card found, device lost, ERROR results and missing temperature readings in Pantest.
+description: SmartScreen warnings, no graphics card found on Windows or Linux, device lost, ERROR results and missing temperature readings in Pantest.
 ---
 
 # Troubleshooting
@@ -43,3 +43,17 @@ The test could not run or finish. The result screen shows the exit code and the 
 ## No temperature or power shown
 
 Pantest reads these from the NVIDIA driver. They are not available for AMD or Intel graphics on Windows, so `--max-temp` cannot act there. Watch temperatures with your vendor's tool.
+
+## On Linux { #linux }
+
+Start with `pantest doctor`. It only reads information and changes nothing. It suggests a fix for each problem it finds; `sudo pantest doctor` also reads the kernel log. Its output can include your user name, so check it before sharing.
+
+| What you see | What to do |
+| :--- | :--- |
+| The card is in the computer but `list` shows nothing | Your user may not open it: `sudo usermod -aG render,video $USER`, then log out and in |
+| The Vulkan loader is not found | Install `libvulkan1` (Debian, Ubuntu) or `vulkan-loader` (Fedora, RHEL and relatives) |
+| The loader is there but there is no driver | Install `mesa-vulkan-drivers` for AMD and Intel, or the NVIDIA driver (including its Vulkan part) for NVIDIA |
+| Only `llvmpipe` appears with `--include-cpu` | Only the software renderer is present. It says nothing about graphics memory |
+| You are in a container | Give the container the graphics device, for example `--device /dev/dri` for Mesa drivers |
+
+If the card is lost during a run, close other programs that use it, check cooling and power, update the driver and look at `sudo dmesg` for driver messages. The open-source NVIDIA driver and Intel graphics provide no temperature or power readings.

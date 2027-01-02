@@ -19,11 +19,11 @@ No. It runs offline and sends nothing: no account, no upload, no update check.
 
 ## Which cards does it work on?
 
-It has been tried on an NVIDIA Tesla T4, a GeForce RTX 3060 and an Intel UHD 770 under Windows. See [what it has been run on](index.md#what-it-has-been-run-on). AMD on Windows, Intel Arc and HBM cards have not been tried.
+It has been tried on NVIDIA and Intel graphics under Windows, and on NVIDIA and AMD graphics under Linux. The models are listed under [what it has been run on](index.md#what-it-has-been-run-on). AMD on Windows, Intel graphics on Linux, Intel Arc and HBM cards have not been tried.
 
 ## Is there a Linux version?
 
-This release is for Windows only.
+Yes, for x86-64 Linux with glibc 2.31 or newer. It is a command-line program that uses Vulkan. See [the download](releases.md#download-linux) and [how to run it](how-to-run.md#linux).
 
 ## Why does Windows warn me about it?
 
