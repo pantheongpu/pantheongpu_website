@@ -1188,21 +1188,21 @@
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "id": "GPU-cd8cd258-8258-ad6b-1694-a1e9c5218330",
       "incomplete_runs": 0,
-      "last_seen": "2026-12-19 04:22:07",
+      "last_seen": "2027-01-01 17:49:37",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 898,
+          "runs": 1146,
           "severity": "info",
-          "total": 2473
+          "total": 2775
         }
       },
-      "runs": 930,
-      "runs_with_counters": 930,
+      "runs": 1178,
+      "runs_with_counters": 1178,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 898,
+      "runs_with_link_recovery": 1146,
       "severity": "info",
       "versions": [
         "1.2.0",
@@ -1222,21 +1222,21 @@
       "gpu": "NVIDIA GeForce RTX 3060",
       "id": "GPU-58e9026f-e228-b9ef-2050-e4dd64f3dd60",
       "incomplete_runs": 0,
-      "last_seen": "2026-12-18 22:22:40",
+      "last_seen": "2026-12-29 07:03:41",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 451,
+          "runs": 700,
           "severity": "info",
-          "total": 1207
+          "total": 1520
         }
       },
-      "runs": 492,
-      "runs_with_counters": 492,
+      "runs": 745,
+      "runs_with_counters": 745,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 451,
+      "runs_with_link_recovery": 700,
       "severity": "info",
       "versions": [
         "1.2.0",
@@ -1254,21 +1254,21 @@
       "gpu": "NVIDIA GeForce RTX 3060",
       "id": "GPU-31f5e719-e56e-586c-38f0-9ca3be0f7930",
       "incomplete_runs": 0,
-      "last_seen": "2026-12-18 22:45:40",
+      "last_seen": "2026-12-29 11:19:58",
       "manufacturer": "NVIDIA",
       "metrics": {
         "pcie.l0_to_recovery": {
           "family": "link_recovery",
-          "runs": 285,
+          "runs": 532,
           "severity": "info",
-          "total": 936
+          "total": 1263
         }
       },
-      "runs": 294,
-      "runs_with_counters": 294,
+      "runs": 545,
+      "runs_with_counters": 545,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
-      "runs_with_link_recovery": 285,
+      "runs_with_link_recovery": 532,
       "severity": "info",
       "versions": [
         "1.2.5",
@@ -3769,6 +3769,34 @@
     },
     {
       "drivers": [
+        "580.196.07"
+      ],
+      "first_seen": "2026-12-19 03:27:18",
+      "gpu": "NVIDIA L4",
+      "id": "GPU-1d9a20e7-91c7-8cf0-d517-9985b8587c76",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-19 06:48:27",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 38,
+          "severity": "info",
+          "total": 43
+        }
+      },
+      "runs": 38,
+      "runs_with_counters": 38,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 38,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
         "595.112.07"
       ],
       "first_seen": "2026-10-28 16:04:48",
@@ -3821,34 +3849,6 @@
       "severity": "info",
       "versions": [
         "1.2.4"
-      ]
-    },
-    {
-      "drivers": [
-        "580.196.07"
-      ],
-      "first_seen": "2026-12-19 03:27:18",
-      "gpu": "NVIDIA L4",
-      "id": "GPU-1d9a20e7-91c7-8cf0-d517-9985b8587c76",
-      "incomplete_runs": 0,
-      "last_seen": "2026-12-19 06:48:27",
-      "manufacturer": "NVIDIA",
-      "metrics": {
-        "pcie.l0_to_recovery": {
-          "family": "link_recovery",
-          "runs": 37,
-          "severity": "info",
-          "total": 41
-        }
-      },
-      "runs": 37,
-      "runs_with_counters": 37,
-      "runs_with_errors": 0,
-      "runs_with_findings": 0,
-      "runs_with_link_recovery": 37,
-      "severity": "info",
-      "versions": [
-        "1.2.6"
       ]
     },
     {
@@ -5085,6 +5085,62 @@
     },
     {
       "drivers": [
+        "620.70.10"
+      ],
+      "first_seen": "2026-12-24 06:17:51",
+      "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "id": "GPU-8f12ce8e-6523-8ec7-2869-9bd407a5bc33",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-24 06:33:46",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 4,
+          "severity": "info",
+          "total": 4
+        }
+      },
+      "runs": 4,
+      "runs_with_counters": 4,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 4,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "620.70.10"
+      ],
+      "first_seen": "2026-12-24 06:17:51",
+      "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "id": "GPU-b68bc7c0-2e31-eaee-7c3f-929c54976cee",
+      "incomplete_runs": 0,
+      "last_seen": "2026-12-24 06:33:46",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 4,
+          "severity": "info",
+          "total": 4
+        }
+      },
+      "runs": 4,
+      "runs_with_counters": 4,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 4,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
         "570.148.08"
       ],
       "first_seen": "2026-10-13 18:43:04",
@@ -5552,7 +5608,7 @@
           "total": 1
         }
       },
-      "runs": 44,
+      "runs": 46,
       "runs_with_counters": 44,
       "runs_with_errors": 0,
       "runs_with_findings": 0,
@@ -8641,14 +8697,25 @@
       "runs_with_findings": 0
     },
     {
-      "cards": 40,
-      "cards_with_counters": 40,
+      "cards": 42,
+      "cards_with_counters": 42,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
       "manufacturer": "NVIDIA",
-      "runs": 1750,
-      "runs_with_counters": 1750,
+      "runs": 1758,
+      "runs_with_counters": 1758,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 33,
+      "cards_with_counters": 33,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
+      "gpu": "NVIDIA A10G",
+      "manufacturer": "NVIDIA",
+      "runs": 1383,
+      "runs_with_counters": 1383,
       "runs_with_findings": 0
     },
     {
@@ -8658,63 +8725,52 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA A100-SXM4-40GB",
       "manufacturer": "NVIDIA",
-      "runs": 1069,
-      "runs_with_counters": 1069,
+      "runs": 1070,
+      "runs_with_counters": 1070,
       "runs_with_findings": 0
     },
     {
-      "cards": 25,
-      "cards_with_counters": 25,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "NVIDIA A10G",
-      "manufacturer": "NVIDIA",
-      "runs": 1037,
-      "runs_with_counters": 1037,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 24,
-      "cards_with_counters": 24,
+      "cards": 32,
+      "cards_with_counters": 32,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "NVIDIA L4",
       "manufacturer": "NVIDIA",
-      "runs": 1073,
-      "runs_with_counters": 1073,
+      "runs": 1420,
+      "runs_with_counters": 1420,
       "runs_with_findings": 0
     },
     {
-      "cards": 23,
-      "cards_with_counters": 23,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "NVIDIA L40S",
-      "manufacturer": "NVIDIA",
-      "runs": 1157,
-      "runs_with_counters": 1157,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 20,
-      "cards_with_counters": 20,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "NVIDIA T4G",
-      "manufacturer": "NVIDIA",
-      "runs": 919,
-      "runs_with_counters": 919,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 20,
-      "cards_with_counters": 20,
+      "cards": 28,
+      "cards_with_counters": 28,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "Tesla T4",
       "manufacturer": "NVIDIA",
-      "runs": 963,
-      "runs_with_counters": 963,
+      "runs": 1309,
+      "runs_with_counters": 1309,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 27,
+      "cards_with_counters": 27,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
+      "gpu": "NVIDIA L40S",
+      "manufacturer": "NVIDIA",
+      "runs": 1173,
+      "runs_with_counters": 1173,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 21,
+      "cards_with_counters": 21,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
+      "gpu": "NVIDIA T4G",
+      "manufacturer": "NVIDIA",
+      "runs": 965,
+      "runs_with_counters": 965,
       "runs_with_findings": 0
     },
     {
@@ -8757,8 +8813,8 @@
       "cards_with_findings": 0,
       "gpu": "AMD Radeon RX 6700 XT",
       "manufacturer": "AMD",
-      "runs": 732,
-      "runs_with_counters": 732,
+      "runs": 821,
+      "runs_with_counters": 821,
       "runs_with_findings": 0
     },
     {
@@ -8779,8 +8835,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3060",
       "manufacturer": "NVIDIA",
-      "runs": 983,
-      "runs_with_counters": 787,
+      "runs": 1487,
+      "runs_with_counters": 1291,
       "runs_with_findings": 0
     },
     {
@@ -8801,8 +8857,8 @@
       "cards_with_findings": 0,
       "gpu": "NVIDIA GeForce RTX 3080 Ti",
       "manufacturer": "NVIDIA",
-      "runs": 1180,
-      "runs_with_counters": 975,
+      "runs": 1428,
+      "runs_with_counters": 1223,
       "runs_with_findings": 0
     },
     {
@@ -8834,7 +8890,7 @@
       "cards_with_findings": 0,
       "gpu": "Tesla P4",
       "manufacturer": "NVIDIA",
-      "runs": 56,
+      "runs": 58,
       "runs_with_counters": 56,
       "runs_with_findings": 0
     },
@@ -8856,8 +8912,8 @@
       "cards_with_findings": 0,
       "gpu": "AMD Radeon RX 6800",
       "manufacturer": "AMD",
-      "runs": 762,
-      "runs_with_counters": 762,
+      "runs": 804,
+      "runs_with_counters": 804,
       "runs_with_findings": 0
     },
     {
@@ -9026,33 +9082,556 @@
       "runs_with_findings": 0
     },
     {
-      "cards": 25,
+      "cards": 33,
       "cards_with_counters": 0,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "Tesla V100-SXM2-32GB",
       "manufacturer": "NVIDIA",
-      "runs": 1117,
+      "runs": 1150,
       "runs_with_counters": 0,
       "runs_with_findings": 0
     }
   ],
   "schema_version": 1,
+  "slow_cards": {
+    "as_of": "2027-01-01",
+    "cards": [
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-7c0a5e3d-2b59-bcee-7655-338030daacb5",
+        "clock_ratio": 0.84,
+        "dates": [
+          "2026-10-18",
+          "2026-10-19"
+        ],
+        "drivers": [
+          "550.163.01"
+        ],
+        "gpu": "Tesla V100-SXM2-32GB",
+        "machines": [
+          "AWS p3dn.24xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 7,
+        "same_machine_cards": 7,
+        "same_machine_shortfall_percent": 14.7,
+        "slow_workloads": [
+          {
+            "percent": -15.6,
+            "test": "llm_decode"
+          },
+          {
+            "percent": -15.5,
+            "test": "fp64_virus"
+          },
+          {
+            "percent": -15.5,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -15.4,
+            "test": "voltage"
+          },
+          {
+            "percent": -15.4,
+            "test": "transformer_virus"
+          },
+          {
+            "percent": -15.4,
+            "test": "tensor_virus"
+          },
+          {
+            "percent": -15.2,
+            "test": "moe_router"
+          },
+          {
+            "percent": -15.0,
+            "test": "rag_embedding"
+          },
+          {
+            "percent": -14.8,
+            "test": "vision_encoder"
+          },
+          {
+            "percent": -14.8,
+            "test": "llm_prefill"
+          },
+          {
+            "percent": -14.7,
+            "test": "speculative_decode"
+          },
+          {
+            "percent": -14.7,
+            "test": "serving_mix"
+          },
+          {
+            "percent": -14.7,
+            "test": "quantized_gemm"
+          },
+          {
+            "percent": -14.7,
+            "test": "fused_attention"
+          },
+          {
+            "percent": -14.7,
+            "test": "rope_stress"
+          },
+          {
+            "percent": -14.7,
+            "test": "kv_cache_churn"
+          },
+          {
+            "percent": -14.6,
+            "test": "transformer_train_step"
+          },
+          {
+            "percent": -14.3,
+            "test": "graph_replay"
+          },
+          {
+            "percent": -14.0,
+            "test": "atomic_virus"
+          },
+          {
+            "percent": -13.2,
+            "test": "incinerator"
+          },
+          {
+            "percent": -12.9,
+            "test": "omni_virus"
+          },
+          {
+            "percent": -11.5,
+            "test": "mma_virus"
+          },
+          {
+            "percent": -11.4,
+            "test": "galpat"
+          },
+          {
+            "percent": -5.9,
+            "test": "pulse_virus"
+          },
+          {
+            "percent": -5.4,
+            "test": "march_test"
+          }
+        ],
+        "temperature_ratio": 0.95,
+        "typical_shortfall_percent": 14.7,
+        "workloads_compared": 41,
+        "workloads_slow": 25
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-3f6159f4-5d82-62af-4514-eeb551905359",
+        "clock_ratio": 0.87,
+        "dates": [
+          "2026-10-22",
+          "2026-10-23"
+        ],
+        "drivers": [
+          "580.105.08"
+        ],
+        "gpu": "NVIDIA RTX A6000",
+        "machines": [
+          "Lambda gpu_4x_a6000"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 3,
+        "same_machine_cards": 3,
+        "same_machine_shortfall_percent": 10.3,
+        "slow_workloads": [
+          {
+            "percent": -13.1,
+            "test": "mma_virus"
+          },
+          {
+            "percent": -12.8,
+            "test": "memory_retention_bake"
+          },
+          {
+            "percent": -12.7,
+            "test": "int_virus"
+          },
+          {
+            "percent": -10.7,
+            "test": "incinerator"
+          },
+          {
+            "percent": -9.1,
+            "test": "voltage"
+          },
+          {
+            "percent": -8.0,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -6.1,
+            "test": "tensor_virus"
+          },
+          {
+            "percent": -4.9,
+            "test": "transformer_train_step"
+          },
+          {
+            "percent": -3.0,
+            "test": "transformer_virus"
+          }
+        ],
+        "temperature_ratio": 1.24,
+        "typical_shortfall_percent": 9.9,
+        "workloads_compared": 41,
+        "workloads_slow": 9
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-b335cb52-4619-32b0-9e61-bdabd53a36f1",
+        "clock_ratio": 0.9,
+        "dates": [
+          "2026-10-30"
+        ],
+        "drivers": [
+          "595.112.07"
+        ],
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "machines": [
+          "AWS g7.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 13,
+        "same_machine_cards": 16,
+        "same_machine_shortfall_percent": 10.6,
+        "slow_workloads": [
+          {
+            "percent": -14.5,
+            "test": "omni_virus"
+          },
+          {
+            "percent": -13.2,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -12.8,
+            "test": "mma_virus"
+          },
+          {
+            "percent": -10.5,
+            "test": "incinerator"
+          },
+          {
+            "percent": -5.0,
+            "test": "memory_write_agg"
+          },
+          {
+            "percent": -4.1,
+            "test": "moe_router"
+          },
+          {
+            "percent": -3.1,
+            "test": "memory_write"
+          }
+        ],
+        "temperature_ratio": 1.06,
+        "typical_shortfall_percent": 10.5,
+        "workloads_compared": 42,
+        "workloads_slow": 7
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-55f624d9-5e97-6838-7614-926bf1735f7f",
+        "clock_ratio": 0.69,
+        "dates": [
+          "2026-10-24"
+        ],
+        "drivers": [
+          "595.91.07"
+        ],
+        "gpu": "NVIDIA L40S",
+        "machines": [
+          "AWS g6e.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 2,
+        "same_machine_cards": 4,
+        "same_machine_shortfall_percent": 6.1,
+        "slow_workloads": [
+          {
+            "percent": -21.2,
+            "test": "vision_encoder"
+          },
+          {
+            "percent": -15.0,
+            "test": "cache_lat"
+          },
+          {
+            "percent": -11.5,
+            "test": "transformer_train_step"
+          },
+          {
+            "percent": -6.1,
+            "test": "memory_read_agg"
+          },
+          {
+            "percent": -3.6,
+            "test": "quantized_gemm"
+          },
+          {
+            "percent": -3.4,
+            "test": "moe_router"
+          },
+          {
+            "percent": -3.0,
+            "test": "memory_read"
+          }
+        ],
+        "temperature_ratio": 1.08,
+        "typical_shortfall_percent": 6.1,
+        "workloads_compared": 42,
+        "workloads_slow": 7
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-38ca60d3-caa7-d89c-3531-dd116766a371",
+        "clock_ratio": 0.97,
+        "dates": [
+          "2026-10-31",
+          "2026-11-01"
+        ],
+        "drivers": [
+          "595.112.07"
+        ],
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "machines": [
+          "AWS g7.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 4,
+        "same_machine_cards": 5,
+        "same_machine_shortfall_percent": 4.6,
+        "slow_workloads": [
+          {
+            "percent": -4.6,
+            "test": "cache_lat"
+          },
+          {
+            "percent": -4.3,
+            "test": "fp64_virus"
+          },
+          {
+            "percent": -4.2,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -4.1,
+            "test": "voltage"
+          }
+        ],
+        "temperature_ratio": 0.97,
+        "typical_shortfall_percent": 4.2,
+        "workloads_compared": 24,
+        "workloads_slow": 4
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-bdf67395-efd2-067c-b2d5-6251cd142e75",
+        "clock_ratio": 0.99,
+        "dates": [
+          "2026-10-31",
+          "2026-11-01"
+        ],
+        "drivers": [
+          "595.112.07"
+        ],
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "machines": [
+          "AWS g7.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 4,
+        "same_machine_cards": 5,
+        "same_machine_shortfall_percent": 4.4,
+        "slow_workloads": [
+          {
+            "percent": -4.2,
+            "test": "fp64_virus"
+          },
+          {
+            "percent": -4.2,
+            "test": "cache_lat"
+          },
+          {
+            "percent": -4.0,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -3.9,
+            "test": "voltage"
+          }
+        ],
+        "temperature_ratio": 0.86,
+        "typical_shortfall_percent": 4.1,
+        "workloads_compared": 24,
+        "workloads_slow": 4
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-df6c06e9-70cf-da2d-368f-7e5b17264684",
+        "clock_ratio": 0.6,
+        "dates": [
+          "2026-10-18"
+        ],
+        "drivers": [
+          "595.91.07"
+        ],
+        "gpu": "NVIDIA L40S",
+        "machines": [
+          "AWS g6e.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 0,
+        "same_machine_cards": 3,
+        "same_machine_shortfall_percent": 10.3,
+        "slow_workloads": [
+          {
+            "percent": -16.5,
+            "test": "memory_read_agg"
+          },
+          {
+            "percent": -10.3,
+            "test": "memory_read"
+          },
+          {
+            "percent": -3.8,
+            "test": "memory_bank_thrash"
+          }
+        ],
+        "temperature_ratio": 1.2,
+        "typical_shortfall_percent": 10.3,
+        "workloads_compared": 24,
+        "workloads_slow": 3
+      },
+      {
+        "also_at_strict_limit": true,
+        "card": "GPU-4c900395-7445-de32-3ca6-966657e88727",
+        "clock_ratio": 1.0,
+        "dates": [
+          "2026-11-17"
+        ],
+        "drivers": [
+          "550.163.01"
+        ],
+        "gpu": "Tesla V100-SXM2-32GB",
+        "machines": [
+          "AWS p3dn.24xlarge"
+        ],
+        "releases": [
+          "1.2.5"
+        ],
+        "same_driver_cards": 7,
+        "same_machine_cards": 7,
+        "same_machine_shortfall_percent": 15.9,
+        "slow_workloads": [
+          {
+            "percent": -20.6,
+            "test": "serving_mix"
+          },
+          {
+            "percent": -15.7,
+            "test": "transformer_train_step"
+          },
+          {
+            "percent": -4.4,
+            "test": "quantized_gemm"
+          }
+        ],
+        "temperature_ratio": 1.0,
+        "typical_shortfall_percent": 15.7,
+        "workloads_compared": 41,
+        "workloads_slow": 3
+      },
+      {
+        "also_at_strict_limit": false,
+        "card": "GPU-d0ca975c-8f9c-4988-2ff1-77b235e83c88",
+        "clock_ratio": 0.9,
+        "dates": [
+          "2026-10-29"
+        ],
+        "drivers": [
+          "595.112.07"
+        ],
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "machines": [
+          "AWS g7.2xlarge"
+        ],
+        "releases": [
+          "1.2.4"
+        ],
+        "same_driver_cards": 13,
+        "same_machine_cards": 16,
+        "same_machine_shortfall_percent": 4.2,
+        "slow_workloads": [
+          {
+            "percent": -10.1,
+            "test": "sfu_stress"
+          },
+          {
+            "percent": -4.2,
+            "test": "memory_write_agg"
+          },
+          {
+            "percent": -3.0,
+            "test": "moe_router"
+          }
+        ],
+        "temperature_ratio": 1.06,
+        "typical_shortfall_percent": 4.2,
+        "workloads_compared": 42,
+        "workloads_slow": 3
+      }
+    ],
+    "cards_judged": 152,
+    "rule": {
+      "floor_percent": 3,
+      "limit_times_spread": 5.0,
+      "min_cards_compared": 4,
+      "min_same_machine_cards": 3,
+      "min_seconds": 250,
+      "min_slow_workloads": 3,
+      "strict_limit_times_spread": 8.0
+    },
+    "schema_version": 1
+  },
   "summary": {
-    "cards": 416,
-    "cards_with_counters": 376,
+    "cards": 455,
+    "cards_with_counters": 407,
     "cards_with_errors": 0,
     "cards_with_findings": 26,
-    "cards_with_link_recovery_only": 156,
+    "cards_with_link_recovery_only": 158,
     "findings_by_family": {
       "pcie_transport": {
         "events": 6245,
         "runs": 228
       }
     },
-    "runs": 20861,
-    "runs_with_counters": 19108,
-    "runs_without_counters": 1753,
+    "runs": 22889,
+    "runs_with_counters": 21101,
+    "runs_without_counters": 1788,
     "unreadable_files": 0
   }
 }

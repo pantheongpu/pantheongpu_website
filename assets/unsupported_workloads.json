@@ -828,6 +828,816 @@
     "source_report": "pantheon_report_20260905-065851_0001_memory_hammer_gpu0.json"
   },
   {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "mma_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: the measured path did not run on this host, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-054009_0001_mma_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "transformer_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: the measured path did not run on this host, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-070003_0001_transformer_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "media_enc_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: no video encoder was available to the workload, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-083456_0001_media_enc_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_thermal_asym",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-090854_0001_memory_thermal_asym_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_cache_fracture",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-090930_0001_memory_cache_fracture_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_retention_bake",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091005_0001_memory_retention_bake_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_retention",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091040_0001_memory_retention_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_pc_pingpong",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091115_0001_memory_pc_pingpong_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_bank_thrash",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091150_0001_memory_bank_thrash_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_tsv_thrasher",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091225_0001_memory_tsv_thrasher_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "tlb_avalanche",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091300_0001_tlb_avalanche_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "ras_validator",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091336_0001_ras_validator_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "int_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091512_0001_int_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "scheduler",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091547_0001_scheduler_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "mma_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: the measured path did not run on this host, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091622_0001_mma_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "fp64_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091656_0001_fp64_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_write",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091731_0001_memory_write_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_write_agg",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091806_0001_memory_write_agg_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_read",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091841_0001_memory_read_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_read_agg",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091916_0001_memory_read_agg_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "voltage",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-091950_0001_voltage_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "incinerator",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092025_0001_incinerator_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "cache_lat",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092100_0001_cache_lat_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "sfu_stress",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092135_0001_sfu_stress_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "pcie_bandwidth",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092210_0001_pcie_bandwidth_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "pulse_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092245_0001_pulse_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "tensor_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092320_0001_tensor_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "atomic_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092355_0001_atomic_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "omni_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092430_0001_omni_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "transformer_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: the measured path did not run on this host, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092505_0001_transformer_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "llm_decode",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092539_0001_llm_decode_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "llm_prefill",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092614_0001_llm_prefill_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "kv_cache_churn",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092649_0001_kv_cache_churn_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "fused_attention",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092724_0001_fused_attention_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "rope_stress",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092759_0001_rope_stress_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "quantized_gemm",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092906_0001_quantized_gemm_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "serving_mix",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-092941_0001_serving_mix_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "speculative_decode",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093016_0001_speculative_decode_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "moe_router",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093051_0001_moe_router_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "transformer_train_step",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093126_0001_transformer_train_step_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "allocation_fragmentation",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093201_0001_allocation_fragmentation_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "graph_replay",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093236_0001_graph_replay_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "rag_embedding",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093311_0001_rag_embedding_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "vision_encoder",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093346_0001_vision_encoder_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "media_enc_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: no video encoder was available to the workload, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093421_0001_media_enc_virus_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "galpat",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093455_0001_galpat_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "march_test",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093530_0001_march_test_gpu1.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6700 XT",
+    "manufacturer": "AMD",
+    "test": "memory_hammer",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261215-093605_0001_memory_hammer_gpu1.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "mma_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261216-164457_0001_mma_virus_gpu1.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "int_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131002_0001_int_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "fp64_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131038_0001_fp64_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "sfu_stress",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131117_0001_sfu_stress_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "atomic_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131153_0001_atomic_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "memory_read",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131230_0001_memory_read_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "memory_write",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131310_0001_memory_write_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "cache_lat",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131348_0001_cache_lat_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "tlb_avalanche",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131425_0001_tlb_avalanche_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "pcie_bandwidth",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131501_0001_pcie_bandwidth_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "incinerator",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131539_0001_incinerator_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "llm_decode",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131615_0001_llm_decode_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "manufacturer": "NVIDIA",
+    "test": "graph_replay",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261217-131651_0001_graph_replay_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "int_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230112_0001_int_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "fp64_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230148_0001_fp64_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "sfu_stress",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230226_0001_sfu_stress_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "atomic_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230302_0001_atomic_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "memory_read",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230338_0001_memory_read_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "memory_write",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230415_0001_memory_write_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "cache_lat",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230453_0001_cache_lat_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "tlb_avalanche",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230529_0001_tlb_avalanche_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "pcie_bandwidth",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230605_0001_pcie_bandwidth_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "incinerator",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230641_0001_incinerator_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "llm_decode",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230717_0001_llm_decode_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "manufacturer": "NVIDIA",
+    "test": "graph_replay",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-230753_0001_graph_replay_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "int_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234056_0001_int_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "fp64_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234132_0001_fp64_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "sfu_stress",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234208_0001_sfu_stress_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "atomic_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234244_0001_atomic_virus_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "memory_read",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234320_0001_memory_read_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "memory_write",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234358_0001_memory_write_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "cache_lat",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234436_0001_cache_lat_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "tlb_avalanche",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234512_0001_tlb_avalanche_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "pcie_bandwidth",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234549_0001_pcie_bandwidth_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "incinerator",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234626_0001_incinerator_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "llm_decode",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234702_0001_llm_decode_gpu0.json"
+  },
+  {
+    "gpu": "AMD Radeon RX 6800",
+    "manufacturer": "AMD",
+    "test": "graph_replay",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261218-234738_0001_graph_replay_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA L4",
+    "manufacturer": "NVIDIA",
+    "test": "media_enc_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: no video encoder was available to the workload, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261219-063645_0001_media_enc_virus_gpu0.json"
+  },
+  {
+    "gpu": "Tesla P4",
+    "manufacturer": "NVIDIA",
+    "test": "mma_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261220-033855_0001_mma_virus_gpu0.json"
+  },
+  {
+    "gpu": "Tesla P4",
+    "manufacturer": "NVIDIA",
+    "test": "omni_virus",
+    "version": "1.2.6",
+    "status": "FAILED",
+    "reason": "the workload reported FAIL (score 0, unit ERR); the report does not say why, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261220-045233_0001_omni_virus_gpu0.json"
+  },
+  {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "manufacturer": "NVIDIA",
+    "test": "media_enc_virus",
+    "version": "1.2.6",
+    "status": "UNSUPPORTED",
+    "reason": "NVIDIA A100 does not expose an NVENC encoder",
+    "source_report": "pantheon_report_20261223-133307_0001_media_enc_virus_gpu0.json"
+  },
+  {
+    "gpu": "Tesla V100-SXM2-32GB",
+    "manufacturer": "NVIDIA",
+    "test": "media_enc_virus",
+    "version": "1.2.6",
+    "status": "NO_MEASUREMENT",
+    "reason": "reported 0 SKIP: no video encoder was available to the workload, so there is no measurement to publish",
+    "source_report": "pantheon_report_20261223-171648_0001_media_enc_virus_gpu0.json"
+  },
+  {
     "gpu": "NVIDIA A10",
     "manufacturer": "NVIDIA",
     "test": "media_enc_virus",

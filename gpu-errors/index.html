@@ -813,6 +813,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unexplained-slowdowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unexplained slowdowns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#every-recorded-finding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3100,6 +3111,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unexplained-slowdowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unexplained slowdowns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#every-recorded-finding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3152,7 +3174,7 @@
 <h1 id="gpu-errors">GPU errors</h1>
 <div class="page-intro">
   <p class="page-intro__eyebrow">Error counters, card by card</p>
-  <p>Before and after every workload, Pantheon reads the card's error counters: ECC, retired memory pages, PCIe link errors, and the kernel's PCIe and Xid messages. This page collects what those counters said across every published report, one row per card, with the raw events underneath. It is the data behind our reliability research, published so anyone can check it, reuse it, or send us a card that should be on it.</p>
+  <p>Before and after every workload, Pantheon reads the card's error counters: ECC, retired memory pages, PCIe link errors, and the kernel's PCIe and Xid messages. This page collects what those counters said across every published report, one row per card, with the raw events underneath. It also lists cards that run slower than others of their model with no counter to explain it. It is the data behind our reliability research, published so anyone can check it, reuse it, or send us a card that should be on it.</p>
 </div>
 
 <div class="admonition note">
@@ -3209,6 +3231,36 @@ purpose, or a card whose fault a vendor, seller or another tool had found before
 know, what we do not know, and which of three kinds it is.</p>
 <div id="faultIncidents"></div>
 
+<h2 id="unexplained-slowdowns">Unexplained slowdowns</h2>
+<p>Some cards finish the same workloads more slowly than other cards of their model, on the same kind of machine, with no error
+counter to explain it. We list them so that others can check them.</p>
+<div class="admonition warning">
+<p class="admonition-title">A slow result is not a fault</p>
+<p>Cooling, the host or a provider's clock setting can give the same numbers, and we cannot pick a rented card again to
+test it further. A row here is something to look at, not a verdict on the card.</p>
+</div>
+<p>A card is listed when both of these hold:</p>
+<ul>
+<li>At least three workloads are below other cards of its model by more than five times the usual card-to-card spread of that
+  workload, and by at least 3%.</li>
+<li>Those workloads are still slow against at least three other cards on the same machine type.</li>
+</ul>
+<p>Only matching runs are compared: same model, Pantheon release, workload, memory share and run mode (with or without
+<code>--profile</code>), at shipped settings, on an idle card, for 250 s or more. Multi-GPU, PCIe bandwidth, allocation and scheduler
+workloads are left out, because the host decides much of their score. The driver is not matched; a row says so when none of
+the cards it is compared with ran the same one.</p>
+<p>A card without enough comparable runs is not judged, so a card that is not listed has not been cleared.</p>
+<p id="faultSlowNote"></p>
+
+<div class="benchmark-table-wrap">
+  <table id="faultSlowTable">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<p>This list is a reviewed snapshot; it does not change on every publish. The script that produces it is
+<a href="https://github.com/pantheongpu/pantheongpu_website/blob/main/website_utils/slow_cards.py">website_utils/slow_cards.py</a>.</p>
 <h2 id="every-recorded-finding">Every recorded finding</h2>
 <details id="faultEventsDetails">
   <summary>Show the individual runs (one line per card, workload and counter)</summary>
