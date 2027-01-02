@@ -26,4 +26,8 @@ public. The build rejects IP addresses, bus addresses, file paths, e-mail addres
 name it cannot recognise is on whoever writes the file. Describe the machine by what it is ("a lab workstation"), not by
 what it is called.
 
+`slow_cards.json`, next to this file, is not an incident list. It holds the cards that run slower than others of their
+model, and `python3 -m website_utils.slow_cards --as-of YYYY-MM-DD` writes it. Read every row before committing a new one:
+it names a real card. The build rejects it if a field is missing or if it names a host.
+
 Do not write "defective" on the strength of one counter. Say what was seen, on what, and what else could explain it.
