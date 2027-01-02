@@ -142,13 +142,13 @@ def test_benchmarks_support_shareable_filtered_views_and_document_methodology():
     assert "--profile" in methodology
 
 
-def test_home_offers_product_and_pilot_onboarding_paths():
+def test_home_offers_both_products_and_community_paths():
     home = read("docs/index.md")
     community = read("docs/community.md")
 
     assert "GPU health and performance validation for AI infrastructure" in home
-    assert 'href="fleet-validation/"' in home
-    assert "Request a Free Fleet Validation Pilot" in home
+    assert 'href="pantest/"' in home
+    assert "Get Pantest, the GPU Memory Test" in home
     assert "Member of NVIDIA Inception" in home
     assert "template=benchmark-submission.yml" in community
     assert "template=hardware-regression.yml" in community
@@ -930,6 +930,19 @@ def test_wide_layout_is_scoped_to_benchmark_page():
 
     assert "body:has(#benchmarkTable) .md-grid" in css
     assert "\n.md-grid {\n  max-width: 95vw" not in css
+
+
+def test_desktop_pages_share_one_layout_width():
+    """The side menu and text must not move from one page to the next on a desktop screen."""
+    extra = read("docs/css/extra.css")
+
+    assert ".md-grid { max-width: min(92rem, 95vw); }" in read("docs/css/modern.css")
+    for selector in ("body:has(#benchmarkTable) .md-grid", "body:has(#chart-memory-read):not"):
+        for found in re.finditer(re.escape(selector), extra):
+            before = extra[:found.start()]
+            # The nearest media query above a per-page width keeps it off desktop screens.
+            media = before[before.rindex("@media"):].split("{")[0]
+            assert "max-width" in media, media
 
 
 def test_report_pages_have_figures_and_wider_layout():
