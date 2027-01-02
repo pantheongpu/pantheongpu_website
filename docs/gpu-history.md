@@ -5,7 +5,7 @@
   <p>The leaderboard keeps a single row per card, workload and release: the best run wins, and every later run is dropped. That is the right view for comparing hardware, and the wrong one for watching a card age. This page plots every run of one card instead, so a part that is slowing down shows up as a slope rather than disappearing behind its own best result.</p>
 </div>
 
-!!! note "Reading these charts"
+??? note "Reading these charts"
     Cards are identified by the GPU UUID the driver reports, published as-is.
     A UUID names one physical card, not the machine it sat in, and it follows
     the card across releases and owners, which is what a history needs. Host

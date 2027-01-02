@@ -17,7 +17,7 @@ PantheonGPU actively tests compute, memory, interconnect, thermals, stability, a
 <div class="pantheon-hero__actions">
   <a href="https://github.com/pantheongpu/pantheon" class="md-button md-button--primary">View Source on GitHub</a>
   <a href="release/" class="md-button">Download Pantheon</a>
-  <a href="fleet-validation/" class="md-button">Request a Free Fleet Validation Pilot</a>
+  <a href="pantest/releases/" class="md-button">Download Pantest</a>
   <a href="benchmarks/" class="md-button">Explore Benchmarks</a>
 </div>
 
