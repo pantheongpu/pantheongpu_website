@@ -64,6 +64,12 @@ INCIDENT_FORBIDDEN = (
 )
 
 
+# faults/slow_cards.json: cards that run slower than their peers, written by website_utils/slow_cards.py and reviewed.
+SLOW_CARD_FIELDS = ("card", "gpu", "machines", "releases", "drivers", "dates", "workloads_compared", "workloads_slow",
+                    "typical_shortfall_percent", "same_machine_shortfall_percent", "same_machine_cards", "same_driver_cards",
+                    "clock_ratio", "temperature_ratio", "also_at_strict_limit", "slow_workloads")
+
+
 def severity_of(name):
     """error / warning for a counter or event name, by the same words Pantheon's RAS Status uses."""
     return "error" if any(token in name.lower() for token in ERROR_TOKENS) else "warning"
@@ -237,6 +243,26 @@ def validate_incident(incident, name="incident"):
             raise ValueError(f"{name}: contains {what}; a public file must not name a host")
 
 
+def load_slow_cards(path):
+    """The reviewed list of slow cards, validated, or None if there is none. A bad file stops the build."""
+    path = Path(path)
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("cards"), list):
+        raise ValueError(f"{path.name}: expected an object with a list of cards")
+    missing = [key for key in ("as_of", "cards_judged", "rule") if key not in data]
+    for card in data["cards"]:
+        missing += [key for key in SLOW_CARD_FIELDS if key not in card]
+    if missing:
+        raise ValueError(f"{path.name}: missing {', '.join(sorted(set(missing)))}")
+    text = json.dumps(data)
+    for pattern, what in INCIDENT_FORBIDDEN:
+        if pattern.search(text):
+            raise ValueError(f"{path.name}: contains {what}; a public file must not name a host")
+    return data
+
+
 def build_ledger(db_dir, incidents_dir, tools):
     """Read every report and incident file and return the ledger as a JSON-ready dict."""
     runs = []
@@ -366,6 +392,7 @@ def build_ledger(db_dir, incidents_dir, tools):
         "cards": listed,
         "events": events,
         "incidents": incidents,
+        "slow_cards": load_slow_cards(Path(incidents_dir).parent / "slow_cards.json"),
     }
 
 

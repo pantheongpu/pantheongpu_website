@@ -130,6 +130,40 @@
         fillBody(table, rows, "No card matches.", 8);
     }
 
+    function share(ratio) {
+        return ratio ? `${Math.round(ratio * 100)}%` : "not recorded";
+    }
+
+    function slowNotes(card) {
+        const notes = [];
+        if (!card.same_driver_cards) notes.push("Every card it is compared with ran another driver.");
+        if (!card.also_at_strict_limit) notes.push("Not listed at a stricter limit.");
+        return notes.join(" ");
+    }
+
+    function renderSlowCards() {
+        const table = document.getElementById("faultSlowTable");
+        const note = document.getElementById("faultSlowNote");
+        const list = ledger.slow_cards;
+        setHead(table, ["Model", "Card", "Machine type", "Slow workloads", "Typical shortfall", "Clock against others",
+            "Temperature against others", "Dates", "Note"]);
+        note.textContent = list
+            ? `As of ${list.as_of}: ${number(list.cards.length)} of ${number(list.cards_judged)} cards with enough comparable runs.`
+            : "No list yet.";
+        fillBody(table, (list ? list.cards : []).map(card => {
+            const detail = card.slow_workloads.map(item => `${item.test} ${item.percent.toFixed(1)}%`).join(", ");
+            const workloads = el("details", {}, [
+                el("summary", { text: `${card.workloads_slow} of ${card.workloads_compared}` }),
+                el("span", { text: detail }),
+            ]);
+            return [
+                cell(card.gpu), idCell({ id: card.card }), cell(card.machines.join(", ")), el("td", {}, [workloads]),
+                cell(`${card.typical_shortfall_percent.toFixed(1)}%`), cell(share(card.clock_ratio)),
+                cell(share(card.temperature_ratio)), cell(card.dates.join(", ")), cell(slowNotes(card)),
+            ];
+        }), "No card listed.", 9);
+    }
+
     function renderEvents() {
         const table = document.getElementById("faultEventsTable");
         setHead(table, ["Date", "Model", "Card", "Workload", "Release", "Counter", "Change", "Report"]);
@@ -216,6 +250,7 @@
                 fillModels();
                 renderCards();
                 renderIncidents();
+                renderSlowCards();
                 renderEvents();
                 renderModels();
                 ["faultModel", "faultShow"].forEach(id => document.getElementById(id).addEventListener("change", renderCards));

@@ -2,7 +2,7 @@
 
 <div class="page-intro">
   <p class="page-intro__eyebrow">Error counters, card by card</p>
-  <p>Before and after every workload, Pantheon reads the card's error counters: ECC, retired memory pages, PCIe link errors, and the kernel's PCIe and Xid messages. This page collects what those counters said across every published report, one row per card, with the raw events underneath. It is the data behind our reliability research, published so anyone can check it, reuse it, or send us a card that should be on it.</p>
+  <p>Before and after every workload, Pantheon reads the card's error counters: ECC, retired memory pages, PCIe link errors, and the kernel's PCIe and Xid messages. This page collects what those counters said across every published report, one row per card, with the raw events underneath. It also lists cards that run slower than others of their model with no counter to explain it. It is the data behind our reliability research, published so anyone can check it, reuse it, or send us a card that should be on it.</p>
 </div>
 
 !!! note "Reading these numbers"
@@ -66,6 +66,40 @@ purpose, or a card whose fault a vendor, seller or another tool had found before
 know, what we do not know, and which of three kinds it is.
 
 <div id="faultIncidents"></div>
+
+## Unexplained slowdowns
+
+Some cards finish the same workloads more slowly than other cards of their model, on the same kind of machine, with no error
+counter to explain it. We list them so that others can check them.
+
+!!! warning "A slow result is not a fault"
+    Cooling, the host or a provider's clock setting can give the same numbers, and we cannot pick a rented card again to
+    test it further. A row here is something to look at, not a verdict on the card.
+
+A card is listed when both of these hold:
+
+- At least three workloads are below other cards of its model by more than five times the usual card-to-card spread of that
+  workload, and by at least 3%.
+- Those workloads are still slow against at least three other cards on the same machine type.
+
+Only matching runs are compared: same model, Pantheon release, workload, memory share and run mode (with or without
+`--profile`), at shipped settings, on an idle card, for 250 s or more. Multi-GPU, PCIe bandwidth, allocation and scheduler
+workloads are left out, because the host decides much of their score. The driver is not matched; a row says so when none of
+the cards it is compared with ran the same one.
+
+A card without enough comparable runs is not judged, so a card that is not listed has not been cleared.
+
+<p id="faultSlowNote"></p>
+
+<div class="benchmark-table-wrap">
+  <table id="faultSlowTable">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+This list is a reviewed snapshot; it does not change on every publish. The script that produces it is
+[website_utils/slow_cards.py](https://github.com/pantheongpu/pantheongpu_website/blob/main/website_utils/slow_cards.py).
 
 ## Every recorded finding
 
