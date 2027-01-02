@@ -1901,7 +1901,8 @@ def test_channel_smoke_exercises_every_install_channel():
     workflow = read(".github/workflows/channel-smoke.yml")
 
     assert "schedule:" in workflow and "workflow_dispatch:" in workflow
-    assert "releases/latest" in workflow, "the version anchor is the release"
+    assert "website_utils/latest_release.py" in workflow, "the version anchor is the newest Pantheon release"
+    assert "releases/latest" not in workflow.replace("# Not releases/latest", ""), "GitHub's latest release may belong to another program"
 
     assert 'pip install -q "pantheon-gpu==${VERSION}"' in workflow
     assert "pantheon-archive-keyring.asc" in workflow
