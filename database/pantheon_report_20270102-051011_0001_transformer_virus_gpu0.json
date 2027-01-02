@@ -1,0 +1,156 @@
+{
+    "pantheon_version": "1.2.6",
+    "timestamp": "2027-01-02 05:10:11",
+    "os_info": {
+        "system": "Linux",
+        "release": "6.8.0-1060-aws",
+        "version": "#63-Ubuntu SMP Mon Jun 29 17:55:27 UTC 2026",
+        "arch": "x86_64"
+    },
+    "cpu_info": {
+        "model": "AMD EPYC 7R32",
+        "physical_cores": 2,
+        "logical_cores": 4,
+        "freq": "3169.85Mhz"
+    },
+    "ram_info": {
+        "total": "15.42GB",
+        "available": "14.28GB"
+    },
+    "gpu_static_info": [
+        {
+            "id": 0,
+            "type": "NVIDIA",
+            "manufacturer": "NVIDIA",
+            "name": "NVIDIA A10G",
+            "memory_total": "23028 MB",
+            "driver_version": "595.112.13",
+            "power_limit": 300.0,
+            "uuid": "GPU-068621f2-0ca5-24fc-2216-9c4a3d1fb88c",
+            "serial": "1324621116873",
+            "memory_type": "GDDR6",
+            "memory_vendor": "Samsung",
+            "memory_vendor_source": "nvidia-rm",
+            "max_graphics_clock_mhz": 1710,
+            "max_memory_clock_mhz": 6251,
+            "memory_bus_width_bits": 384,
+            "pcie_max_gen": 4,
+            "pcie_max_width": 16,
+            "cuda_cores": 10240,
+            "compute_units": "N/A",
+            "vbios_version": "94.02.75.00.01",
+            "persistence_mode": "Enabled",
+            "compute_mode": "Default",
+            "mig_mode": "N/A",
+            "ecc_mode": "Enabled",
+            "power_limit_default": 300.0,
+            "power_limit_enforced": 300.0,
+            "temp_slowdown_c": 95,
+            "temp_shutdown_c": 98,
+            "numa_node": "N/A"
+        }
+    ],
+    "toolkit_version": "13.2",
+    "environment": {
+        "virtualization": "amazon",
+        "container": "none",
+        "mps_running": false
+    },
+    "run_id": "20270102-051011",
+    "record_kind": "completed_workload",
+    "run_status": "complete",
+    "completed_at": "2027-01-02 05:15:13",
+    "test_results": [
+        {
+            "Test Name": "transformer_virus",
+            "Version": "1.2.6",
+            "Description": "Transformer Virus (FP8/FP4 Engine)",
+            "GPU ID": 0,
+            "Duration (s)": 300,
+            "Mem Usage (%)": 99,
+            "Score": 69.0777,
+            "Unit": "TFLOPS",
+            "Throughput Variance (%)": "N/A",
+            "Avg Temp (C)": 34.2,
+            "Max Temp (C)": 35.0,
+            "Avg Mem Temp (C)": "N/A",
+            "Max Mem Temp (C)": "N/A",
+            "Avg Power (W)": 102.1,
+            "Max Power (W)": 103.6,
+            "Avg Clock(MHz)": 1705.0,
+            "Min Clock (MHz)": 210.0,
+            "Max Clock (MHz)": 1710.0,
+            "Avg GPU Util (%)": 98.7,
+            "Max GPU Util (%)": 99.0,
+            "Avg CPU Util (%)": 0.3,
+            "Max CPU Util (%)": 6.0,
+            "Avg Busiest Core (%)": 0.9,
+            "Max Busiest Core (%)": 20.8,
+            "Avg CPU Clock (MHz)": 2880.9,
+            "Peak Memory (MiB)": 728.6,
+            "Memory Total (MiB)": 23028.0,
+            "Energy (Wh)": 8.531,
+            "Thermal Rise (C)": 11.0,
+            "Throttle Time (s)": 0.0,
+            "Efficiency": 676.57,
+            "PCIe Gen": 4.0,
+            "PCIe Width": 8.0,
+            "Limit Reason": "None",
+            "Max Fan (%)": 0.0,
+            "Volts Core (mV)": "N/A",
+            "Volts SoC (mV)": "N/A",
+            "Avg Mem Clock (MHz)": 6231.6,
+            "Max Mem Clock (MHz)": 6251.0,
+            "Max Edge Temp (C)": 35.0,
+            "Max Hotspot Temp (C)": "N/A",
+            "Thermal Margin (C)": 60.0,
+            "Throttle Power (s)": 0.0,
+            "Throttle Thermal (s)": 0.0,
+            "Throttle Power Brake (s)": 0.0,
+            "Power Violation (s)": 0.54,
+            "Thermal Violation (s)": 0.0,
+            "Start Temp (C)": 24.0,
+            "Start Power (W)": 16.0,
+            "Start GPU Util (%)": 0.0,
+            "Start Mem Used (MiB)": 438.4,
+            "Start Clock (MHz)": 210.0,
+            "Start Mem Clock (MHz)": 405.0,
+            "Other GPU Processes": 0,
+            "Host Load 1m (start)": 0.0,
+            "Clock Stability (MHz)": 86.3,
+            "Time Near Rated Clock (%)": 99.7,
+            "PCIe Tx Avg (MB/s)": 0.8,
+            "PCIe Rx Avg (MB/s)": 0.6,
+            "Command Lines": "./build/transformer_virus 0 300 99 --verify",
+            "RAS Status": "WARNING",
+            "RAS Error Delta": "vendor_ras.pcie.l0_to_recovery +1",
+            "RAS Counters": {
+                "start": {
+                    "vendor_ras.pcie.l0_to_recovery": 20
+                },
+                "end": {
+                    "vendor_ras.pcie.l0_to_recovery": 21
+                }
+            },
+            "RAS Sources": {
+                "linux_pcie_aer": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "nvlink": {
+                    "status": "unsupported",
+                    "counters": 0
+                },
+                "vendor_ras": {
+                    "status": "supported",
+                    "counters": 39
+                },
+                "kernel_log": {
+                    "status": "unavailable"
+                }
+            },
+            "RAS Events": [],
+            "RAS Report": "results/20270102-051011/reliability/transformer_virus/gpu0/ras.json"
+        }
+    ]
+}
