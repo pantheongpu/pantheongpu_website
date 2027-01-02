@@ -147,8 +147,8 @@ def test_home_offers_both_products_and_community_paths():
     community = read("docs/community.md")
 
     assert "GPU health and performance validation for AI infrastructure" in home
-    assert 'href="pantest/"' in home
-    assert "Get Pantest, the GPU Memory Test" in home
+    assert 'href="pantest/releases/"' in home
+    assert "Download Pantest" in home
     assert "Member of NVIDIA Inception" in home
     assert "template=benchmark-submission.yml" in community
     assert "template=hardware-regression.yml" in community
