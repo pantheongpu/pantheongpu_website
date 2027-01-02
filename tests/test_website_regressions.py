@@ -159,7 +159,7 @@ def test_performance_pages_disclose_data_provenance():
     comparisons = read("docs/benchmark-comparisons.md")
 
     for page in (benchmarks, comparisons):
-        assert '!!! note "Data provenance"' in page
+        assert '??? note "Data provenance"' in page
         assert "third-party cloud and community systems" in page
         assert "Vast.ai and RunPod" in page
         assert "not collected, certified, or endorsed by NVIDIA, AMD, or their employees" in page

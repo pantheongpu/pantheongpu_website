@@ -5,7 +5,7 @@
   <p>Before and after every workload, Pantheon reads the card's error counters: ECC, retired memory pages, PCIe link errors, and the kernel's PCIe and Xid messages. This page collects what those counters said across every published report, one row per card, with the raw events underneath. It also lists cards that run slower than others of their model with no counter to explain it. It is the data behind our reliability research, published so anyone can check it, reuse it, or send us a card that should be on it.</p>
 </div>
 
-!!! note "Reading these numbers"
+??? note "Reading these numbers"
     **A count is a change during one run.** Each counter is read before and after a workload, and only the difference is
     recorded. A card that arrives with retired pages and then runs clean shows no change here.
 

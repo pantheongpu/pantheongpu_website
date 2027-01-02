@@ -5,10 +5,10 @@
   <p>Explore submitted Pantheon runs across hardware, driver stacks, releases, and targeted workloads. Filter for the signal you need, then export the slice for your own analysis.</p>
 </div>
 
-!!! note "Data provenance"
+??? note "Data provenance"
     Benchmark results are collected from third-party cloud and community systems, including providers such as Vast.ai and RunPod. They are not collected, certified, or endorsed by NVIDIA, AMD, or their employees.
 
-!!! note "Multi-GPU workloads"
+??? note "Multi-GPU workloads"
     `all_reduce`, `nccl_all_reduce`, `p2p_matrix` and `p2p_thrasher` move data
     between the GPUs of one machine. Their names carry the number of GPUs in
     that machine, for example `all_reduce (4 GPUs)`, and each row is one GPU's
@@ -21,7 +21,7 @@
     host memory in `all_reduce` and has no `p2p_thrasher` row. A lower figure on
     some GPUs of a machine does not by itself mean a faulty card.
 
-!!! note "Runs without a result"
+??? note "Runs without a result"
     Some runs have no result to publish, and none of them appears here as a
     zero. Each is listed with its reason in
     [unsupported_workloads.json](assets/unsupported_workloads.json) under one of
