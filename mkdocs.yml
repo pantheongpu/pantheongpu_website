@@ -11,6 +11,14 @@ not_in_nav: |
 nav:
   - Home: index.md
   - Releases: release.md
+  - Pantest:
+    - Overview: pantest/index.md
+    - How to run: pantest/how-to-run.md
+    - Releases: pantest/releases.md
+    - Reading results: pantest/results.md
+    - Troubleshooting: pantest/troubleshooting.md
+    - FAQ: pantest/faq.md
+    - Privacy and licence: pantest/privacy.md
   - Getting Started:
     - Install and first run: getting-started.md
     - Integrations: integrations.md

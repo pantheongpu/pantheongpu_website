@@ -139,6 +139,15 @@ def release_sort_value(release: dict) -> str:
     return release.get("published_at") or release.get("created_at") or ""
 
 
+# This repository also hosts releases of Pantest (tags pantest-v*), a separate program with its own pages under docs/pantest/.
+# They are not Pantheon releases: they never appear on the Pantheon release page and are never "Latest" there.
+OTHER_PRODUCT_TAG_PREFIXES = ("pantest-",)
+
+
+def is_pantheon_release(release: dict) -> bool:
+    return not (release.get("tag_name") or "").startswith(OTHER_PRODUCT_TAG_PREFIXES)
+
+
 def build_release_section(release: dict, assets_dir: Path, repo: str, latest: bool = False) -> str:
     tag = release["tag_name"]
     name = release.get("name") or tag
@@ -189,8 +198,11 @@ def build_release_section(release: dict, assets_dir: Path, repo: str, latest: bo
 
 
 def build_page(release: dict, assets_dir: Path, repo: str, releases: list[dict] | None = None) -> str:
+    if not is_pantheon_release(release):
+        raise SystemExit(f"{release['tag_name']} is not a Pantheon release; the Pantheon release page is not changed by it")
     all_releases = releases or [release]
-    releases_by_tag = {item["tag_name"]: item for item in all_releases if item.get("tag_name")}
+    releases_by_tag = {item["tag_name"]: item for item in all_releases
+                       if item.get("tag_name") and is_pantheon_release(item)}
     releases_by_tag[release["tag_name"]] = release
     sorted_releases = sorted(releases_by_tag.values(), key=release_sort_value, reverse=True)
 
