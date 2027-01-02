@@ -129,9 +129,12 @@ h1 {
 }
 
 /* 1. Give the benchmark dashboard enough room without stretching every docs page */
-body:has(#benchmarkTable) .md-grid {
-  max-width: 95vw !important;
-  padding: 0 20px; /* Minimal padding on sides */
+/* On narrower screens only: from 76.25em up every page shares the width set in modern.css. */
+@media screen and (max-width: 76.2344em) {
+  body:has(#benchmarkTable) .md-grid {
+    max-width: 95vw !important;
+    padding: 0 20px; /* Minimal padding on sides */
+  }
 }
 
 .benchmark-controls {
@@ -249,8 +252,10 @@ body:has(#benchmarkTable) .md-grid {
   margin: 12px 0 28px;
 }
 
-body:has(#chart-memory-read):not(:has(#benchmarkTable)) .md-grid {
-  max-width: min(1500px, 96vw) !important;
+@media screen and (max-width: 76.2344em) {
+  body:has(#chart-memory-read):not(:has(#benchmarkTable)) .md-grid {
+    max-width: min(1500px, 96vw) !important;
+  }
 }
 
 body:has(#chart-memory-read):not(:has(#benchmarkTable)) .md-typeset h2 {

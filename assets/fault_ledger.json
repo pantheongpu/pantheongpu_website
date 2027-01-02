@@ -1389,6 +1389,93 @@
     },
     {
       "drivers": [
+        "570.124.06",
+        "580.196.11"
+      ],
+      "first_seen": "2027-01-02 03:48:46",
+      "gpu": "NVIDIA A10G",
+      "id": "GPU-0c9ecb14-472e-e87c-e1b8-e1e26b69bac7",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 11:02:17",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 78,
+          "severity": "info",
+          "total": 86
+        }
+      },
+      "runs": 78,
+      "runs_with_counters": 78,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 78,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "570.124.06",
+        "580.196.11"
+      ],
+      "first_seen": "2027-01-02 03:48:07",
+      "gpu": "NVIDIA L4",
+      "id": "GPU-e5d70662-5ff4-4cfc-8bbc-e86c01d85c10",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 11:01:38",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 78,
+          "severity": "info",
+          "total": 88
+        }
+      },
+      "runs": 78,
+      "runs_with_counters": 78,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 78,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "570.124.06",
+        "580.196.11"
+      ],
+      "first_seen": "2027-01-02 03:29:46",
+      "gpu": "Tesla T4",
+      "id": "GPU-f2efb5d6-f932-eaed-f0b5-aaf6c807b1dd",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 11:00:59",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 75,
+          "severity": "info",
+          "total": 75
+        }
+      },
+      "runs": 81,
+      "runs_with_counters": 81,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 75,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
         "595.91.07"
       ],
       "first_seen": "2026-10-22 11:29:33",
@@ -4409,6 +4496,90 @@
       "severity": "info",
       "versions": [
         "1.2.2"
+      ]
+    },
+    {
+      "drivers": [
+        "595.112.13"
+      ],
+      "first_seen": "2027-01-02 04:31:03",
+      "gpu": "NVIDIA A10G",
+      "id": "GPU-068621f2-0ca5-24fc-2216-9c4a3d1fb88c",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 09:08:55",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 18,
+          "severity": "info",
+          "total": 20
+        }
+      },
+      "runs": 18,
+      "runs_with_counters": 18,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 18,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "595.112.13"
+      ],
+      "first_seen": "2027-01-02 04:32:08",
+      "gpu": "Tesla T4",
+      "id": "GPU-bcf4bc72-d6cb-2b02-c5ab-fb4e5b6c72a9",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 09:10:29",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 18,
+          "severity": "info",
+          "total": 18
+        }
+      },
+      "runs": 18,
+      "runs_with_counters": 18,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 18,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
+      ]
+    },
+    {
+      "drivers": [
+        "595.112.13"
+      ],
+      "first_seen": "2027-01-02 04:30:34",
+      "gpu": "NVIDIA L4",
+      "id": "GPU-f327df39-3ea1-9397-9ecb-a67a4fd43051",
+      "incomplete_runs": 0,
+      "last_seen": "2027-01-02 09:08:05",
+      "manufacturer": "NVIDIA",
+      "metrics": {
+        "pcie.l0_to_recovery": {
+          "family": "link_recovery",
+          "runs": 18,
+          "severity": "info",
+          "total": 21
+        }
+      },
+      "runs": 18,
+      "runs_with_counters": 18,
+      "runs_with_errors": 0,
+      "runs_with_findings": 0,
+      "runs_with_link_recovery": 18,
+      "severity": "info",
+      "versions": [
+        "1.2.6"
       ]
     },
     {
@@ -8708,14 +8879,25 @@
       "runs_with_findings": 0
     },
     {
-      "cards": 33,
-      "cards_with_counters": 33,
+      "cards": 35,
+      "cards_with_counters": 35,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "NVIDIA A10G",
       "manufacturer": "NVIDIA",
-      "runs": 1383,
-      "runs_with_counters": 1383,
+      "runs": 1479,
+      "runs_with_counters": 1479,
+      "runs_with_findings": 0
+    },
+    {
+      "cards": 34,
+      "cards_with_counters": 34,
+      "cards_with_errors": 0,
+      "cards_with_findings": 0,
+      "gpu": "NVIDIA L4",
+      "manufacturer": "NVIDIA",
+      "runs": 1516,
+      "runs_with_counters": 1516,
       "runs_with_findings": 0
     },
     {
@@ -8730,25 +8912,14 @@
       "runs_with_findings": 0
     },
     {
-      "cards": 32,
-      "cards_with_counters": 32,
-      "cards_with_errors": 0,
-      "cards_with_findings": 0,
-      "gpu": "NVIDIA L4",
-      "manufacturer": "NVIDIA",
-      "runs": 1420,
-      "runs_with_counters": 1420,
-      "runs_with_findings": 0
-    },
-    {
-      "cards": 28,
-      "cards_with_counters": 28,
+      "cards": 30,
+      "cards_with_counters": 30,
       "cards_with_errors": 0,
       "cards_with_findings": 0,
       "gpu": "Tesla T4",
       "manufacturer": "NVIDIA",
-      "runs": 1309,
-      "runs_with_counters": 1309,
+      "runs": 1408,
+      "runs_with_counters": 1408,
       "runs_with_findings": 0
     },
     {
@@ -9618,19 +9789,19 @@
     "schema_version": 1
   },
   "summary": {
-    "cards": 455,
-    "cards_with_counters": 407,
+    "cards": 461,
+    "cards_with_counters": 413,
     "cards_with_errors": 0,
     "cards_with_findings": 26,
-    "cards_with_link_recovery_only": 158,
+    "cards_with_link_recovery_only": 164,
     "findings_by_family": {
       "pcie_transport": {
         "events": 6245,
         "runs": 228
       }
     },
-    "runs": 22889,
-    "runs_with_counters": 21101,
+    "runs": 23180,
+    "runs_with_counters": 21392,
     "runs_without_counters": 1788,
     "unreadable_files": 0
   }

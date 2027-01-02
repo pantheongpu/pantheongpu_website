@@ -58,7 +58,8 @@ body, input, .md-nav__link, .md-typeset {
 .md-header__button.md-logo img { border-radius: 6px; }
 
 @media (min-width: 76.25em) {
-  .md-grid { max-width: 92rem; }
+  /* One width for every page, so the header, side menu and text stay put from page to page. */
+  .md-grid { max-width: min(92rem, 95vw); }
 
   .md-sidebar--secondary {
     display: none !important;
