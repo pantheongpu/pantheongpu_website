@@ -18,7 +18,7 @@ If you press **Stop test** (or Ctrl-C) after at least one full pass and nothing 
 
 A PASS is not proof that a card is healthy:
 
-- Not all memory is tested. The driver, Windows and other programs keep some of it.
+- Not all memory is tested. The driver, the operating system and other programs keep some of it.
 - Some faults appear only when the card is hot, after hours, or when clock speeds change.
 - Cards with ECC memory correct single-bit errors before a test can see them. Pantest also reads the ECC counters where the driver provides them.
 - If a card crashes or shows artefacts, a PASS does not rule it out.
@@ -47,7 +47,7 @@ Pantest cannot tell a faulty memory chip from a faulty GPU, and it does not name
 
 ## Exit codes
 
-For `pantest.exe run` and `selftest`:
+For `run` and `selftest` (`pantest.exe` on Windows, `pantest` on Linux):
 
 | Code | Meaning |
 | :--- | :--- |
@@ -57,4 +57,4 @@ For `pantest.exe run` and `selftest`:
 | 3 | The test could not run or did not finish (ERROR or ABORTED) |
 | 5 | PASS, but a report could not be written |
 
-`pantest.exe compare A.json B.json` compares two reports. It exits 1 on a regression and 4 when the two reports cannot be compared.
+`compare A.json B.json` compares two reports. It exits 1 on a regression and 4 when the two reports cannot be compared.

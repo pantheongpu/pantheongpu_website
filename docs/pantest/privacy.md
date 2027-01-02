@@ -12,7 +12,7 @@ Pantest runs offline. It sends nothing anywhere. Reports are written to your com
 ### What a report contains
 
 - The Pantest version and the time of the run.
-- The Windows version and the processor model.
+- The Windows or Linux version and the processor model.
 - The computer name as a hash. A hash of a short name can be guessed. `--hostname none` leaves it out on the command line.
 - For each card: its name, identifiers, driver and memory size, and, where the driver reports them, its **serial number, UUID and firmware version**.
 - The settings used, the results, error addresses and sensor readings.
@@ -21,7 +21,7 @@ Because a report can identify your hardware, check it before you share it. The s
 
 ## Licence { #licence }
 
-Pantest is free to use and is not open source. This is the agreement the installer shows and that comes with the download as `LICENSE.txt`. Third-party components are listed in `THIRD-PARTY-NOTICES.txt` in the download.
+Pantest is free to use and is not open source. This is the agreement that comes with every download as `LICENSE.txt`; the Windows installer also shows it. Third-party components are listed in `THIRD-PARTY-NOTICES.txt` in the download.
 
 Pantest is a separate program from the open source [Pantheon toolkit](../getting-started.md). The Apache-2.0 notice in the footer of this site refers to Pantheon, not to Pantest.
 

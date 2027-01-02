@@ -1,9 +1,11 @@
 ---
 title: How to run Pantest
-description: Requirements, install or unzip, checksum check, Windows SmartScreen, running a GPU memory test in the Pantest window or on the command line, and where reports are saved.
+description: Requirements, checksum check, install or unpack, and running a GPU memory test with Pantest on Windows (window or command line) and on Linux.
 ---
 
 # How to run Pantest
+
+This page starts with Windows. For Linux, go to [Pantest on Linux](#linux).
 
 ## What you need
 
@@ -153,3 +155,76 @@ Open a terminal in the program folder. With the installer that is `%LOCALAPPDATA
 
 - **From the window:** in `Documents\Pantest`, with names that start with `pantest-` followed by the card, date and time. If the Documents folder cannot be used, they go to the temporary folder and the window tells you. After a test you can open the report or its folder, or copy a summary.
 - **From the command line:** only where you ask for them with `--json` and `--html`.
+
+## Pantest on Linux { #linux }
+
+On Linux Pantest is a command-line program.
+
+### What you need on Linux { #linux-needs }
+
+- A 64-bit x86 system with glibc 2.31 or newer, such as Ubuntu 20.04 or newer, or Debian 11 or newer.
+- The Vulkan loader and a Vulkan driver for the card: NVIDIA's driver, or Mesa (`mesa-vulkan-drivers` on Debian and Ubuntu).
+- Permission to open the card: on most systems your user must be in the `render` and `video` groups, or use `sudo`.
+
+### Check the download on Linux { #linux-check }
+
+Get the package or the archive, and `SHA256SUMS-linux`, from the [releases page](releases.md#download-linux). In the folder that holds them:
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS-linux
+```
+
+Each file you downloaded must be reported as `OK`. If not, delete it.
+
+### Install or unpack { #linux-install }
+
+=== "Debian package"
+
+    ```bash
+    sudo apt install ./pantest_0.1.7_amd64.deb
+    pantest --version
+    ```
+
+    `man pantest` describes every option. Remove the package with `sudo apt remove pantest`.
+
+=== "tar.gz"
+
+    ```bash
+    tar -xzf pantest-0.1.7-linux-x86_64.tar.gz
+    cd pantest-0.1.7-linux-x86_64
+    ./pantest --version
+    ```
+
+    Type `./pantest` where the commands below say `pantest`.
+
+By installing or using Pantest you accept the [licence](privacy.md#licence).
+
+### Run a test on Linux { #linux-run }
+
+```bash
+# list the GPUs and their numbers
+pantest list
+
+# check that the detector works on this computer
+pantest selftest --device 0
+
+# 10 minute test of GPU 0 with both reports
+pantest run --device 0 --seconds 600 --json report.json --html report.html
+
+# all GPUs at once, with more test steps
+pantest run --device all --profile standard --seconds 600
+
+# run until you press Ctrl-C
+pantest run --device 0 --seconds 0
+
+# find out why a GPU is not listed
+pantest doctor
+```
+
+If your user may not open the card, `list` shows no GPU and says why. Add your user to the groups, then log out and in again:
+
+```bash
+sudo usermod -aG render,video $USER
+```
+
+The [options](#on-the-command-line) above are the same on Linux, and `pantest --help` lists all of them. Ctrl-C finishes the current step and then reports. Reports are written only where you ask for them with `--json` and `--html`.
